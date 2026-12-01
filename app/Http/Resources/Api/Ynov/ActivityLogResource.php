@@ -21,6 +21,7 @@ class ActivityLogResource extends JsonResource
                 'uuid_user' => $this->user->uuid_user,
                 'login' => $this->user->login,
                 'email' => $this->user->email,
+                'full_name' => trim(($this->user->details?->nom ?? '') . ' ' . ($this->user->details?->prenoms ?? '')),
             ] : null),
             'action' => $this->action,
             'action_type' => $this->action_type,
