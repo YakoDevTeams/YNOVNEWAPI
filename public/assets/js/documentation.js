@@ -16169,6 +16169,219 @@
                     },
                 ],
             },
+            {
+                id: "jour-feries-stats",
+                module: "jour_feries",
+                name: "Statistiques jours fériés",
+                description:
+                    "Récupère les statistiques sur les jours fériés (total, récurrents, par année).",
+                method: "GET",
+                path: "/jour-feries/stats",
+                isProtected: true,
+                permissionsRequired: ["jour_feries.afficher"],
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    query: {},
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Statistiques récupérées",
+                        example: {
+                            success: true,
+                            message: "Statistiques récupérées.",
+                            code: "STATS_RETRIEVED",
+                            data: {
+                                total: 15,
+                                recurrent: 10,
+                                non_recurrent: 5,
+                                par_annee: {
+                                    2026: 12,
+                                    2027: 3,
+                                },
+                            },
+                        },
+                    },
+                ],
+            },
+            {
+                id: "jour-feries-show",
+                module: "jour_feries",
+                name: "Détail d'un jour férié",
+                description: "Récupère les détails d'un jour férié par son UUID.",
+                method: "GET",
+                path: "/jour-feries/{uuid_jour_ferie}",
+                isProtected: true,
+                permissionsRequired: ["jour_feries.afficher"],
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid_jour_ferie: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du jour férié",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Détail du jour férié",
+                        example: {
+                            success: true,
+                            message: "Jour férié récupéré.",
+                            code: "FERIE_FOUND",
+                            data: {
+                                uuid_jour_ferie:
+                                    "550e8400-e29b-41d4-a716-446655440001",
+                                date: "2026-01-01",
+                                libelle: "Jour de l'an",
+                                code: "NOUVEL_AN",
+                                est_recurrent: true,
+                                description: "Premier jour de l'année",
+                                created_at: "2026-01-01T00:00:00.000000Z",
+                                updated_at: "2026-01-01T00:00:00.000000Z",
+                            },
+                        },
+                    },
+                    {
+                        status: 404,
+                        description: "Jour férié introuvable",
+                        example: {
+                            success: false,
+                            message: "Jour férié introuvable.",
+                            code: "FERIE_NOT_FOUND",
+                        },
+                    },
+                ],
+            },
+            {
+                id: "jour-feries-update",
+                module: "jour_feries",
+                name: "Modifier un jour férié",
+                description: "Met à jour un jour férié existant.",
+                method: "PUT",
+                path: "/jour-feries/{uuid_jour_ferie}",
+                isProtected: true,
+                permissionsRequired: ["jour_feries.modifier"],
+                headers: {
+                    Authorization: "Bearer {token}",
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid_jour_ferie: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du jour férié",
+                        },
+                    },
+                    body: {
+                        date: {
+                            type: "date",
+                            required: false,
+                            description: "Date du jour férié",
+                        },
+                        libelle: {
+                            type: "string",
+                            required: false,
+                            max: 255,
+                            description: "Libellé",
+                        },
+                        est_recurrent: {
+                            type: "boolean",
+                            required: false,
+                            description: "Récurrent chaque année",
+                        },
+                        code: {
+                            type: "string",
+                            required: false,
+                            max: 50,
+                            description: "Code de référence",
+                        },
+                        description: {
+                            type: "string",
+                            required: false,
+                            description: "Description",
+                        },
+                    },
+                },
+                exampleRequest: {
+                    libelle: "Jour de l'an - Jour férié",
+                    description: "Premier jour de l'année civile",
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Jour férié mis à jour",
+                        example: {
+                            success: true,
+                            message: "Jour férié mis à jour avec succès.",
+                            code: "FERIE_UPDATED",
+                            data: {},
+                        },
+                    },
+                    {
+                        status: 404,
+                        description: "Jour férié introuvable",
+                        example: {
+                            success: false,
+                            message: "Jour férié introuvable.",
+                            code: "FERIE_NOT_FOUND",
+                        },
+                    },
+                ],
+            },
+            {
+                id: "jour-feries-delete",
+                module: "jour_feries",
+                name: "Supprimer un jour férié",
+                description: "Supprime un jour férié.",
+                method: "DELETE",
+                path: "/jour-feries/{uuid_jour_ferie}",
+                isProtected: true,
+                permissionsRequired: ["jour_feries.supprimer"],
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid_jour_ferie: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du jour férié",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Jour férié supprimé",
+                        example: {
+                            success: true,
+                            message: "Jour férié supprimé avec succès.",
+                            code: "FERIE_DELETED",
+                        },
+                    },
+                    {
+                        status: 404,
+                        description: "Jour férié introuvable",
+                        example: {
+                            success: false,
+                            message: "Jour férié introuvable.",
+                            code: "FERIE_NOT_FOUND",
+                        },
+                    },
+                ],
+            },
 
             // ============================================================
             // ESPACE CLIENT - TABLEAU DE BORD
@@ -21589,8 +21802,35 @@
                         },
                     },
                     body: {
-                        /* Mêmes champs que la création, tous optionnels */
+                        libelle: {
+                            type: "string",
+                            required: false,
+                            max: 90,
+                            description: "Libellé de la catégorie",
+                        },
+                        code: {
+                            type: "string",
+                            required: false,
+                            max: 45,
+                            description: "Code unique",
+                        },
+                        description: {
+                            type: "string",
+                            required: false,
+                            description: "Description",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            description: "Statut",
+                        },
                     },
+                },
+                exampleRequest: {
+                    libelle: "Garanties Complémentaires",
+                    description: "Garanties additionnelles",
+                    status: "actif",
                 },
                 responses: [
                     {
@@ -21896,8 +22136,54 @@
                         },
                     },
                     body: {
-                        /* Mêmes champs que la création, tous optionnels */
+                        libelle: {
+                            type: "string",
+                            required: false,
+                            max: 90,
+                            description: "Libellé",
+                        },
+                        code: {
+                            type: "string",
+                            required: false,
+                            max: 45,
+                            description: "Code unique",
+                        },
+                        description: {
+                            type: "string",
+                            required: false,
+                            description: "Description",
+                        },
+                        category_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description: "UUID de la catégorie",
+                        },
+                        impact: {
+                            type: "string",
+                            required: false,
+                            enum: ["0", "1"],
+                            description: "Impact (1: Sortie portefeuille, 0: Non)",
+                        },
+                        delai_traitement: {
+                            type: "integer",
+                            required: false,
+                            min: 0,
+                            description: "Délai de traitement en jours",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            description: "Statut",
+                        },
                     },
+                },
+                exampleRequest: {
+                    libelle: "Invalidité Permanente",
+                    description: "Invalidité permanente suite à accident",
+                    impact: "1",
+                    delai_traitement: 45,
+                    status: "actif",
                 },
                 responses: [
                     {

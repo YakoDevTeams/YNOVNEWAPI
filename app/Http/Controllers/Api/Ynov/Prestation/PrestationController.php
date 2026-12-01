@@ -136,7 +136,7 @@ class PrestationController extends Controller
 
             $validated = $request->validate([
                 'libelle' => ['nullable', 'string', 'max:90'],
-                'code' => ['nullable', 'string', 'max:45', 'unique:category_type_prestations,code,' . $category->id],
+                'code' => ['nullable', 'string', 'max:45', 'unique:category_type_prestations,code'],
                 'description' => ['nullable', 'string'],
                 'status' => ['nullable', 'string', 'in:actif,inactif'],
             ]);
@@ -316,7 +316,7 @@ class PrestationController extends Controller
 
             $validated = $request->validate([
                 'libelle' => ['nullable', 'string', 'max:90'],
-                'code' => ['nullable', 'string', 'max:45', 'unique:type_prestations,code,' . $type->id],
+                'code' => ['nullable', 'string', 'max:45', 'unique:type_prestations,code'],
                 'description' => ['nullable', 'string'],
                 'category_uuid' => ['nullable', 'exists:category_type_prestations,uuid_category_type_prestations'],
                 'impact' => ['nullable', 'string', 'in:0,1'],

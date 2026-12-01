@@ -1066,6 +1066,10 @@ Route::prefix('v1')->middleware([
         // ROUTES AVEC PARAMÈTRE UUID (DOIVENT ÊTRE APRÈS LES ROUTES SPÉCIFIQUES)
         // ============================================================
         
+        // CRUD - Création (sans paramètre)
+        Route::post('/', [JourFerieController::class, 'store'])
+            ->middleware('permission:jour_feries.creer');
+            
         // Liste (sans paramètre)
         Route::get('/', [JourFerieController::class, 'index'])
             ->middleware('permission:jour_feries.afficher');
@@ -1079,10 +1083,6 @@ Route::prefix('v1')->middleware([
         
         Route::delete('{uuid_jour_ferie}', [JourFerieController::class, 'destroy'])
             ->middleware('permission:jour_feries.supprimer');
-        
-        // CRUD - Création (sans paramètre)
-        Route::post('/', [JourFerieController::class, 'store'])
-            ->middleware('permission:jour_feries.creer');
     });
 
 

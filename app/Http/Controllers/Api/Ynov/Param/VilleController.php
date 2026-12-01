@@ -45,6 +45,33 @@ class VilleController extends Controller
         ]);
     }
 
+    // public function indexVilles(Request $request): JsonResponse
+    // {
+    //     $query = Ville::query();
+    //     $search = trim((string) $request->input('search', ''));
+    //     $searchUpper = mb_strtoupper($search, 'UTF-8');
+
+    //     if ($search !== '') {
+    //         $query->where(function ($query) use ($search, $searchUpper) {
+    //             $query->where('codeVille', 'LIKE', "%{$search}%")
+    //                 ->orWhere('MonPays', 'LIKE', "%{$search}%")
+    //                 ->orWhereHas('pays', function ($q) use ($search) {
+    //                     $q->where('MonLibelle', 'LIKE', "%{$search}%")
+    //                         ->orWhere('codePays', 'LIKE', "%{$search}%");
+    //                 });
+
+    //             // Recherche par mots-clés dans MonLibelle (au moins un mot doit correspondre)
+    //             $words = preg_split('/\s+/', $searchUpper, -1, PREG_SPLIT_NO_EMPTY);
+    //             if (count($words) > 0) {
+    //                 $query->orWhere(function ($q) use ($words) {
+    //                     foreach ($words as $word) {
+    //                         $q->orWhere('MonLibelle', 'LIKE', "%{$word}%");
+    //                     }
+    //                 });
+    //             }
+    //         });
+    //     }
+
     public function storeVille(Request $request): JsonResponse
     {
         $validated = $request->validate([
