@@ -150,6 +150,8 @@ class AuditLogService
             $query->where(function (Builder $nested) use ($search): void {
                 $nested->where('description', 'LIKE', "%{$search}%")
                     ->orWhere('resource_id', 'LIKE', "%{$search}%")
+                    ->orWhere('module', 'LIKE', "%{$search}%")
+                    ->orWhere('ip_address', 'LIKE', "%{$search}%")
                     ->orWhere('resource_type', 'LIKE', "%{$search}%")
                     ->orWhereHas('user', function (Builder $userQuery) use ($search): void {
                         $userQuery->where('login', 'LIKE', "%{$search}%")
