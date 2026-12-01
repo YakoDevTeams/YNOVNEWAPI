@@ -9,6 +9,11 @@ class ActivityLogResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        // Charger manuellement la ressource si elle n'est pas déjà chargée
+        if (!$this->relationLoaded('resource')) {
+            $this->loadResource();
+        }
+
         return [
             'uuid_activity_log' => $this->uuid_activity_log,
             'user_uuid' => $this->user_uuid,
@@ -23,6 +28,7 @@ class ActivityLogResource extends JsonResource
             'description' => $this->description,
             'resource_type' => $this->resource_type,
             'resource_id' => $this->resource_id,
+            'resource' => $this->whenLoaded('resource', fn () => $this->relationLoaded('resource') && $this->resource ? $this->formatResource() : null),
             'old_values' => $this->redact($this->old_values),
             'new_values' => $this->redact($this->new_values),
             'metadata' => $this->redact($this->metadata),
@@ -52,5 +58,72 @@ class ActivityLogResource extends JsonResource
         }
 
         return $sanitized;
+    }
+
+    private function formatResource(): array
+    {
+        // La ressource chargée est accessible via la relation 'resource' du modèle ActivityLog
+        $activityLog = $this->resource;
+        $type = $this->resource_type;
+
+        // Vérifier si la relation est chargée
+        if (!$activityLog->relationLoaded('resource') || !$activityLog->resource) {
+            return [
+                'type' => $type,
+                'id' => $this->resource_id,
+                'name' => null,
+            ];
+        }
+
+        $resource = $activityLog->resource;
+
+        // Essayer d'identifier la clé primaire
+        $primaryKey = $resource->getKeyName() ?? 'id';
+        $id = $resource->{$primaryKey};
+
+        // Champs de nom par ordre de priorité
+        $nameFields = ['libelle', 'MonLibelle', 'nom', 'name', 'login', 'code', 'title', 'prenoms', 'message', 'subject', 'description'];
+        $name = null;
+        foreach ($nameFields as $field) {
+            if (isset($resource->{$field}) && $resource->{$field}) {
+                $name = $resource->{$field};
+                break;
+            }
+        }
+
+        // Cas spécifiques par type
+        if (!$name) {
+            switch ($type) {
+                case 'user':
+                    $nom = $resource->nom ?? '';
+                    $prenoms = $resource->prenoms ?? '';
+                    if ($nom || $prenoms) {
+                        $name = trim($nom . ' ' . $prenoms);
+                    }
+                    break;
+                case 'ip-restriction':
+                    $name = $resource->ip_address ?? null;
+                    break;
+                case 'notification':
+                    $name = $resource->title ?? $resource->message ?? null;
+                    break;
+                case 'contrat':
+                    $name = $resource->id_contrat ?? $resource->numero_police ?? null;
+                    break;
+                case 'acteur':
+                    $nom = $resource->nom ?? '';
+                    $prenoms = $resource->prenoms ?? '';
+                    if ($nom || $prenoms) {
+                        $name = trim($nom . ' ' . $prenoms);
+                    }
+                    break;
+            }
+        }
+
+        return [
+            'type' => $type,
+            'id' => $id,
+            'name' => $name,
+        ];
     }
 }

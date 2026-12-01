@@ -100,7 +100,7 @@ class JourFerieController extends Controller
             $ferie = JourFerie::where('uuid_jour_ferie', $uuid_jour_ferie)->firstOrFail();
 
             $validated = $request->validate([
-                'date' => ['nullable', 'date', 'unique:jour_feries,date,' . $ferie->id],
+                'date' => ['nullable', 'date', 'unique:jour_feries,date'],
                 'libelle' => ['nullable', 'string', 'max:255'],
                 'est_recurrent' => ['nullable', 'boolean'],
                 'code' => ['nullable', 'string', 'max:50'],
