@@ -68,30 +68,28 @@
 #       - name: Build frontend assets
 #         run: npm run build
 
-#       - name: Deploy via FTPS
-#         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-#         with:
-#           server: ${{ secrets.FTP_SERVER }}
-#           username: ${{ secrets.FTP_USERNAME }}
-#           password: ${{ secrets.FTP_PASSWORD }}
-#           protocol: ftps
-#           port: 21
-#           timeout: 240000
-#           local-dir: ./
-#           server-dir: ${{ steps.target.outputs.server_dir }}
-#           dangerous-clean-slate: false
-#           exclude: |
-#             **/.git*
-#             **/.git*/**
-#             **/.github/**
-#             **/node_modules/**
-#             **/tests/**
-#             **/storage/**
-#             **/public/storage/**
-#             **/.env*
-#             **/auth.json
-#             **/phpunit.xml
-#             **/.phpunit.result.cache
+      # - name: Deploy via FTPS
+      #   uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      #   with:
+      #     server: ${{ secrets.FTP_SERVER }}
+      #     username: ${{ secrets.FTP_USERNAME }}
+      #     password: ${{ secrets.FTP_PASSWORD }}
+      #     protocol: ftps
+      #     port: 21
+      #     timeout: 240000
+      #     local-dir: ./
+      #     server-dir: ${{ steps.target.outputs.server_dir }}
+      #     dangerous-clean-slate: false
+      #     exclude: |
+      #       **/.git/**
+      #       **/.github/**
+      #       **/node_modules/**
+      #       **/tests/**
+      #       **/public/storage/**
+      #       **/.env*
+      #       **/auth.json
+      #       **/phpunit.xml
+      #       **/.phpunit.result.cache
 
 #       - name: Send deployment email
 #         if: always()
