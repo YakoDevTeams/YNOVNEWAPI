@@ -33,6 +33,14 @@ class SignatureController extends Controller
         private OtpService $otpService
     ) {}
 
+    public function widget(): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    {
+        return response()->file(public_path('assets/js/signature-widget.js'), [
+            'Content-Type'  => 'application/javascript',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
     // =====================================================================
     // GÉNÉRATION DU LIEN
     // =====================================================================

@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\Ynov\Esouscription\PropositionController;
 use App\Http\Controllers\Api\Ynov\Esouscription\SanteController;
 use App\Http\Controllers\Api\Ynov\Esouscription\ValidationController;
 use App\Http\Controllers\Api\Ynov\EspaceClient\CustomerController;
+use App\Http\Controllers\Api\Ynov\DeployHookController;
 use App\Http\Controllers\Api\Ynov\FaqCategoryController;
 use App\Http\Controllers\Api\Ynov\FaqController;
 use App\Http\Controllers\Api\Ynov\FreezeController;
@@ -61,6 +62,7 @@ use App\Http\Controllers\Api\Ynov\Simulateur\YakoEterniteSimulatorController;
 use App\Http\Controllers\Api\Ynov\TwoFactorController;
 use App\Http\Controllers\Api\Ynov\TypeProduitController;
 use App\Http\Controllers\Api\Ynov\UserController;
+use App\Http\Controllers\Api\Ynov\WelcomeController;
 use App\Services\Api\Ynov\SignatureService;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
@@ -85,14 +87,12 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('esousciption')->group(function () {
-    Route::get('index', function () {
-        return response()->json([
-            'success' => true,
-            'message' => 'Bienvenue sur l\'API eSouscription',
-            'code' => 'WELCOME',
-        ]);
-    });
+    Route::get('index', WelcomeController::class);
 });
+
+// Hook de post-déploiement CI/CD (token Bearer requis)
+Route::post('deploy/hook', [DeployHookController::class, 'hook'])
+    ->middleware('throttle:10,1');
 
 Route::prefix('v1')->group(function () {
 
@@ -190,12 +190,7 @@ Route::prefix('v1')->group(function () {
     // ============================================================
     Route::prefix('signature')->group(function () {
 
-        Route::get('signature-widget.js', function () {
-            return response()->file(public_path('assets/js/signature-widget.js'), [
-                'Content-Type'  => 'application/javascript',
-                'Cache-Control' => 'public, max-age=3600',
-            ]);
-        });
+        Route::get('signature-widget.js', [SignatureController::class, 'widget']);
 
         // --- Réservé à l'application hôte ---
         Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
