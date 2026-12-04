@@ -1143,6 +1143,7 @@ Route::prefix('v1')->middleware([
         Route::post('store-product-partner', [ParamController::class, 'storePartnerProduct']);
         Route::put('update-product-partner/{uuid}', [ParamController::class, 'updatePartnerProduct']);
         Route::delete('delete-product-partner/{uuid}', [ParamController::class, 'deletePartnerProduct']);
+        Route::post('restore-product-partner/{uuid}', [ParamController::class, 'restorePartnerProduct']);
         Route::post('store-product-reseau', [ParamController::class, 'storeReseauProduct']);
         Route::put('update-product-reseau/{uuid}', [ParamController::class, 'updateReseauProduct']);
         Route::delete('delete-product-reseau/{uuid}', [ParamController::class, 'deleteReseauProduct']);
