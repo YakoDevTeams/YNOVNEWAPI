@@ -64,6 +64,14 @@ class TypePrestation extends Model
     }
 
     /**
+     * Relation avec les associations produit/prestation (table pivot)
+     */
+    public function produitPrestations()
+    {
+        return $this->hasMany(ProduitPrestation::class, 'type_prestation_uuid', 'uuid_type_prestation');
+    }
+
+    /**
      * Relation avec les produits via la table pivot
      */
     public function produits()
@@ -78,6 +86,9 @@ class TypePrestation extends Model
         )->withPivot([
             'uuid_product_prestation',
             'produit_type',
+            'partner_uuid',
+            'document_requis',
+            'display_label',
             'status',
             'created_by',
             'updated_by',

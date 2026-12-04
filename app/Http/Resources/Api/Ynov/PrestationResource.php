@@ -78,27 +78,7 @@ class PrestationResource extends JsonResource
             'type_prestation' => $this->whenLoaded('typePrestation', function () {
                 $type = $this->typePrestation;
 
-                if (!$type) {
-                    return null;
-                }
-
-                return [
-                    'uuid_type_prestation' => $type->uuid_type_prestation,
-                    'code' => $type->code,
-                    'libelle' => $type->libelle,
-                    'description' => $type->description,
-                    'impact' => $type->impact,
-                    'impact_label' => method_exists($type, 'getImpactLabel') ? $type->getImpactLabel() : null,
-                    'delai_traitement' => $type->delai_traitement,
-                    'status' => $type->status,
-                    'category' => $type->category ? [
-                        'uuid_category_type_prestations' => $type->category->uuid_category_type_prestations,
-                        'code' => $type->category->code,
-                        'libelle' => $type->category->libelle,
-                        'description' => $type->category->description,
-                        'status' => $type->category->status,
-                    ] : null,
-                ];
+                return $type ? new TypePrestationResource($type) : null;
             }),
 
             'gestionnaire' => $this->whenLoaded('gestionnaire', function () {

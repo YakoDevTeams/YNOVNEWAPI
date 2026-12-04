@@ -87,7 +87,7 @@ class PrestationTraitementService
                     ? "Prestation acceptée avec succès pour {$typePrestationLibelle}."
                     : "Prestation rejetée pour {$typePrestationLibelle}.",
                 'code' => $action === 'accepter' ? 'PRESTATION_ACCEPTEE' : 'PRESTATION_REJETEE',
-                'data' => $prestation->load(['client', 'typePrestation', 'gestionnaire', 'rdv']),
+                'data' => $prestation->load(['client', 'typePrestation.category', 'gestionnaire', 'rdv']),
             ];
         });
     }
@@ -139,7 +139,7 @@ class PrestationTraitementService
                 'success' => true,
                 'message' => 'Prestation annulée avec succès.',
                 'code' => 'PRESTATION_ANNULEE',
-                'data' => $prestation->fresh()->load(['client', 'typePrestation', 'gestionnaire', 'rdv']),
+                'data' => $prestation->fresh()->load(['client', 'typePrestation.category', 'gestionnaire', 'rdv']),
             ];
         });
     }

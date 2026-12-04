@@ -3,6 +3,7 @@
 
 namespace App\Services\Api\Ynov\Prestation;
 
+use App\Http\Resources\Api\Ynov\TypePrestationResource;
 use App\Models\Api\Ynov\parameter\ActivityLog;
 use App\Models\Api\Ynov\parameter\CategoryTypePrestation;
 use App\Models\Api\Ynov\parameter\GroupNotif;
@@ -260,6 +261,9 @@ class PrestationService
             $prestationUuids = $data['type_prestation_uuids'] ?? [];
             $produitType = $produit->typeProduit->libelle ?? null;
             $status = $data['status'] ?? 'actif';
+            $partnerUuid = $data['partner_uuid'] ?? null;
+            $documentRequis = $data['document_requis'] ?? null;
+            $displayLabel = $data['display_label'] ?? null;
 
             if (empty($prestationUuids)) {
                 throw new \RuntimeException('Aucune prestation sélectionnée.');
@@ -277,16 +281,17 @@ class PrestationService
                 throw new \RuntimeException('Certaines prestations sélectionnées n\'existent pas ou sont inactives.');
             }
 
-            // Récupérer les associations déjà existantes
+            // Récupérer les associations déjà existantes pour ce partenaire
             $existingAssociations = ProduitPrestation::where('produit_uuid', $produit->uuid_produit)
                 ->whereIn('type_prestation_uuid', $prestationUuids)
+                ->forPartner($partnerUuid)
                 ->pluck('type_prestation_uuid')
                 ->toArray();
 
             $existingUuids = [];
 
             foreach ($typePrestations as $uuid => $typePrestation) {
-                // Vérifier si l'association existe déjà
+                // Vérifier si l'association existe déjà pour ce partenaire
                 if (in_array($uuid, $existingAssociations)) {
                     $existingUuids[] = $uuid;
                     continue;
@@ -297,6 +302,9 @@ class PrestationService
                     'produit_uuid' => $produit->uuid_produit,
                     'produit_type' => $produitType,
                     'type_prestation_uuid' => $uuid,
+                    'partner_uuid' => $partnerUuid,
+                    'document_requis' => is_array($documentRequis) ? array_values($documentRequis) : null,
+                    'display_label' => $displayLabel,
                     'status' => $status,
                     'created_by' => $creatorUuid,
                 ]);
@@ -336,13 +344,16 @@ class PrestationService
     public function assignPrestation(Produit $produit, TypePrestation $typePrestation, array $data, string $creatorUuid): ProduitPrestation
     {
         return DB::transaction(function () use ($produit, $typePrestation, $data, $creatorUuid) {
-            // Vérifier si l'association existe déjà
+            $partnerUuid = $data['partner_uuid'] ?? null;
+
+            // Vérifier si l'association existe déjà pour ce partenaire
             $existing = ProduitPrestation::where('produit_uuid', $produit->uuid_produit)
                 ->where('type_prestation_uuid', $typePrestation->uuid_type_prestation)
+                ->forPartner($partnerUuid)
                 ->first();
 
             if ($existing) {
-                throw new \RuntimeException('Cette prestation est déjà associée à ce produit.');
+                throw new \RuntimeException('Cette prestation est déjà associée à ce produit pour ce partenaire.');
             }
 
             $association = ProduitPrestation::create([
@@ -350,6 +361,11 @@ class PrestationService
                 'produit_uuid' => $produit->uuid_produit,
                 'produit_type' => $produit->typeProduit->libelle ?? null,
                 'type_prestation_uuid' => $typePrestation->uuid_type_prestation,
+                'partner_uuid' => $partnerUuid,
+                'document_requis' => isset($data['document_requis']) && is_array($data['document_requis'])
+                    ? array_values($data['document_requis'])
+                    : null,
+                'display_label' => $data['display_label'] ?? null,
                 'status' => $data['status'] ?? 'actif',
                 'created_by' => $creatorUuid,
             ]);
@@ -367,6 +383,61 @@ class PrestationService
             ]);
 
             return $association;
+        });
+    }
+
+    /**
+     * Mettre à jour la configuration d'une association produit/prestation
+     * (partenaire, documents requis, libellé d'affichage)
+     */
+    public function updateAssociation(ProduitPrestation $association, array $data, string $updaterUuid): ProduitPrestation
+    {
+        return DB::transaction(function () use ($association, $data, $updaterUuid) {
+            $oldValues = $association->toArray();
+
+            $partnerUuid = array_key_exists('partner_uuid', $data)
+                ? $data['partner_uuid']
+                : $association->partner_uuid;
+
+            // Vérifier l'unicité sur le triplet (produit, type, partenaire)
+            if ($partnerUuid !== $association->partner_uuid) {
+                $conflict = ProduitPrestation::where('produit_uuid', $association->produit_uuid)
+                    ->where('type_prestation_uuid', $association->type_prestation_uuid)
+                    ->forPartner($partnerUuid)
+                    ->where('uuid_product_prestation', '!=', $association->uuid_product_prestation)
+                    ->exists();
+
+                if ($conflict) {
+                    throw new \RuntimeException('Une configuration existe déjà pour ce partenaire.');
+                }
+            }
+
+            $association->update([
+                'partner_uuid' => $partnerUuid,
+                'document_requis' => array_key_exists('document_requis', $data)
+                    ? (is_array($data['document_requis']) ? array_values($data['document_requis']) : null)
+                    : $association->document_requis,
+                'display_label' => array_key_exists('display_label', $data)
+                    ? $data['display_label']
+                    : $association->display_label,
+                'status' => $data['status'] ?? $association->status,
+                'updated_by' => $updaterUuid,
+            ]);
+
+            ActivityLog::log([
+                'user_uuid' => $updaterUuid,
+                'action' => 'update',
+                'action_type' => 'crud',
+                'module' => 'produit_prestations',
+                'description' => "Mise à jour de l'association prestation/produit",
+                'resource_type' => 'produit_prestation',
+                'resource_id' => $association->uuid_product_prestation,
+                'old_values' => $oldValues,
+                'new_values' => $association->toArray(),
+                'level' => 'info',
+            ]);
+
+            return $association->fresh();
         });
     }
 
@@ -400,7 +471,9 @@ class PrestationService
     public function getCategoriesWithTypes(array $filters = [], int $perPage = 20)
     {
         $query = CategoryTypePrestation::with(['typePrestations' => function ($q) {
-            $q->where('status', 'actif')->orderBy('libelle', 'DESC');
+            $q->where('status', 'actif')
+                ->orderBy('libelle', 'DESC')
+                ->with(['produitPrestations.partner', 'produitPrestations.produit']);
             // $q->where('status', 'actif')->orderBy('libelle');
         }]);
 
@@ -420,8 +493,16 @@ class PrestationService
      */
     public function getAvailableTypesForProduit(string $produitUuid, array $filters = [])
     {
-        $query = TypePrestation::whereDoesntHave('produits', function ($q) use ($produitUuid) {
+        $partnerUuid = $filters['partner_uuid'] ?? null;
+
+        $query = TypePrestation::whereDoesntHave('produits', function ($q) use ($produitUuid, $partnerUuid) {
             $q->where('produit_uuid', $produitUuid);
+
+            // Avec un partenaire : ne masquer que les configs exactes de ce partenaire
+            // (une config globale ou d'un autre partenaire n'empêche pas la création d'une config spécifique)
+            if ($partnerUuid !== null) {
+                $q->where('produit_prestations.partner_uuid', $partnerUuid);
+            }
         })->where('status', 'actif');
 
         if (isset($filters['category_uuid'])) {
@@ -962,19 +1043,7 @@ class PrestationService
         $autresMotifs = [];
 
         foreach ($prestations as $prestation) {
-            $motifData = [
-                'uuid_type_prestation' => $prestation->uuid_type_prestation,
-                'code' => $prestation->code,
-                'libelle' => $prestation->libelle,
-                'description' => $prestation->description,
-                'impact' => $prestation->impact,
-                'impact_label' => $prestation->getImpactLabel(),
-                'category' => $prestation->category ? [
-                    'uuid' => $prestation->category->uuid_category_type_prestations,
-                    'code' => $prestation->category->code,
-                    'libelle' => $prestation->category->libelle,
-                ] : null,
-            ];
+            $motifData = (new TypePrestationResource($prestation))->toArray(request());
 
             // Si la catégorie est TECH, l'ajouter directement dans motifsTech
             if ($prestation->category && $prestation->category->code === 'TECH') {

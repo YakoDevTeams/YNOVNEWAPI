@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             JourFerieSeeder::class,
             MotifTraitementSeeder::class,
+            DocumentRequisSeeder::class,
             TypeProduitSeeder::class,
             ProduitSeeder::class,
             ProduitGarantieSeeder::class,

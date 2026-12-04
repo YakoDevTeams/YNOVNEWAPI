@@ -43,13 +43,13 @@ class RdvService
      * 
      * @param string $codeProduit Code du produit
      * @param string|null $impact Filtrer par impact (1: sortie portefeuille, 0: non sortie, null: tous)
-     * @return array
+     * @return \Illuminate\Database\Eloquent\Collection<int, \App\Models\Api\Ynov\parameter\TypePrestation>
      */
-    public function getMotifsForContrat(string $codeProduit, ?string $impact = null, ?string $categoryUuid = null): array
+    public function getMotifsForContrat(string $codeProduit, ?string $impact = null, ?string $categoryUuid = null): \Illuminate\Database\Eloquent\Collection
     {
         $produit = Produit::where('code', $codeProduit)->first();
         if (!$produit) {
-            return [];
+            return new \Illuminate\Database\Eloquent\Collection();
         }
 
         // Construire la requête
@@ -69,22 +69,7 @@ class RdvService
             $query->where('type_prestations.category_uuid', $categoryUuid);
         }
 
-        $prestations = $query->get();
-
-        return $prestations->map(function ($prestation) {
-            return [
-                'uuid_type_prestation' => $prestation->uuid_type_prestation,
-                'code' => $prestation->code,
-                'libelle' => $prestation->libelle,
-                'description' => $prestation->description,
-                'impact' => $prestation->impact,
-                'impact_label' => $prestation->getImpactLabel(),
-                'category' => $prestation->category ? [
-                    'uuid' => $prestation->category->uuid_category_type_prestations,
-                    'libelle' => $prestation->category->libelle,
-                ] : null,
-            ];
-        })->toArray();
+        return $query->get();
     }
 
     /**

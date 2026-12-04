@@ -135,6 +135,9 @@ class Produit extends Model
         )->withPivot([
             'uuid_product_prestation',
             'produit_type',
+            'partner_uuid',
+            'document_requis',
+            'display_label',
             'status',
             'created_by',
             'updated_by',

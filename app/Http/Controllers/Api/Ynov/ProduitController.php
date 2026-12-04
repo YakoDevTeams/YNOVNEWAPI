@@ -4,7 +4,9 @@
 namespace App\Http\Controllers\Api\Ynov;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Api\Ynov\TypePrestationResource;
 use App\Models\Api\Ynov\parameter\ActivityLog;
+use App\Models\Api\Ynov\parameter\DocumentRequis;
 use App\Models\Api\Ynov\parameter\Produit;
 use App\Models\Api\Ynov\parameter\ProduitFormule;
 use App\Models\Api\Ynov\parameter\ProduitGarantie;
@@ -393,7 +395,7 @@ class ProduitController extends Controller
     /**
      * Gérer les prestations d'un produit
      */
-    public function getPrestations(string $uuid_produit): JsonResponse
+    public function getPrestations(Request $request, string $uuid_produit): JsonResponse
     {
         if (!$uuid_produit) {
             return response()->json([
@@ -402,19 +404,95 @@ class ProduitController extends Controller
                 'code' => 'PARAMETER_ERROR',
             ], 404);
         }
-        $produit = Produit::where('uuid_produit', $uuid_produit)->firstOrFail();
+        $produit = Produit::where('uuid_produit', $uuid_produit)->first();
+        if (!$produit) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Produit non trouvé.',
+                'code' => 'PRODUIT_NOT_FOUND',
+            ], 404);
+        }
+        $partnerUuid = $request->query('partner_uuid');
+
         $prestations = $produit->typePrestations()
-            ->withPivot(['status', 'uuid_product_prestation', 'produit_type'])
+            ->withPivot(['status', 'uuid_product_prestation', 'produit_type', 'partner_uuid', 'document_requis', 'display_label'])
             ->with('category')
             ->orderBy('libelle')
             ->get();
+
+        $prestations = $this->resolvePartnerPrestations($prestations, $partnerUuid);
+
+        if ($prestations->isEmpty()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Aucune prestation trouvée pour ce produit.',
+                'code' => 'NO_PRESTATIONS_FOUND',
+                'data' => [],
+            ]);
+        }
 
         return response()->json([
             'success' => true,
             'message' => 'Prestations du produit.',
             'code' => 'PRESTATIONS_LISTED',
-            'data' => $prestations,
+            'data' => TypePrestationResource::collection($prestations),
         ]);
+    }
+
+    /**
+     * Déduplique les prestations par type en appliquant la règle partenaire :
+     * config spécifique au partenaire > config globale (partner_uuid NULL).
+     * Résout les documents requis et le libellé d'affichage.
+     */
+    private function resolvePartnerPrestations($prestations, ?string $partnerUuid)
+    {
+        return $prestations
+            ->groupBy('uuid_type_prestation')
+            ->map(function ($group) use ($partnerUuid) {
+                if ($partnerUuid !== null) {
+                    // Ne garder que la config du partenaire ou la config globale
+                    $group = $group->filter(fn ($item) =>
+                        $item->pivot->partner_uuid === null || $item->pivot->partner_uuid === $partnerUuid
+                    );
+
+                    if ($group->isEmpty()) {
+                        return null;
+                    }
+                }
+
+                $selected = $group
+                    ->sortByDesc(fn ($item) =>
+                        ($partnerUuid !== null && $item->pivot->partner_uuid === $partnerUuid)
+                        || ($partnerUuid === null && $item->pivot->partner_uuid === null)
+                            ? 1 : 0
+                    )
+                    ->first();
+
+                $this->decoratePrestationPivot($selected);
+
+                return $selected;
+            })
+            ->filter()
+            ->values();
+    }
+
+    /**
+     * Ajoute au pivot les documents requis résolus et le libellé d'affichage effectif.
+     */
+    private function decoratePrestationPivot($prestation): void
+    {
+        $docUuids = json_decode($prestation->pivot->document_requis ?? '[]', true) ?: [];
+
+        $documents = empty($docUuids)
+            ? collect()
+            : DocumentRequis::query()
+                ->whereIn('uuid_document_requis', $docUuids)
+                ->actif()
+                ->orderBy('libelle', 'asc')
+                ->get(['uuid_document_requis', 'code', 'libelle', 'description', 'module']);
+
+        $prestation->pivot->setAttribute('documents_requis', $documents);
+        $prestation->pivot->setAttribute('display_label', $prestation->pivot->display_label ?: $prestation->libelle);
     }
 
 
@@ -431,6 +509,10 @@ class ProduitController extends Controller
                 'type_prestation_uuids.*' => ['required', 'exists:type_prestations,uuid_type_prestation'],
                 'produit_type' => ['nullable', 'string', 'max:55'],
                 'status' => ['nullable', 'string', 'in:actif,inactif'],
+                'partner_uuid' => ['nullable', 'exists:partners,uuid_partner'],
+                'document_requis' => ['nullable', 'array'],
+                'document_requis.*' => ['uuid', 'exists:documents_requis,uuid_document_requis'],
+                'display_label' => ['nullable', 'string', 'max:255'],
             ]);
 
             // Si un seul UUID est fourni, utiliser la méthode simple
@@ -494,6 +576,42 @@ class ProduitController extends Controller
     }
 
     /**
+     * Mettre à jour la configuration d'une association produit/prestation
+     */
+    public function updatePrestationAssociation(Request $request, string $uuid_association): JsonResponse
+    {
+        try {
+            $validated = $request->validate([
+                'partner_uuid' => ['nullable', 'exists:partners,uuid_partner'],
+                'document_requis' => ['nullable', 'array'],
+                'document_requis.*' => ['uuid', 'exists:documents_requis,uuid_document_requis'],
+                'display_label' => ['nullable', 'string', 'max:255'],
+                'status' => ['nullable', 'string', 'in:actif,inactif'],
+            ]);
+
+            $association = ProduitPrestation::where('uuid_product_prestation', $uuid_association)->firstOrFail();
+            $association = $this->prestationService->updateAssociation(
+                $association,
+                $validated,
+                $request->user()->uuid_user
+            );
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Configuration de la prestation mise à jour.',
+                'code' => 'PRESTATION_ASSOCIATION_UPDATED',
+                'data' => $association->load(['produit', 'typePrestation', 'partner']),
+            ]);
+        } catch (\RuntimeException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+                'code' => 'PRESTATION_ASSOCIATION_UPDATE_ERROR',
+            ], 422);
+        }
+    }
+
+    /**
      * Retirer une prestation d'un produit
      */
     public function removePrestation(Request $request, string $uuid_association): JsonResponse
@@ -520,15 +638,31 @@ class ProduitController extends Controller
                 'code' => 'PARAMETER_ERROR',
             ], 404);
         }
-        $produit = Produit::where('uuid_produit', $uuid_produit)->firstOrFail();
-        $filters = $request->only(['category_uuid', 'search']);
+        $produit = Produit::where('uuid_produit', $uuid_produit)->first();
+        if (!$produit) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Produit non trouvé.',
+                'code' => 'PRODUIT_NOT_FOUND',
+            ], 404);
+        }
+        $filters = $request->only(['category_uuid', 'search', 'partner_uuid']);
         $types = $this->prestationService->getAvailableTypesForProduit($produit->uuid_produit, $filters);
+
+        if ($types->isEmpty()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Aucun type de prestation disponible pour ce produit.',
+                'code' => 'NO_AVAILABLE_PRESTATIONS',
+                'data' => [],
+            ]);
+        }
 
         return response()->json([
             'success' => true,
             'message' => 'Types de prestations disponibles.',
             'code' => 'AVAILABLE_PRESTATIONS',
-            'data' => $types,
+            'data' => TypePrestationResource::collection($types),
         ]);
     }
 

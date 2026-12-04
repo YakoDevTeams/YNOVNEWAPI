@@ -12,6 +12,7 @@ use App\Http\Requests\Api\Ynov\Rdv\StoreRdvRequest;
 use App\Http\Requests\Api\Ynov\Rdv\UpdateRdvStatusRequest;
 use App\Http\Requests\Api\Ynov\Rdv\VerifierDateRequest;
 use App\Http\Resources\Api\Ynov\RdvResource;
+use App\Http\Resources\Api\Ynov\TypePrestationResource;
 use App\Models\Api\Ynov\parameter\User;
 use App\Models\Api\Ynov\Rdv;
 use App\Models\Api\Ynov\UserContrat;
@@ -41,7 +42,7 @@ class RdvController extends Controller
             $categoryUuid
         );
 
-        if (empty($motifs)) {
+        if ($motifs->isEmpty()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Aucun motif disponible.',
@@ -71,7 +72,7 @@ class RdvController extends Controller
             'success' => true,
             'message' => $message,
             'code' => 'MOTIFS_LISTED',
-            'data' => $motifs,
+            'data' => TypePrestationResource::collection($motifs),
             'meta' => [
                 'total' => count($motifs),
                 'filter_impact' => $impact,
@@ -88,7 +89,7 @@ class RdvController extends Controller
      */
     public function getProduitsTransformation(string $uuid_rdvs): JsonResponse
     {
-        $rdv = Rdv::where('uuid_rdvs', $uuid_rdvs)->firstOrFail();
+        $rdv = Rdv::where('uuid_rdvs', $uuid_rdvs)->first();
         $produits = $this->rdvService->getProduitsTransformation($rdv);
 
         return response()->json([

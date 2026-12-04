@@ -7,7 +7,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Ynov\Prestation\PrestationListRequest;
 use App\Http\Requests\Api\Ynov\Prestation\StorePrestationRequest;
 use App\Http\Requests\Api\Ynov\Prestation\UpdatePrestationRequest;
+use App\Http\Resources\Api\Ynov\CategoryTypePrestationResource;
 use App\Http\Resources\Api\Ynov\PrestationResource;
+use App\Http\Resources\Api\Ynov\TypePrestationResource;
 use App\Models\Api\Ynov\parameter\CategoryTypePrestation;
 use App\Models\Api\Ynov\parameter\TypePrestation;
 use App\Services\Api\Ynov\Prestation\PrestationService;
@@ -54,7 +56,7 @@ class PrestationController extends Controller
             'success' => true,
             'message' => 'Liste des catégories de prestations.',
             'code' => 'CATEGORIES_LISTED',
-            'data' => $categories,
+            'data' => CategoryTypePrestationResource::collection($categories),
             'meta' => [
                 'current_page' => $categories->currentPage(),
                 'per_page' => $categories->perPage(),
@@ -105,7 +107,9 @@ class PrestationController extends Controller
     {
         $category = CategoryTypePrestation::where('uuid_category_type_prestations', $uuid_category)
             ->with(['typePrestations' => function ($q) {
-                $q->where('status', 'actif')->orderBy('libelle');
+                $q->where('status', 'actif')
+                    ->orderBy('libelle')
+                    ->with(['produitPrestations.partner', 'produitPrestations.produit']);
             }])
             ->firstOrFail();
 
@@ -122,7 +126,7 @@ class PrestationController extends Controller
             'success' => true,
             'message' => 'Détails de la catégorie.',
             'code' => 'CATEGORY_FOUND',
-            'data' => $category,
+            'data' => new CategoryTypePrestationResource($category),
         ]);
     }
 
@@ -195,7 +199,11 @@ class PrestationController extends Controller
      */
     public function types(Request $request): JsonResponse
     {
-        $query = TypePrestation::with('category');
+        $query = TypePrestation::with([
+            'category',
+            'produitPrestations.partner',
+            'produitPrestations.produit',
+        ]);
 
         if ($request->has('category_uuid')) {
             $query->where('category_uuid', $request->category_uuid);
@@ -231,7 +239,7 @@ class PrestationController extends Controller
             'success' => true,
             'message' => 'Liste des types de prestations.',
             'code' => 'TYPES_LISTED',
-            'data' => $types,
+            'data' => TypePrestationResource::collection($types),
             'meta' => [
                 'current_page' => $types->currentPage(),
                 'per_page' => $types->perPage(),
@@ -266,7 +274,9 @@ class PrestationController extends Controller
                 'success' => true,
                 'message' => 'Type de prestation créé avec succès.',
                 'code' => 'TYPE_PRESTATION_CREATED',
-                'data' => $type,
+                'data' => new TypePrestationResource(
+                    $type->loadMissing(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
+                ),
             ], 201);
         } catch (ValidationException $e) {
             return response()->json([
@@ -284,9 +294,7 @@ class PrestationController extends Controller
     public function showType(string $uuid_type): JsonResponse
     {
         $type = TypePrestation::where('uuid_type_prestation', $uuid_type)
-            ->with(['category', 'produits' => function ($q) {
-                $q->where('statut', 'actif')->orderBy('libelle');
-            }])
+            ->with(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
             ->firstOrFail();
 
         if (!$type) {
@@ -302,7 +310,7 @@ class PrestationController extends Controller
             'success' => true,
             'message' => 'Détails du type de prestation.',
             'code' => 'TYPE_PRESTATION_FOUND',
-            'data' => $type,
+            'data' => new TypePrestationResource($type),
         ]);
     }
 
@@ -334,7 +342,9 @@ class PrestationController extends Controller
                 'success' => true,
                 'message' => 'Type de prestation mis à jour.',
                 'code' => 'TYPE_PRESTATION_UPDATED',
-                'data' => $updated,
+                'data' => new TypePrestationResource(
+                    $updated->loadMissing(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
+                ),
             ]);
         } catch (ValidationException $e) {
             return response()->json([

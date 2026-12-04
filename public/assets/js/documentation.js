@@ -174,6 +174,11 @@
                 icon: "fa-clipboard-check",
             },
 
+            documents_requis: {
+                label: "Documents Requis",
+                icon: "fa-file-earmark-text",
+            },
+
             group_notifs: {
                 label: "Groupes de Notifications",
                 icon: "fa-layer-group",
@@ -14226,6 +14231,398 @@
             },
 
             // ============================================================
+            // DOCUMENTS REQUIS
+            // ============================================================
+            {
+                id: "documents-requis-list",
+                module: "documents_requis",
+                name: "Liste des documents requis",
+                description:
+                    "Récupère la liste paginée des documents requis avec filtres par recherche, statut et module. Un document requis peut être associé à plusieurs modules (E-PRESTATION, E-SINISTRE, E-SOUSCRIPTION, E-RDV).",
+                method: "GET",
+                path: "/documents-requis",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    query: {
+                        search: {
+                            type: "string",
+                            required: false,
+                            description: "Recherche textuelle sur le code, le libellé ou la description",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            description: "Filtrer par statut",
+                        },
+                        module: {
+                            type: "string",
+                            required: false,
+                            description: "Filtrer par module (E-RDV, E-PRESTATION, E-SINISTRE, E-SOUSCRIPTION)",
+                        },
+                        per_page: {
+                            type: "integer",
+                            required: false,
+                            default: 15,
+                            description: "Nombre d’éléments par page",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Liste récupérée avec succès",
+                        example: {
+                            success: true,
+                            message: "Liste des documents requis récupérée.",
+                            code: "DOCUMENTS_REQUIS_LISTED",
+                            data: [
+                                {
+                                    uuid_document_requis: "550e8400-e29b-41d4-a716-446655440001",
+                                    code: "DOCREQ-ABC12",
+                                    libelle: "Carte nationale d'identité",
+                                    description: "Copie recto-verso de la pièce d'identité",
+                                    module: ["E-PRESTATION", "E-SINISTRE", "E-SOUSCRIPTION", "E-RDV"],
+                                    status: "actif",
+                                    created_at: "2026-12-04T12:00:00.000000Z",
+                                    updated_at: "2026-12-04T12:00:00.000000Z",
+                                },
+                            ],
+                            meta: {
+                                current_page: 1,
+                                per_page: 15,
+                                total: 1,
+                                last_page: 1,
+                            },
+                        },
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-actives",
+                module: "documents_requis",
+                name: "Liste des documents requis actifs",
+                description:
+                    "Récupère uniquement les documents requis actifs, classés par libellé. Utile pour alimenter un select de documents.",
+                method: "GET",
+                path: "/documents-requis/actives",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Documents actifs récupérés",
+                        example: {
+                            success: true,
+                            message: "Documents requis actifs récupérés.",
+                            code: "DOCUMENTS_REQUIS_ACTIVE_LISTED",
+                            data: [
+                                {
+                                    uuid_document_requis: "...",
+                                    code: "DOCREQ-ABC12",
+                                    libelle: "Carte nationale d'identité",
+                                    description: "Copie recto-verso de la pièce d'identité",
+                                    module: ["E-PRESTATION"],
+                                    status: "actif",
+                                },
+                            ],
+                        },
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-show",
+                module: "documents_requis",
+                name: "Détails d'un document requis",
+                description:
+                    "Récupère les détails d'un document requis spécifique par UUID.",
+                method: "GET",
+                path: "/documents-requis/{uuid}",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du document requis",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Document requis trouvé",
+                        example: {
+                            success: true,
+                            message: "Détails du document requis.",
+                            code: "DOCUMENT_REQUIS_FOUND",
+                            data: {
+                                uuid_document_requis: "550e8400-e29b-41d4-a716-446655440001",
+                                code: "DOCREQ-ABC12",
+                                libelle: "Carte nationale d'identité",
+                                description: "Copie recto-verso de la pièce d'identité",
+                                module: ["E-PRESTATION", "E-SINISTRE"],
+                                status: "actif",
+                            },
+                        },
+                    },
+                    {
+                        status: 404,
+                        description: "Document requis non trouvé",
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-create",
+                module: "documents_requis",
+                name: "Créer un document requis",
+                description:
+                    "Crée un document requis. Le code est généré automatiquement (format DOCREQ-XXX99).",
+                method: "POST",
+                path: "/documents-requis",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    body: {
+                        libelle: {
+                            type: "string",
+                            required: true,
+                            max: 255,
+                            description: "Libellé du document requis",
+                        },
+                        description: {
+                            type: "string",
+                            required: false,
+                            description: "Description ou précision sur le document",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            default: "actif",
+                            description: "Statut du document requis",
+                        },
+                        module: {
+                            type: "array",
+                            required: false,
+                            description: "Modules associés au document requis",
+                        },
+                        "module.*": {
+                            type: "string",
+                            description: "Module cible (E-RDV, E-PRESTATION, E-SINISTRE, E-SOUSCRIPTION)",
+                        },
+                    },
+                },
+                exampleRequest: {
+                    libelle: "Justificatif de domicile",
+                    description: "Facture de moins de 3 mois",
+                    status: "actif",
+                    module: ["E-PRESTATION", "E-SOUSCRIPTION"],
+                },
+                responses: [
+                    {
+                        status: 201,
+                        description: "Document requis créé avec succès",
+                        example: {
+                            success: true,
+                            message: "Document requis créé avec succès.",
+                            code: "DOCUMENT_REQUIS_CREATED",
+                            data: {
+                                uuid_document_requis: "...",
+                                code: "DOCREQ-XYZ98",
+                                libelle: "Justificatif de domicile",
+                                description: "Facture de moins de 3 mois",
+                                module: ["E-PRESTATION", "E-SOUSCRIPTION"],
+                                status: "actif",
+                            },
+                        },
+                    },
+                    {
+                        status: 422,
+                        description: "Erreur de validation",
+                        example: {
+                            success: false,
+                            message: "Erreur de validation.",
+                            errors: {
+                                libelle: ["Le libellé est obligatoire."],
+                            },
+                        },
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-update",
+                module: "documents_requis",
+                name: "Modifier un document requis",
+                description:
+                    "Met à jour un document requis existant. Le code généré n'est pas modifiable.",
+                method: "PUT",
+                path: "/documents-requis/{uuid}",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du document requis",
+                        },
+                    },
+                    body: {
+                        libelle: {
+                            type: "string",
+                            required: false,
+                            max: 255,
+                            description: "Libellé du document requis",
+                        },
+                        description: {
+                            type: "string",
+                            required: false,
+                            description: "Description ou précision sur le document",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            description: "Statut du document requis",
+                        },
+                        module: {
+                            type: "array",
+                            required: false,
+                            description: "Modules associés au document requis",
+                        },
+                        "module.*": {
+                            type: "string",
+                            description: "Module cible",
+                        },
+                    },
+                },
+                exampleRequest: {
+                    libelle: "Justificatif de domicile de moins de 3 mois",
+                    module: ["E-PRESTATION", "E-SOUSCRIPTION", "E-SINISTRE"],
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Document requis mis à jour",
+                        example: {
+                            success: true,
+                            message: "Document requis mis à jour avec succès.",
+                            code: "DOCUMENT_REQUIS_UPDATED",
+                            data: {
+                                uuid_document_requis: "...",
+                                code: "DOCREQ-XYZ98",
+                                libelle: "Justificatif de domicile de moins de 3 mois",
+                                module: ["E-PRESTATION", "E-SOUSCRIPTION", "E-SINISTRE"],
+                                status: "actif",
+                            },
+                        },
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-toggle",
+                module: "documents_requis",
+                name: "Activer / désactiver un document requis",
+                description:
+                    "Bascule le statut d'un document requis entre actif et inactif.",
+                method: "PATCH",
+                path: "/documents-requis/{uuid}/toggle",
+                isProtected: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du document requis",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Statut mis à jour",
+                        example: {
+                            success: true,
+                            message: "Statut du document requis mis à jour.",
+                            code: "DOCUMENT_REQUIS_TOGGLED",
+                            data: {
+                                uuid_document_requis: "...",
+                                status: "inactif",
+                            },
+                        },
+                    },
+                ],
+            },
+            {
+                id: "documents-requis-delete",
+                module: "documents_requis",
+                name: "Supprimer un document requis",
+                description:
+                    "Supprime un document requis (suppression logique).",
+                method: "DELETE",
+                path: "/documents-requis/{uuid}",
+                isProtected: true,
+                isDestructive: true,
+                headers: {
+                    Authorization: "Bearer {token}",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid: {
+                            type: "uuid",
+                            required: true,
+                            description: "UUID du document requis",
+                        },
+                    },
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Document requis supprimé",
+                        example: {
+                            success: true,
+                            message: "Document requis supprimé avec succès.",
+                            code: "DOCUMENT_REQUIS_DELETED",
+                        },
+                    },
+                    {
+                        status: 400,
+                        description: "Suppression impossible",
+                        example: {
+                            success: false,
+                            message: "Impossible de supprimer ce document requis.",
+                            code: "DOCUMENT_REQUIS_DELETE_FAILED",
+                        },
+                    },
+                ],
+            },
+
+            // ============================================================
             // GROUPES DE NOTIFICATION
             // ============================================================
 
@@ -18977,7 +19374,7 @@
                 module: "produits",
                 name: "Prestations d'un produit",
                 description:
-                    "Récupère toutes les prestations associées à un produit.",
+                    "Récupère toutes les prestations associées à un produit au format TypePrestationResource. Quand `partner_uuid` est fourni, une seule configuration est retournée par type de prestation : la config spécifique au partenaire si elle existe, sinon la config globale (partner_uuid NULL). Chaque item expose à plat `display_label` (libellé d'affichage effectif), `partner_uuid`, `produit_uuid`, `partner`, `produit` et `document_requis` (documents résolus).",
                 method: "GET",
                 path: "/produits/{uuid_produit}/prestations",
                 isProtected: true,
@@ -18994,6 +19391,14 @@
                             description: "UUID du produit",
                         },
                     },
+                    query: {
+                        partner_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description:
+                                "UUID du partenaire : applique la règle de fallback (config partenaire > config globale)",
+                        },
+                    },
                 },
                 responses: [
                     {
@@ -19008,16 +19413,43 @@
                                     uuid_type_prestation: "...",
                                     code: "DECES",
                                     libelle: "Décès",
+                                    display_label: "Décès (Partenaire X)",
+                                    description: "Déclaration de décès",
+                                    category_uuid: "...",
                                     impact: "1",
+                                    impact_label: "Sortie portefeuille",
+                                    delai_traitement: 30,
+                                    status: "actif",
                                     category: {
                                         uuid: "...",
+                                        uuid_category_type_prestations: "...",
+                                        code: "GAR",
                                         libelle: "Garanties",
-                                    },
-                                    pivot: {
+                                        description: "Garanties principales",
                                         status: "actif",
-                                        produit_type: "Principal",
-                                        uuid_product_prestation: "...",
                                     },
+                                    partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: {
+                                        uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
+                                        code: "PARTNER_X",
+                                        designation: "Partenaire X",
+                                    },
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                    },
+                                    document_requis: [
+                                        {
+                                            uuid_document_requis: "550e8400-e29b-41d4-a716-446655440001",
+                                            code: "DOCREQ-ABC12",
+                                            libelle: "Carte nationale d'identité",
+                                        },
+                                    ],
+                                    created_at: "2026-09-29 11:54:27",
+                                    updated_at: "2026-09-29 11:54:27",
+                                    deleted_at: null,
                                 },
                             ],
                         },
@@ -19058,6 +19490,12 @@
                             required: false,
                             description: "Recherche textuelle",
                         },
+                        partner_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description:
+                                "UUID du partenaire : exclut uniquement les types déjà configurés pour ce partenaire exact",
+                        },
                     },
                 },
                 responses: [
@@ -19073,11 +19511,29 @@
                                     uuid_type_prestation: "...",
                                     code: "INVALIDITE",
                                     libelle: "Invalidité",
+                                    display_label: "Invalidité",
+                                    description: "Demande d'invalidité",
+                                    category_uuid: "...",
                                     impact: "0",
+                                    impact_label: "Non sortie portefeuille",
+                                    delai_traitement: null,
+                                    status: "actif",
                                     category: {
                                         uuid: "...",
+                                        uuid_category_type_prestations: "...",
+                                        code: "GAR",
                                         libelle: "Garanties",
+                                        description: "Garanties principales",
+                                        status: "actif",
                                     },
+                                    partner_uuid: null,
+                                    produit_uuid: null,
+                                    partner: null,
+                                    produit: null,
+                                    document_requis: [],
+                                    created_at: "2026-09-29 11:54:27",
+                                    updated_at: "2026-09-29 11:54:27",
+                                    deleted_at: null,
                                 },
                             ],
                         },
@@ -19128,6 +19584,29 @@
                             default: "actif",
                             description: "Statut de l'association",
                         },
+                        partner_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description:
+                                "UUID du partenaire (NULL = configuration globale pour tous les partenaires). Un même type de prestation peut avoir une config globale ET des configs spécifiques par partenaire.",
+                        },
+                        document_requis: {
+                            type: "array",
+                            required: false,
+                            description:
+                                "Liste des UUID des documents requis (documents_requis.uuid_document_requis)",
+                        },
+                        "document_requis.*": {
+                            type: "uuid",
+                            description: "UUID d'un document requis",
+                        },
+                        display_label: {
+                            type: "string",
+                            required: false,
+                            max: 255,
+                            description:
+                                "Libellé d'affichage du type de prestation pour ce partenaire",
+                        },
                     },
                 },
                 exampleRequest: {
@@ -19137,6 +19616,12 @@
                         "550e8400-e29b-41d4-a716-446655440005",
                     ],
                     status: "actif",
+                    partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                    document_requis: [
+                        "550e8400-e29b-41d4-a716-446655440001",
+                        "550e8400-e29b-41d4-a716-446655440002",
+                    ],
+                    display_label: "Décès (Partenaire X)",
                 },
                 responses: [
                     {
@@ -19197,6 +19682,104 @@
                             message:
                                 "Toutes les prestations sélectionnées sont déjà associées à ce produit.",
                             code: "PRESTATION_ASSIGN_ERROR",
+                        },
+                    },
+                ],
+            },
+
+            {
+                id: "produit-prestations-update",
+                module: "produits",
+                name: "Modifier la configuration d'une association",
+                description:
+                    "Met à jour la configuration d'une association produit/prestation : partenaire, documents requis, libellé d'affichage et statut. Utilisé pour créer une variante par partenaire ou ajuster les documents affichés.",
+                method: "PUT",
+                path: "/produits/prestations/{uuid_association}",
+                isProtected: true,
+                permissionsRequired: ["produits.modifier"],
+                headers: {
+                    Authorization: "Bearer {token}",
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                requestParams: {
+                    path: {
+                        uuid_association: {
+                            type: "uuid",
+                            required: true,
+                            description:
+                                "UUID de l'association (uuid_product_prestation)",
+                        },
+                    },
+                    body: {
+                        partner_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description:
+                                "UUID du partenaire (NULL = configuration globale). Doit rester unique sur le triplet produit/type/partenaire.",
+                        },
+                        document_requis: {
+                            type: "array",
+                            required: false,
+                            description:
+                                "Liste des UUID des documents requis (documents_requis.uuid_document_requis)",
+                        },
+                        "document_requis.*": {
+                            type: "uuid",
+                            description: "UUID d'un document requis",
+                        },
+                        display_label: {
+                            type: "string",
+                            required: false,
+                            max: 255,
+                            description:
+                                "Libellé d'affichage du type de prestation pour ce partenaire",
+                        },
+                        status: {
+                            type: "string",
+                            required: false,
+                            enum: ["actif", "inactif"],
+                            description: "Statut de l'association",
+                        },
+                    },
+                },
+                exampleRequest: {
+                    partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                    document_requis: [
+                        "550e8400-e29b-41d4-a716-446655440001",
+                    ],
+                    display_label: "Décès (Partenaire X)",
+                },
+                responses: [
+                    {
+                        status: 200,
+                        description: "Configuration mise à jour",
+                        example: {
+                            success: true,
+                            message: "Configuration de la prestation mise à jour.",
+                            code: "PRESTATION_ASSOCIATION_UPDATED",
+                            data: {
+                                uuid_product_prestation: "...",
+                                produit_uuid: "...",
+                                type_prestation_uuid: "...",
+                                partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                                document_requis: [
+                                    "550e8400-e29b-41d4-a716-446655440001",
+                                ],
+                                display_label: "Décès (Partenaire X)",
+                                status: "actif",
+                            },
+                        },
+                    },
+                    {
+                        status: 422,
+                        description:
+                            "Erreur de validation ou configuration déjà existante pour ce partenaire",
+                        example: {
+                            success: false,
+                            message:
+                                "Une configuration existe déjà pour ce partenaire.",
+                            code: "PRESTATION_ASSOCIATION_UPDATE_ERROR",
                         },
                     },
                 ],
@@ -19642,7 +20225,7 @@
                 module: "prestations",
                 name: "Motifs de prestations avec montant maximum",
                 description:
-                    "Récupère tous les motifs de prestations pour un produit via son code, avec le montant maximum disponible (15% du cumul des cotisations à terme). Les motifs sont organisés en deux sections : les motifs TECH (catégorie technique) et 'Autres motifs' pour toutes les autres catégories. Utilisé lors de la création d'une demande de prestation.",
+                    "Récupère tous les motifs de prestations pour un produit via son code, avec le montant maximum disponible (15% du cumul des cotisations à terme). Les motifs sont des TypePrestation au format TypePrestationResource : `display_label`, `partner_uuid`, `produit_uuid`, `partner`, `produit` et `document_requis` (résolus) reflètent la configuration produit_prestation du produit. Les motifs sont organisés en deux sections : les motifs TECH (catégorie technique) et 'Autres motifs' pour toutes les autres catégories. Utilisé lors de la création d'une demande de prestation.",
                 method: "GET",
                 path: "/prestations/motifs",
                 isProtected: true,
@@ -19688,27 +20271,59 @@
                                     uuid_type_prestation: "550e8400-e29b-41d4-a716-446655440002",
                                     code: "RACHAT_PARTIEL",
                                     libelle: "Rachat partiel",
+                                    display_label: "Rachat partiel",
                                     description: "Rachat partiel du capital",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     impact: "0",
                                     impact_label: "Non sortie portefeuille",
+                                    delai_traitement: null,
+                                    status: "actif",
                                     category: {
                                         uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440001",
                                         code: "TECH",
                                         libelle: "Technique",
+                                        description: "Motifs techniques",
+                                        status: "actif",
                                     },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "YAK_2020",
+                                        libelle: "YAK 2020",
+                                    },
+                                    document_requis: [],
                                 },
                                 {
                                     uuid_type_prestation: "550e8400-e29b-41d4-a716-446655440003",
                                     code: "RACHAT_TOTAL",
                                     libelle: "Rachat total",
+                                    display_label: "Rachat total",
                                     description: "Rachat total du capital",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     impact: "1",
                                     impact_label: "Sortie portefeuille",
+                                    delai_traitement: null,
+                                    status: "actif",
                                     category: {
                                         uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440001",
                                         code: "TECH",
                                         libelle: "Technique",
+                                        description: "Motifs techniques",
+                                        status: "actif",
                                     },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "YAK_2020",
+                                        libelle: "YAK 2020",
+                                    },
+                                    document_requis: [],
                                 },
                                 {
                                     uuid_type_prestation: "autre",
@@ -19727,27 +20342,59 @@
                                             uuid_type_prestation: "550e8400-e29b-41d4-a716-446655440004",
                                             code: "MODIFICATION_COORDONNEES",
                                             libelle: "Modification coordonnées",
+                                            display_label: "Modification coordonnées",
                                             description: "Modification des coordonnées personnelles",
+                                            category_uuid: "550e8400-e29b-41d4-a716-446655440002",
                                             impact: "0",
                                             impact_label: "Non sortie portefeuille",
+                                            delai_traitement: null,
+                                            status: "actif",
                                             category: {
                                                 uuid: "550e8400-e29b-41d4-a716-446655440002",
+                                                uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440002",
                                                 code: "ADMIN",
                                                 libelle: "Administratif",
+                                                description: "Motifs administratifs",
+                                                status: "actif",
                                             },
+                                            partner_uuid: null,
+                                            produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                            partner: null,
+                                            produit: {
+                                                uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                                code: "YAK_2020",
+                                                libelle: "YAK 2020",
+                                            },
+                                            document_requis: [],
                                         },
                                         {
                                             uuid_type_prestation: "550e8400-e29b-41d4-a716-446655440005",
                                             code: "CORRECTION_NOM",
                                             libelle: "Correction nom",
+                                            display_label: "Correction nom",
                                             description: "Correction du nom sur le contrat",
+                                            category_uuid: "550e8400-e29b-41d4-a716-446655440002",
                                             impact: "0",
                                             impact_label: "Non sortie portefeuille",
+                                            delai_traitement: null,
+                                            status: "actif",
                                             category: {
                                                 uuid: "550e8400-e29b-41d4-a716-446655440002",
+                                                uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440002",
                                                 code: "ADMIN",
                                                 libelle: "Administratif",
+                                                description: "Motifs administratifs",
+                                                status: "actif",
                                             },
+                                            partner_uuid: null,
+                                            produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                            partner: null,
+                                            produit: {
+                                                uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                                code: "YAK_2020",
+                                                libelle: "YAK 2020",
+                                            },
+                                            document_requis: [],
                                         },
                                     ],
                                 },
@@ -20708,8 +21355,28 @@
                                         },
                                         type_prestation: {
                                             uuid_type_prestation: "...",
-                                            libelle: "Rachat total",
                                             code: "RT",
+                                            libelle: "Rachat total",
+                                            display_label: "Rachat total",
+                                            description: "Rachat total du capital",
+                                            category_uuid: "...",
+                                            impact: "1",
+                                            impact_label: "Sortie portefeuille",
+                                            delai_traitement: null,
+                                            status: "actif",
+                                            category: {
+                                                uuid: "...",
+                                                uuid_category_type_prestations: "...",
+                                                code: "TECH",
+                                                libelle: "Technique",
+                                                description: "Motifs techniques",
+                                                status: "actif",
+                                            },
+                                            partner_uuid: null,
+                                            produit_uuid: null,
+                                            partner: null,
+                                            produit: null,
+                                            document_requis: [],
                                         },
                                         montant: 150000,
                                         status: "en_attente",
@@ -21057,7 +21724,21 @@
                                         },
                                         type_prestation: {
                                             uuid_type_prestation: "...",
+                                            code: "VISA",
                                             libelle: "Visa",
+                                            display_label: "Visa",
+                                            description: null,
+                                            category_uuid: "...",
+                                            impact: "0",
+                                            impact_label: "Non sortie portefeuille",
+                                            delai_traitement: null,
+                                            status: "actif",
+                                            category: null,
+                                            partner_uuid: null,
+                                            produit_uuid: null,
+                                            partner: null,
+                                            produit: null,
+                                            document_requis: [],
                                         },
                                         gestionnaire: {
                                             uuid_user: "...",
@@ -21455,7 +22136,21 @@
                                 },
                                 type_prestation: {
                                     uuid_type_prestation: "...",
+                                    code: "VISA",
                                     libelle: "Visa",
+                                    display_label: "Visa",
+                                    description: null,
+                                    category_uuid: "...",
+                                    impact: "0",
+                                    impact_label: "Non sortie portefeuille",
+                                    delai_traitement: null,
+                                    status: "actif",
+                                    category: null,
+                                    partner_uuid: null,
+                                    produit_uuid: null,
+                                    partner: null,
+                                    produit: null,
+                                    document_requis: [],
                                 },
                             },
                         },
@@ -21617,7 +22312,7 @@
                 module: "prestations",
                 name: "Liste des catégories de prestations",
                 description:
-                    "Liste paginée des catégories de prestations avec leurs types associés.",
+                    "Liste paginée des catégories de prestations avec leurs types associés (format TypePrestationResource : display_label, partner, produit, document_requis).",
                 method: "GET",
                 path: "/prestations/categories",
                 isProtected: true,
@@ -21664,12 +22359,31 @@
                                         libelle: "Garanties",
                                         description: "Garanties principales",
                                         status: "actif",
-                                        type_prestations_count: 5,
+                                        types_count: 5,
                                         type_prestations: [
                                             {
                                                 uuid_type_prestation: "...",
                                                 code: "DECES",
                                                 libelle: "Décès",
+                                                display_label: "Décès",
+                                                description: "Déclaration de décès",
+                                                category_uuid: "...",
+                                                impact: "1",
+                                                impact_label: "Sortie portefeuille",
+                                                delai_traitement: 30,
+                                                status: "actif",
+                                                partner_uuid: null,
+                                                produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                                partner: null,
+                                                produit: {
+                                                    uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                                    code: "PERF_IND",
+                                                    libelle: "PERFORMA Individuel",
+                                                },
+                                                document_requis: [],
+                                                created_at: "2026-09-29 11:54:27",
+                                                updated_at: "2026-09-29 11:54:27",
+                                                deleted_at: null,
                                             },
                                         ],
                                     },
@@ -21782,13 +22496,39 @@
                                 libelle: "Garanties",
                                 description: "Garanties principales",
                                 status: "actif",
+                                types_count: 1,
                                 type_prestations: [
                                     {
                                         uuid_type_prestation: "...",
                                         code: "DECES",
                                         libelle: "Décès",
+                                        display_label: "Décès",
+                                        description: "Déclaration de décès",
+                                        category_uuid: "...",
                                         impact: "1",
+                                        impact_label: "Sortie portefeuille",
                                         delai_traitement: 30,
+                                        status: "actif",
+                                        category: {
+                                            uuid: "...",
+                                            uuid_category_type_prestations: "...",
+                                            code: "GAR",
+                                            libelle: "Garanties",
+                                            description: "Garanties principales",
+                                            status: "actif",
+                                        },
+                                        partner_uuid: null,
+                                        produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                        partner: null,
+                                        produit: {
+                                            uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                            code: "PERF_IND",
+                                            libelle: "PERFORMA Individuel",
+                                        },
+                                        document_requis: [],
+                                        created_at: "2026-09-29 11:54:27",
+                                        updated_at: "2026-09-29 11:54:27",
+                                        deleted_at: null,
                                     },
                                 ],
                             },
@@ -21921,7 +22661,7 @@
                 module: "prestations",
                 name: "Liste des types de prestations",
                 description:
-                    "Liste paginée des types de prestations avec leur catégorie.",
+                    "Liste paginée des types de prestations avec leur catégorie. Chaque item inclut `display_label` (libellé d'affichage : display_label de la configuration produit_prestation si définie, sinon libelle), la configuration produit_prestation retenue (`partner_uuid`, `produit_uuid`, `partner`, `produit`, `document_requis` résolus). Quand `partner_uuid` est fourni, la configuration spécifique au partenaire est privilégiée, sinon la config globale (partner_uuid NULL).",
                 method: "GET",
                 path: "/prestations/types",
                 isProtected: true,
@@ -21954,6 +22694,12 @@
                             required: false,
                             description: "Recherche textuelle",
                         },
+                        partner_uuid: {
+                            type: "uuid",
+                            required: false,
+                            description:
+                                "UUID du partenaire : privilégie la config produit_prestation de ce partenaire pour display_label/partner/produit/document_requis",
+                        },
                     },
                 },
                 responses: [
@@ -21971,14 +22717,43 @@
                                         uuid_type_prestation: "...",
                                         code: "DECES",
                                         libelle: "Décès",
+                                        display_label: "Décès (Partenaire X)",
+                                        description: "Déclaration de décès",
+                                        category_uuid: "...",
                                         impact: "1",
+                                        impact_label: "Sortie portefeuille",
                                         delai_traitement: 30,
                                         status: "actif",
                                         category: {
                                             uuid: "...",
+                                            uuid_category_type_prestations: "...",
+                                            code: "GAR",
                                             libelle: "Garanties",
+                                            description: "Garanties principales",
+                                            status: "actif",
                                         },
-                                        produits_count: 12,
+                                        partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                                        produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                        partner: {
+                                            uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
+                                            code: "PARTNER_X",
+                                            designation: "Partenaire X",
+                                        },
+                                        produit: {
+                                            uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                            code: "PERF_IND",
+                                            libelle: "PERFORMA Individuel",
+                                        },
+                                        document_requis: [
+                                            {
+                                                uuid_document_requis: "550e8400-e29b-41d4-a716-446655440001",
+                                                code: "DOCREQ-ABC12",
+                                                libelle: "Carte nationale d'identité",
+                                            },
+                                        ],
+                                        created_at: "2026-09-29 11:54:27",
+                                        updated_at: "2026-09-29 11:54:27",
+                                        deleted_at: null,
                                     },
                                 ],
                                 total: 15,
@@ -22078,7 +22853,7 @@
                 module: "prestations",
                 name: "Détails d'un type de prestation",
                 description:
-                    "Récupère les détails d'un type de prestation avec ses produits associés.",
+                    "Récupère les détails d'un type de prestation avec sa catégorie et la configuration produit_prestation retenue (partner, produit, document_requis, display_label).",
                 method: "GET",
                 path: "/prestations/types/{uuid_type}",
                 isProtected: true,
@@ -22108,24 +22883,43 @@
                                 uuid_type_prestation: "...",
                                 code: "DECES",
                                 libelle: "Décès",
+                                display_label: "Décès (Partenaire X)",
+                                description: "Déclaration de décès",
+                                category_uuid: "...",
                                 impact: "1",
+                                impact_label: "Sortie portefeuille",
                                 delai_traitement: 30,
                                 status: "actif",
                                 category: {
                                     uuid: "...",
+                                    uuid_category_type_prestations: "...",
+                                    code: "GAR",
                                     libelle: "Garanties",
+                                    description: "Garanties principales",
+                                    status: "actif",
                                 },
-                                produits: [
+                                partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
+                                produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                partner: {
+                                    uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
+                                    code: "PARTNER_X",
+                                    designation: "Partenaire X",
+                                },
+                                produit: {
+                                    uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                    code: "PERF_IND",
+                                    libelle: "PERFORMA Individuel",
+                                },
+                                document_requis: [
                                     {
-                                        uuid_produit: "...",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
-                                        pivot: {
-                                            status: "actif",
-                                            produit_type: "Principal",
-                                        },
+                                        uuid_document_requis: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "DOCREQ-ABC12",
+                                        libelle: "Carte nationale d'identité",
                                     },
                                 ],
+                                created_at: "2026-09-29 11:54:27",
+                                updated_at: "2026-09-29 11:54:27",
+                                deleted_at: null,
                             },
                         },
                     },
@@ -22367,26 +23161,60 @@
                                         "550e8400-e29b-41d4-a716-446655440003",
                                     code: "DECES",
                                     libelle: "Décès",
+                                    display_label: "Décès",
                                     description: "Déclaration de décès",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440002",
                                     impact: "1",
                                     impact_label: "Sortie portefeuille",
+                                    delai_traitement: 30,
+                                    status: "actif",
                                     category: {
                                         uuid: "550e8400-e29b-41d4-a716-446655440002",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440002",
+                                        code: "GAR",
                                         libelle: "Garanties",
+                                        description: "Garanties principales",
+                                        status: "actif",
                                     },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                    },
+                                    document_requis: [],
                                 },
                                 {
                                     uuid_type_prestation:
                                         "550e8400-e29b-41d4-a716-446655440004",
                                     code: "INVALIDITE",
                                     libelle: "Invalidité",
+                                    display_label: "Invalidité",
                                     description: "Demande d'invalidité",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440002",
                                     impact: "1",
                                     impact_label: "Sortie portefeuille",
+                                    delai_traitement: 45,
+                                    status: "actif",
                                     category: {
                                         uuid: "550e8400-e29b-41d4-a716-446655440002",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440002",
+                                        code: "GAR",
                                         libelle: "Garanties",
+                                        description: "Garanties principales",
+                                        status: "actif",
                                     },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                    },
+                                    document_requis: [],
                                 },
                             ],
                             meta: {
@@ -22409,16 +23237,60 @@
                                         "550e8400-e29b-41d4-a716-446655440003",
                                     code: "DECES",
                                     libelle: "Décès",
+                                    display_label: "Décès",
+                                    description: "Déclaration de décès",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440002",
                                     impact: "1",
                                     impact_label: "Sortie portefeuille",
+                                    delai_traitement: 30,
+                                    status: "actif",
+                                    category: {
+                                        uuid: "550e8400-e29b-41d4-a716-446655440002",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440002",
+                                        code: "GAR",
+                                        libelle: "Garanties",
+                                        description: "Garanties principales",
+                                        status: "actif",
+                                    },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                    },
+                                    document_requis: [],
                                 },
                                 {
                                     uuid_type_prestation:
                                         "550e8400-e29b-41d4-a716-446655440006",
                                     code: "PAIEMENT",
                                     libelle: "Paiement",
+                                    display_label: "Paiement",
+                                    description: "Demande de paiement",
+                                    category_uuid: "550e8400-e29b-41d4-a716-446655440005",
                                     impact: "0",
                                     impact_label: "Non sortie portefeuille",
+                                    delai_traitement: null,
+                                    status: "actif",
+                                    category: {
+                                        uuid: "550e8400-e29b-41d4-a716-446655440005",
+                                        uuid_category_type_prestations: "550e8400-e29b-41d4-a716-446655440005",
+                                        code: "ADMIN",
+                                        libelle: "Administratif",
+                                        description: "Motifs administratifs",
+                                        status: "actif",
+                                    },
+                                    partner_uuid: null,
+                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
+                                    partner: null,
+                                    produit: {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                    },
+                                    document_requis: [],
                                 },
                             ],
                             meta: {

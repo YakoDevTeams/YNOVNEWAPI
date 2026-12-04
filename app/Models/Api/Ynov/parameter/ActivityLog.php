@@ -109,6 +109,7 @@ class ActivityLog extends Model
             'signature_request' => \App\Models\Api\Ynov\SignatureRequest::class,
             'jour_ferie' => \App\Models\Api\Ynov\parameter\JourFerie::class,
             'motif_traitement' => \App\Models\Api\Ynov\parameter\MotifTraitement::class,
+            'document_requis' => \App\Models\Api\Ynov\parameter\DocumentRequis::class,
             'document' => \App\Models\Api\Ynov\Esouscription\Document::class,
             'faq_category' => \App\Models\Api\Ynov\parameter\FaqCategory::class,
             'faq' => \App\Models\Api\Ynov\parameter\Faq::class,

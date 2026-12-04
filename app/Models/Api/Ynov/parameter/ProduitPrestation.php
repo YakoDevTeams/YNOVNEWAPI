@@ -27,6 +27,9 @@ class ProduitPrestation extends Model
         'produit_uuid',
         'produit_type',
         'type_prestation_uuid',
+        'partner_uuid',
+        'document_requis',
+        'display_label',
         'status',
         'created_by',
         'updated_by',
@@ -34,6 +37,7 @@ class ProduitPrestation extends Model
     ];
 
     protected $casts = [
+        'document_requis' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',
@@ -60,6 +64,32 @@ class ProduitPrestation extends Model
     public function typePrestation()
     {
         return $this->belongsTo(TypePrestation::class, 'type_prestation_uuid', 'uuid_type_prestation');
+    }
+
+    /**
+     * Relation avec le partenaire (nullable : NULL = tous les partenaires)
+     */
+    public function partner()
+    {
+        return $this->belongsTo(Partner::class, 'partner_uuid', 'uuid_partner');
+    }
+
+    /**
+     * Documents requis résolus depuis le JSON document_requis
+     */
+    public function documentsRequis()
+    {
+        $uuids = $this->document_requis ?? [];
+
+        if (!is_array($uuids) || empty($uuids)) {
+            return collect();
+        }
+
+        return DocumentRequis::query()
+            ->whereIn('uuid_document_requis', $uuids)
+            ->actif()
+            ->orderBy('libelle', 'asc')
+            ->get();
     }
 
     /**
@@ -116,5 +146,32 @@ class ProduitPrestation extends Model
     public function scopeByProduitType($query, string $produitType)
     {
         return $query->where('produit_type', $produitType);
+    }
+
+    /**
+     * Scope pour un partenaire spécifique (inclut la config globale partner_uuid NULL)
+     */
+    public function scopeForPartnerOrDefault($query, ?string $partnerUuid)
+    {
+        if ($partnerUuid === null) {
+            return $query->whereNull('partner_uuid');
+        }
+
+        return $query->where(function ($q) use ($partnerUuid) {
+            $q->where('partner_uuid', $partnerUuid)
+                ->orWhereNull('partner_uuid');
+        });
+    }
+
+    /**
+     * Scope pour une correspondance stricte de partenaire
+     */
+    public function scopeForPartner($query, ?string $partnerUuid)
+    {
+        if ($partnerUuid === null) {
+            return $query->whereNull('partner_uuid');
+        }
+
+        return $query->where('partner_uuid', $partnerUuid);
     }
 }

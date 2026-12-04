@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Ynov\AgenceController;
 use App\Http\Controllers\Api\Ynov\AuditLogController;
 use App\Http\Controllers\Api\Ynov\AuthController;
 use App\Http\Controllers\Api\Ynov\DeviceController;
+use App\Http\Controllers\Api\Ynov\DocumentRequisController;
 use App\Http\Controllers\Api\Ynov\EmailVerificationController;
 use App\Http\Controllers\Api\Ynov\Esouscription\ActeurController;
 use App\Http\Controllers\Api\Ynov\Esouscription\CheckController;
@@ -388,6 +389,22 @@ Route::prefix('v1')->middleware([
             ->middleware('permission:motif_traitements.supprimer');
     });
 
+    Route::prefix('documents-requis')->group(function () {
+        Route::get('/', [DocumentRequisController::class, 'index']);
+
+        Route::get('actives', [DocumentRequisController::class, 'actives']);
+
+        Route::get('{uuid}', [DocumentRequisController::class, 'show']);
+
+        Route::post('/', [DocumentRequisController::class, 'store']);
+
+        Route::put('{uuid}', [DocumentRequisController::class, 'update']);
+
+        Route::patch('{uuid}/toggle', [DocumentRequisController::class, 'toggle']);
+
+        Route::delete('{uuid}', [DocumentRequisController::class, 'destroy']);
+    });
+
     Route::post('permissions', [PermissionController::class, 'store'])->middleware('permission:permissions.creer');
     Route::put('permissions/{uuid_permission}', [PermissionController::class, 'update'])->middleware('permission:permissions.modifier');
     Route::delete('permissions/{uuid_permission}', [PermissionController::class, 'destroy'])->middleware('permission:permissions.supprimer');
@@ -725,6 +742,9 @@ Route::prefix('v1')->middleware([
         Route::post('{uuid_produit}/prestations', [ProduitController::class, 'assignPrestation'])
             ->middleware('permission:produits.modifier');
         
+        Route::put('prestations/{uuid_association}', [ProduitController::class, 'updatePrestationAssociation'])
+            ->middleware('permission:produits.modifier');
+
         Route::delete('prestations/{uuid_association}', [ProduitController::class, 'removePrestation'])
             ->middleware('permission:produits.modifier');
         
