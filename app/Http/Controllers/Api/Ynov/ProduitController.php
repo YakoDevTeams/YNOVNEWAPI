@@ -143,6 +143,13 @@ class ProduitController extends Controller
     {
         $produit = $this->produitService->getProduitWithDetails($uuid_produit);
 
+        $produit->setRelation(
+            'typePrestations',
+            $produit->typePrestations
+                ->map(fn ($type) => (new TypePrestationResource($type))->toArray(request()))
+                ->values()
+        );
+
         return response()->json([
             'success' => true,
             'message' => 'Détails du produit.',
