@@ -2495,6 +2495,25 @@
             },
 
             {
+                id: "partner-products-restore",
+                module: "souscription",
+                name: "Restaurer une association produit-partenaire",
+                description: "Réactive l'association produit-partenaire en définissant son état à actif.",
+                method: "POST",
+                path: "/param/restore-product-partner/{uuid}",
+                isProtected: true,
+                headers: { Authorization: "******", Accept: "application/json" },
+                requestParams: {
+                    path: { uuid: { type: "string", required: true, description: "UUID de l'association" } },
+                },
+                responses: [
+                    { status: 200, description: "Association produit-partenaire restaurée." },
+                    { status: 404, description: "Association produit-partenaire introuvable." },
+                    { status: 500, description: "Erreur lors de la restauration de l'association." },
+                ],
+            },
+
+            {
                 id: "reseau-products-create",
                 module: "souscription",
                 name: "Associer un produit à un réseau",

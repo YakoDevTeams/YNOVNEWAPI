@@ -631,6 +631,59 @@ class ParamController extends Controller
             ], 500);
         }
     }
+    /**
+     * Restore un produit configuré pour un partenaire.
+     */
+    public function restorePartnerProduct(Request $request, $uuid)
+    {
+        DB::beginTransaction();
+        try {
+            $partnerProduct = PartnerProduct::where('uuid', $uuid)->first();
+            if (!$partnerProduct) {
+                DB::rollBack();
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Produit du partenaire introuvable',
+                    'code' => 404,
+                ], 404);
+            }
+
+            $oldValues = $partnerProduct->toArray();
+            $partnerProduct->update(['etat' => 'actif']);
+
+            ActivityLog::log([
+                'user_uuid' => $request->user()?->uuid_user,
+                'action' => 'restore',
+                'action_type' => 'crud',
+                'module' => 'partner_products',
+                'description' => "Restauration du produit du partenaire {$partnerProduct->partner_uuid}",
+                'resource_type' => 'partner_product',
+                'resource_id' => $partnerProduct->uuid,
+                'old_values' => $oldValues,
+                'new_values' => 'actif',
+                'level' => 'info',
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Produit du partenaire restauré avec succès',
+                'code' => 200,
+                'data' => $partnerProduct->fresh(),
+            ], 200);
+        } catch (Throwable $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Une erreur est survenue lors de la restauration du produit',
+                'code' => 500,
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+    
 
     public function getProductByPartner(Request $request)
     {
