@@ -143,6 +143,16 @@ class ProduitController extends Controller
     {
         $produit = $this->produitService->getProduitWithDetails($uuid_produit);
 
+        // TypePrestationResource pour le détail (partner/produit/document_requis),
+        // en conservant le pivot brut de l'association produit_prestations.
+        $produit->setRelation(
+            'typePrestations',
+            $produit->typePrestations->map(fn ($type) => array_merge(
+                (new TypePrestationResource($type))->toArray(request()),
+                ['pivot' => $type->pivot?->toArray()]
+            ))
+        );
+
         return response()->json([
             'success' => true,
             'message' => 'Détails du produit.',
