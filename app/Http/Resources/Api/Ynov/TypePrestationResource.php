@@ -26,7 +26,7 @@ class TypePrestationResource extends JsonResource
         return [
             'uuid_type_prestation' => $this->uuid_type_prestation,
             'code' => $this->code,
-            'libelle' => $this->libelle,
+            'libelle' => $association['display_label'] ?? $this->libelle,
             'display_label' => $association['display_label'] ?? $this->libelle,
             'description' => $this->description,
             'category_uuid' => $this->category_uuid,

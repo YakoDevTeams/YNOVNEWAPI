@@ -1,313 +1,313 @@
-name: Laravel API CI/CD
+# name: Laravel API CI/CD
 
-on:
-  push:
-    branches:
-      - main
-      - testdeploy
-      - devdeploy
-  pull_request:
-    branches:
-      - main
-      - testdeploy
-      - devdeploy
+# on:
+#   push:
+#     branches:
+#       - main
+#       - testdeploy
+#       - devdeploy
+#   pull_request:
+#     branches:
+#       - main
+#       - testdeploy
+#       - devdeploy
 
-permissions:
-  contents: write
+# permissions:
+#   contents: write
 
-concurrency:
-  group: laravel-deploy-${{ github.ref }}
-  cancel-in-progress: false
+# concurrency:
+#   group: laravel-deploy-${{ github.ref }}
+#   cancel-in-progress: false
 
-jobs:
+# jobs:
 
-  # ==========================
-  # DEVELOPPEMENT
-  # ==========================
-  deploy-dev:
-    if: github.ref == 'refs/heads/devdeploy'
-    runs-on: ubuntu-latest
+#   # ==========================
+#   # DEVELOPPEMENT
+#   # ==========================
+#   deploy-dev:
+#     if: github.ref == 'refs/heads/devdeploy'
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v6
 
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.4"
-          tools: composer
+#       - name: Set up PHP
+#         uses: shivammathur/setup-php@v2
+#         with:
+#           php-version: "8.4"
+#           tools: composer
 
-      - name: Install production dependencies
-        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+#       - name: Install production dependencies
+#         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Set up Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 20
-          cache: npm
+#       - name: Set up Node
+#         uses: actions/setup-node@v6
+#         with:
+#           node-version: 20
+#           cache: npm
 
-      - name: Install frontend dependencies
-        run: npm ci
+#       - name: Install frontend dependencies
+#         run: npm ci
 
-      - name: Build frontend assets
-        run: npm run build
+#       - name: Build frontend assets
+#         run: npm run build
 
-      # Déploiement Laravel API
-      - name: Deploy DEV via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          timeout: 600000
-          local-dir: ./
-          server-dir: ./public_html/apidev.ynovservices.com/
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git/**
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/public/storage/**
-            **/.env*
-            **/auth.json
-            **/phpunit.xml
-            **/.phpunit.result.cache
-            **/.ftp-deploy-sync-state.json
+#       # Déploiement Laravel API
+#       - name: Deploy DEV via FTPS
+#         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+#         with:
+#           server: ${{ secrets.FTP_SERVER }}
+#           username: ${{ secrets.FTP_USERNAME }}
+#           password: ${{ secrets.FTP_PASSWORD }}
+#           protocol: ftps
+#           port: 21
+#           timeout: 600000
+#           local-dir: ./
+#           server-dir: ./public_html/apidev.ynovservices.com/
+#           dangerous-clean-slate: false
+#           exclude: |
+#             **/.git/**
+#             **/.github/**
+#             **/node_modules/**
+#             **/tests/**
+#             **/public/storage/**
+#             **/.env*
+#             **/auth.json
+#             **/phpunit.xml
+#             **/.phpunit.result.cache
+#             **/.ftp-deploy-sync-state.json
 
-      # Post-déploiement : création du lien storage
-      - name: Run post-deploy tasks
-        run: |
-          curl -fsS -X POST \
-            -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
-            -H "Accept: application/json" \
-            https://apidev.ynovservices.com/api/deploy/hook
+#       # Post-déploiement : création du lien storage
+#       - name: Run post-deploy tasks
+#         run: |
+#           curl -fsS -X POST \
+#             -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
+#             -H "Accept: application/json" \
+#             https://apidev.ynovservices.com/api/deploy/hook
 
-      # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
-      - name: Persist FTP sync state
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .ftp-deploy-sync-state.json
-          git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
+#       # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
+#       - name: Persist FTP sync state
+#         if: github.event_name == 'push'
+#         run: |
+#           git config user.name "github-actions[bot]"
+#           git config user.email "github-actions[bot]@users.noreply.github.com"
+#           git add .ftp-deploy-sync-state.json
+#           git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
 
-      # Envoi de notification par mail
-      - name: Send DEV notification
-        if: always()
-        uses: dawidd6/action-send-mail@v6
-        with:
-          server_address: ${{ secrets.MAIL_HOST }}
-          server_port: 465
-          secure: true
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API DEV"
-          to: ${{ secrets.MAIL_TO }}
-          from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
-          html_body: |
-            <h2>Déploiement YNOV API - DEV</h2>
-            <p><strong>Environnement :</strong> DEVELOPMENT</p>
-            <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
-            <p><strong>Statut :</strong> ${{ job.status }}</p>
-            <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
-            <p><strong>Commit :</strong> ${{ github.sha }}</p>
-            <p><strong>Projet :</strong> ${{ github.repository }}</p>
-            <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
+#       # Envoi de notification par mail
+#       - name: Send DEV notification
+#         if: always()
+#         uses: dawidd6/action-send-mail@v6
+#         with:
+#           server_address: ${{ secrets.MAIL_HOST }}
+#           server_port: 465
+#           secure: true
+#           username: ${{ secrets.MAIL_USERNAME }}
+#           password: ${{ secrets.MAIL_PASSWORD }}
+#           subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API DEV"
+#           to: ${{ secrets.MAIL_TO }}
+#           from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
+#           html_body: |
+#             <h2>Déploiement YNOV API - DEV</h2>
+#             <p><strong>Environnement :</strong> DEVELOPMENT</p>
+#             <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
+#             <p><strong>Statut :</strong> ${{ job.status }}</p>
+#             <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
+#             <p><strong>Commit :</strong> ${{ github.sha }}</p>
+#             <p><strong>Projet :</strong> ${{ github.repository }}</p>
+#             <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
 
-  # ==========================
-  # TEST
-  # ==========================
-  deploy-test:
-    if: github.ref == 'refs/heads/testdeploy'
-    runs-on: ubuntu-latest
+#   # ==========================
+#   # TEST
+#   # ==========================
+#   deploy-test:
+#     if: github.ref == 'refs/heads/testdeploy'
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v6
 
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.4"
-          tools: composer
+#       - name: Set up PHP
+#         uses: shivammathur/setup-php@v2
+#         with:
+#           php-version: "8.4"
+#           tools: composer
 
-      - name: Install production dependencies
-        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+#       - name: Install production dependencies
+#         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Set up Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 20
-          cache: npm
+#       - name: Set up Node
+#         uses: actions/setup-node@v6
+#         with:
+#           node-version: 20
+#           cache: npm
 
-      - name: Install frontend dependencies
-        run: npm ci
+#       - name: Install frontend dependencies
+#         run: npm ci
 
-      - name: Build frontend assets
-        run: npm run build
+#       - name: Build frontend assets
+#         run: npm run build
 
-      # Déploiement Laravel API
-      - name: Deploy TEST via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          timeout: 600000
-          local-dir: ./
-          server-dir: ./public_html/apitest.ynovservices.com/
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git/**
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/public/storage/**
-            **/.env*
-            **/auth.json
-            **/phpunit.xml
-            **/.phpunit.result.cache
-            **/.ftp-deploy-sync-state.json
+#       # Déploiement Laravel API
+#       - name: Deploy TEST via FTPS
+#         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+#         with:
+#           server: ${{ secrets.FTP_SERVER }}
+#           username: ${{ secrets.FTP_USERNAME }}
+#           password: ${{ secrets.FTP_PASSWORD }}
+#           protocol: ftps
+#           port: 21
+#           timeout: 600000
+#           local-dir: ./
+#           server-dir: ./public_html/apitest.ynovservices.com/
+#           dangerous-clean-slate: false
+#           exclude: |
+#             **/.git/**
+#             **/.github/**
+#             **/node_modules/**
+#             **/tests/**
+#             **/public/storage/**
+#             **/.env*
+#             **/auth.json
+#             **/phpunit.xml
+#             **/.phpunit.result.cache
+#             **/.ftp-deploy-sync-state.json
 
-      # Post-déploiement : création du lien storage
-      - name: Run post-deploy tasks
-        run: |
-          curl -fsS -X POST \
-            -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
-            -H "Accept: application/json" \
-            https://apitest.ynovservices.com/api/deploy/hook
+#       # Post-déploiement : création du lien storage
+#       - name: Run post-deploy tasks
+#         run: |
+#           curl -fsS -X POST \
+#             -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
+#             -H "Accept: application/json" \
+#             https://apitest.ynovservices.com/api/deploy/hook
 
-      # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
-      - name: Persist FTP sync state
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .ftp-deploy-sync-state.json
-          git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
+#       # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
+#       - name: Persist FTP sync state
+#         if: github.event_name == 'push'
+#         run: |
+#           git config user.name "github-actions[bot]"
+#           git config user.email "github-actions[bot]@users.noreply.github.com"
+#           git add .ftp-deploy-sync-state.json
+#           git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
 
-      # Envoi de notification par mail
-      - name: Send TEST notification
-        if: always()
-        uses: dawidd6/action-send-mail@v6
-        with:
-          server_address: ${{ secrets.MAIL_HOST }}
-          server_port: 465
-          secure: true
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API TEST"
-          to: ${{ secrets.MAIL_TO }}
-          from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
-          html_body: |
-            <h2>Déploiement YNOV API - TEST</h2>
-            <p><strong>Environnement :</strong> TEST</p>
-            <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
-            <p><strong>Statut :</strong> ${{ job.status }}</p>
-            <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
-            <p><strong>Commit :</strong> ${{ github.sha }}</p>
-            <p><strong>Projet :</strong> ${{ github.repository }}</p>
-            <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
+#       # Envoi de notification par mail
+#       - name: Send TEST notification
+#         if: always()
+#         uses: dawidd6/action-send-mail@v6
+#         with:
+#           server_address: ${{ secrets.MAIL_HOST }}
+#           server_port: 465
+#           secure: true
+#           username: ${{ secrets.MAIL_USERNAME }}
+#           password: ${{ secrets.MAIL_PASSWORD }}
+#           subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API TEST"
+#           to: ${{ secrets.MAIL_TO }}
+#           from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
+#           html_body: |
+#             <h2>Déploiement YNOV API - TEST</h2>
+#             <p><strong>Environnement :</strong> TEST</p>
+#             <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
+#             <p><strong>Statut :</strong> ${{ job.status }}</p>
+#             <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
+#             <p><strong>Commit :</strong> ${{ github.sha }}</p>
+#             <p><strong>Projet :</strong> ${{ github.repository }}</p>
+#             <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
 
-  # ==========================
-  # PRODUCTION
-  # ==========================
-  deploy-prod:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+#   # ==========================
+#   # PRODUCTION
+#   # ==========================
+#   deploy-prod:
+#     if: github.ref == 'refs/heads/main'
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v6
 
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.4"
-          tools: composer
+#       - name: Set up PHP
+#         uses: shivammathur/setup-php@v2
+#         with:
+#           php-version: "8.4"
+#           tools: composer
 
-      - name: Install production dependencies
-        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+#       - name: Install production dependencies
+#         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Set up Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 20
-          cache: npm
+#       - name: Set up Node
+#         uses: actions/setup-node@v6
+#         with:
+#           node-version: 20
+#           cache: npm
 
-      - name: Install frontend dependencies
-        run: npm ci
+#       - name: Install frontend dependencies
+#         run: npm ci
 
-      - name: Build frontend assets
-        run: npm run build
+#       - name: Build frontend assets
+#         run: npm run build
 
-      # Déploiement Laravel API
-      - name: Deploy PROD via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          timeout: 600000
-          local-dir: ./
-          server-dir: ./public_html/api.ynovservices.com/
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git/**
-            **/.github/**
-            **/node_modules/**
-            **/tests/**
-            **/public/storage/**
-            **/.env*
-            **/auth.json
-            **/phpunit.xml
-            **/.phpunit.result.cache
-            **/.ftp-deploy-sync-state.json
+#       # Déploiement Laravel API
+#       - name: Deploy PROD via FTPS
+#         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+#         with:
+#           server: ${{ secrets.FTP_SERVER }}
+#           username: ${{ secrets.FTP_USERNAME }}
+#           password: ${{ secrets.FTP_PASSWORD }}
+#           protocol: ftps
+#           port: 21
+#           timeout: 600000
+#           local-dir: ./
+#           server-dir: ./public_html/api.ynovservices.com/
+#           dangerous-clean-slate: false
+#           exclude: |
+#             **/.git/**
+#             **/.github/**
+#             **/node_modules/**
+#             **/tests/**
+#             **/public/storage/**
+#             **/.env*
+#             **/auth.json
+#             **/phpunit.xml
+#             **/.phpunit.result.cache
+#             **/.ftp-deploy-sync-state.json
 
-      # Post-déploiement : création du lien storage
-      - name: Run post-deploy tasks
-        run: |
-          curl -fsS -X POST \
-            -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
-            -H "Accept: application/json" \
-            https://api.ynovservices.com/api/deploy/hook
+#       # Post-déploiement : création du lien storage
+#       - name: Run post-deploy tasks
+#         run: |
+#           curl -fsS -X POST \
+#             -H "Authorization: Bearer ${{ secrets.DEPLOY_HOOK_TOKEN }}" \
+#             -H "Accept: application/json" \
+#             https://api.ynovservices.com/api/deploy/hook
 
-      # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
-      - name: Persist FTP sync state
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .ftp-deploy-sync-state.json
-          git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
+#       # Sauvegarde l'état de synchro FTP pour des déploiements incrémentaux
+#       - name: Persist FTP sync state
+#         if: github.event_name == 'push'
+#         run: |
+#           git config user.name "github-actions[bot]"
+#           git config user.email "github-actions[bot]@users.noreply.github.com"
+#           git add .ftp-deploy-sync-state.json
+#           git diff --cached --quiet || git commit -m "chore: update FTP deploy state [skip ci]" && git push
 
-      # Envoi de notification par mail
-      - name: Send PROD notification
-        if: always()
-        uses: dawidd6/action-send-mail@v6
-        with:
-          server_address: ${{ secrets.MAIL_HOST }}
-          server_port: 465
-          secure: true
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API PROD"
-          to: ${{ secrets.MAIL_TO }}
-          from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
-          html_body: |
-            <h2>Déploiement YNOV API - PROD</h2>
-            <p><strong>Environnement :</strong> PRODUCTION</p>
-            <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
-            <p><strong>Statut :</strong> ${{ job.status }}</p>
-            <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
-            <p><strong>Commit :</strong> ${{ github.sha }}</p>
-            <p><strong>Projet :</strong> ${{ github.repository }}</p>
-            <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
+#       # Envoi de notification par mail
+#       - name: Send PROD notification
+#         if: always()
+#         uses: dawidd6/action-send-mail@v6
+#         with:
+#           server_address: ${{ secrets.MAIL_HOST }}
+#           server_port: 465
+#           secure: true
+#           username: ${{ secrets.MAIL_USERNAME }}
+#           password: ${{ secrets.MAIL_PASSWORD }}
+#           subject: "${{ job.status == 'success' && 'SUCCESS' || 'ECHEC' }} - YNOV API PROD"
+#           to: ${{ secrets.MAIL_TO }}
+#           from: YNOV API CI/CD <${{ secrets.MAIL_FROM }}>
+#           html_body: |
+#             <h2>Déploiement YNOV API - PROD</h2>
+#             <p><strong>Environnement :</strong> PRODUCTION</p>
+#             <p><strong>Branche :</strong> ${{ github.ref_name }}</p>
+#             <p><strong>Statut :</strong> ${{ job.status }}</p>
+#             <p><strong>Déclenché par :</strong> ${{ github.actor }}</p>
+#             <p><strong>Commit :</strong> ${{ github.sha }}</p>
+#             <p><strong>Projet :</strong> ${{ github.repository }}</p>
+#             <p><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Consulter les détails du déploiement</a></p>
