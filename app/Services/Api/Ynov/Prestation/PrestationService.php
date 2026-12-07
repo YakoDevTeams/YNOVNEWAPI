@@ -473,7 +473,7 @@ class PrestationService
         $query = CategoryTypePrestation::with(['typePrestations' => function ($q) {
             $q->where('status', 'actif')
                 ->orderBy('libelle', 'DESC')
-                ->with(['produitPrestations.partner', 'produitPrestations.produit']);
+                ->with('produitPrestations.partner');
             // $q->where('status', 'actif')->orderBy('libelle');
         }]);
 

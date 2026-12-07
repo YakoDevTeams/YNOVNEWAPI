@@ -4,18 +4,16 @@ namespace App\Http\Resources\Api\Ynov;
 
 use App\Models\Api\Ynov\parameter\DocumentRequis;
 use App\Models\Api\Ynov\parameter\Partner;
-use App\Models\Api\Ynov\parameter\Produit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class TypePrestationResource extends JsonResource
 {
     /**
-     * Cache par requête pour éviter les N+1 sur partner/produit/document_requis.
+     * Cache par requête pour éviter les N+1 sur partner/document_requis.
      */
     private static array $lookupCache = [
         'partners' => [],
-        'produits' => [],
         'documents' => [],
     ];
 
@@ -48,19 +46,13 @@ class TypePrestationResource extends JsonResource
                 ] : null;
             }),
 
-            // 'produits' => $this->whenLoaded('produits'),
+            'produits' => $this->whenLoaded('produits'),
 
             'partner_uuid' => $association['partner_uuid'] ?? null,
-            'produit_uuid' => $association['produit_uuid'] ?? null,
 
             'partner' => $this->formatPartner(
                 $association['partner'] ?? null,
                 $association['partner_uuid'] ?? null
-            ),
-
-            'produit' => $this->formatProduit(
-                $association['produit'] ?? null,
-                $association['produit_uuid'] ?? null
             ),
 
             'document_requis' => $this->resolveDocuments(
@@ -84,7 +76,6 @@ class TypePrestationResource extends JsonResource
         if ($this->pivot !== null) {
             return [
                 'partner_uuid' => $this->pivot->partner_uuid,
-                'produit_uuid' => $this->pivot->produit_uuid ?? null,
                 'document_requis' => json_decode($this->pivot->document_requis ?? '[]', true) ?: [],
                 'display_label' => $this->pivot->display_label,
             ];
@@ -109,11 +100,9 @@ class TypePrestationResource extends JsonResource
 
         return [
             'partner_uuid' => $association->partner_uuid,
-            'produit_uuid' => $association->produit_uuid,
             'document_requis' => $association->document_requis ?? [],
             'display_label' => $association->display_label,
             'partner' => $association->partner,
-            'produit' => $association->produit,
         ];
     }
 
@@ -128,17 +117,6 @@ class TypePrestationResource extends JsonResource
         ] : null;
     }
 
-    private function formatProduit($produit, ?string $produitUuid): ?array
-    {
-        $produit ??= $produitUuid ? $this->findProduit($produitUuid) : null;
-
-        return $produit ? [
-            'uuid_produit' => $produit->uuid_produit,
-            'code' => $produit->code,
-            'libelle' => $produit->libelle,
-        ] : null;
-    }
-
     private function findPartner(string $partnerUuid): ?Partner
     {
         if (!array_key_exists($partnerUuid, static::$lookupCache['partners'])) {
@@ -148,17 +126,6 @@ class TypePrestationResource extends JsonResource
         }
 
         return static::$lookupCache['partners'][$partnerUuid];
-    }
-
-    private function findProduit(string $produitUuid): ?Produit
-    {
-        if (!array_key_exists($produitUuid, static::$lookupCache['produits'])) {
-            static::$lookupCache['produits'][$produitUuid] = Produit::query()
-                ->where('uuid_produit', $produitUuid)
-                ->first(['uuid_produit', 'code', 'libelle']);
-        }
-
-        return static::$lookupCache['produits'][$produitUuid];
     }
 
     /**

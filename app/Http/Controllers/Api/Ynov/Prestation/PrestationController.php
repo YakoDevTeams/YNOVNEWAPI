@@ -109,7 +109,7 @@ class PrestationController extends Controller
             ->with(['typePrestations' => function ($q) {
                 $q->where('status', 'actif')
                     ->orderBy('libelle')
-                    ->with(['produitPrestations.partner', 'produitPrestations.produit']);
+                    ->with('produitPrestations.partner');
             }])
             ->firstOrFail();
 
@@ -201,8 +201,8 @@ class PrestationController extends Controller
     {
         $query = TypePrestation::with([
             'category',
+            'produits',
             'produitPrestations.partner',
-            'produitPrestations.produit',
         ]);
 
         if ($request->has('category_uuid')) {
@@ -275,7 +275,7 @@ class PrestationController extends Controller
                 'message' => 'Type de prestation créé avec succès.',
                 'code' => 'TYPE_PRESTATION_CREATED',
                 'data' => new TypePrestationResource(
-                    $type->loadMissing(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
+                    $type->loadMissing(['category', 'produits', 'produitPrestations.partner'])
                 ),
             ], 201);
         } catch (ValidationException $e) {
@@ -294,7 +294,7 @@ class PrestationController extends Controller
     public function showType(string $uuid_type): JsonResponse
     {
         $type = TypePrestation::where('uuid_type_prestation', $uuid_type)
-            ->with(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
+            ->with(['category', 'produits', 'produitPrestations.partner'])
             ->firstOrFail();
 
         if (!$type) {
@@ -343,7 +343,7 @@ class PrestationController extends Controller
                 'message' => 'Type de prestation mis à jour.',
                 'code' => 'TYPE_PRESTATION_UPDATED',
                 'data' => new TypePrestationResource(
-                    $updated->loadMissing(['category', 'produitPrestations.partner', 'produitPrestations.produit'])
+                    $updated->loadMissing(['category', 'produits', 'produitPrestations.partner'])
                 ),
             ]);
         } catch (ValidationException $e) {

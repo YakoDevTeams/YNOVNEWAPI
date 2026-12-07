@@ -18649,13 +18649,7 @@
                                             status: "actif",
                                         },
                                         partner_uuid: null,
-                                        produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                         partner: null,
-                                        produit: {
-                                            uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                            code: "PERF_IND",
-                                            libelle: "PERFORMA Individuel",
-                                        },
                                         document_requis: [],
                                         created_at: "2026-09-29 11:54:27",
                                         updated_at: "2026-09-29 11:54:27",
@@ -19469,7 +19463,7 @@
                                 {
                                     uuid_type_prestation: "...",
                                     code: "DECES",
-                                    libelle: "Décès",
+                                    libelle: "Décès (Partenaire X)",
                                     display_label: "Décès (Partenaire X)",
                                     description: "Déclaration de décès",
                                     category_uuid: "...",
@@ -19486,16 +19480,10 @@
                                         status: "actif",
                                     },
                                     partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: {
                                         uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
                                         code: "PARTNER_X",
                                         designation: "Partenaire X",
-                                    },
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
                                     },
                                     document_requis: [
                                         {
@@ -19584,9 +19572,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: null,
                                     partner: null,
-                                    produit: null,
                                     document_requis: [],
                                     created_at: "2026-09-29 11:54:27",
                                     updated_at: "2026-09-29 11:54:27",
@@ -19941,7 +19927,6 @@
                             data: [
                                 {
                                     uuid_produit_garantie: "550e8400-e29b-41d4-a716-446655440100",
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     code_produit: "PERF_IND",
                                     code_produit_garantie: "DECES",
                                     libelle: "Décès",
@@ -20097,7 +20082,6 @@
                             code: "GARANTIE_CREATED",
                             data: {
                                 uuid_produit_garantie: "550e8400-e29b-41d4-a716-446655440100",
-                                produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                 code_produit: "PERF_IND",
                                 code_produit_garantie: "DECES",
                                 libelle: "Décès",
@@ -20344,13 +20328,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "YAK_2020",
-                                        libelle: "YAK 2020",
-                                    },
                                     document_requis: [],
                                 },
                                 {
@@ -20373,13 +20351,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "YAK_2020",
-                                        libelle: "YAK 2020",
-                                    },
                                     document_requis: [],
                                 },
                                 {
@@ -20415,13 +20387,7 @@
                                                 status: "actif",
                                             },
                                             partner_uuid: null,
-                                            produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                             partner: null,
-                                            produit: {
-                                                uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                                code: "YAK_2020",
-                                                libelle: "YAK 2020",
-                                            },
                                             document_requis: [],
                                         },
                                         {
@@ -20444,13 +20410,7 @@
                                                 status: "actif",
                                             },
                                             partner_uuid: null,
-                                            produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                             partner: null,
-                                            produit: {
-                                                uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                                code: "YAK_2020",
-                                                libelle: "YAK 2020",
-                                            },
                                             document_requis: [],
                                         },
                                     ],
@@ -21430,9 +21390,7 @@
                                                 status: "actif",
                                             },
                                             partner_uuid: null,
-                                            produit_uuid: null,
                                             partner: null,
-                                            produit: null,
                                             document_requis: [],
                                         },
                                         montant: 150000,
@@ -21792,9 +21750,7 @@
                                             status: "actif",
                                             category: null,
                                             partner_uuid: null,
-                                            produit_uuid: null,
                                             partner: null,
-                                            produit: null,
                                             document_requis: [],
                                         },
                                         gestionnaire: {
@@ -22204,9 +22160,7 @@
                                     status: "actif",
                                     category: null,
                                     partner_uuid: null,
-                                    produit_uuid: null,
                                     partner: null,
-                                    produit: null,
                                     document_requis: [],
                                 },
                             },
@@ -22430,13 +22384,7 @@
                                                 delai_traitement: 30,
                                                 status: "actif",
                                                 partner_uuid: null,
-                                                produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                                 partner: null,
-                                                produit: {
-                                                    uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                                    code: "PERF_IND",
-                                                    libelle: "PERFORMA Individuel",
-                                                },
                                                 document_requis: [],
                                                 created_at: "2026-09-29 11:54:27",
                                                 updated_at: "2026-09-29 11:54:27",
@@ -22575,13 +22523,7 @@
                                             status: "actif",
                                         },
                                         partner_uuid: null,
-                                        produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                         partner: null,
-                                        produit: {
-                                            uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                            code: "PERF_IND",
-                                            libelle: "PERFORMA Individuel",
-                                        },
                                         document_requis: [],
                                         created_at: "2026-09-29 11:54:27",
                                         updated_at: "2026-09-29 11:54:27",
@@ -22773,7 +22715,7 @@
                                     {
                                         uuid_type_prestation: "...",
                                         code: "DECES",
-                                        libelle: "Décès",
+                                        libelle: "Décès (Partenaire X)",
                                         display_label: "Décès (Partenaire X)",
                                         description: "Déclaration de décès",
                                         category_uuid: "...",
@@ -22789,17 +22731,22 @@
                                             description: "Garanties principales",
                                             status: "actif",
                                         },
+                                        produits: [
+                                            {
+                                                uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                                code: "PERF_IND",
+                                                libelle: "PERFORMA Individuel",
+                                                pivot: {
+                                                    status: "actif",
+                                                    produit_type: "Principal",
+                                                },
+                                            },
+                                        ],
                                         partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
-                                        produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                         partner: {
                                             uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
                                             code: "PARTNER_X",
                                             designation: "Partenaire X",
-                                        },
-                                        produit: {
-                                            uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                            code: "PERF_IND",
-                                            libelle: "PERFORMA Individuel",
                                         },
                                         document_requis: [
                                             {
@@ -22939,7 +22886,7 @@
                             data: {
                                 uuid_type_prestation: "...",
                                 code: "DECES",
-                                libelle: "Décès",
+                                libelle: "Décès (Partenaire X)",
                                 display_label: "Décès (Partenaire X)",
                                 description: "Déclaration de décès",
                                 category_uuid: "...",
@@ -22955,17 +22902,22 @@
                                     description: "Garanties principales",
                                     status: "actif",
                                 },
+                                produits: [
+                                    {
+                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
+                                        code: "PERF_IND",
+                                        libelle: "PERFORMA Individuel",
+                                        pivot: {
+                                            status: "actif",
+                                            produit_type: "Principal",
+                                        },
+                                    },
+                                ],
                                 partner_uuid: "550e8400-e29b-41d4-a716-446655440099",
-                                produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                 partner: {
                                     uuid_partner: "550e8400-e29b-41d4-a716-446655440099",
                                     code: "PARTNER_X",
                                     designation: "Partenaire X",
-                                },
-                                produit: {
-                                    uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                    code: "PERF_IND",
-                                    libelle: "PERFORMA Individuel",
                                 },
                                 document_requis: [
                                     {
@@ -23234,13 +23186,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
-                                    },
                                     document_requis: [],
                                 },
                                 {
@@ -23264,13 +23210,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
-                                    },
                                     document_requis: [],
                                 },
                             ],
@@ -23310,13 +23250,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
-                                    },
                                     document_requis: [],
                                 },
                                 {
@@ -23340,13 +23274,7 @@
                                         status: "actif",
                                     },
                                     partner_uuid: null,
-                                    produit_uuid: "550e8400-e29b-41d4-a716-446655440001",
                                     partner: null,
-                                    produit: {
-                                        uuid_produit: "550e8400-e29b-41d4-a716-446655440001",
-                                        code: "PERF_IND",
-                                        libelle: "PERFORMA Individuel",
-                                    },
                                     document_requis: [],
                                 },
                             ],
