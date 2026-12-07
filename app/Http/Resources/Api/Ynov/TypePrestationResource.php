@@ -46,7 +46,27 @@ class TypePrestationResource extends JsonResource
                 ] : null;
             }),
 
-            'produits' => $this->whenLoaded('produits'),
+            'produits' => $this->whenLoaded('produits', function () {
+                return $this->produits
+                    ->filter(fn ($produit) => $produit->pivot
+                        && $produit->pivot->status === 'actif'
+                        && $produit->pivot->deleted_at === null)
+                    ->map(fn ($produit) => [
+                        'uuid_produit' => $produit->uuid_produit,
+                        'code' => $produit->code,
+                        'libelle' => $produit->libelle,
+                        'statut' => $produit->statut,
+                        'pivot' => [
+                            'uuid_product_prestation' => $produit->pivot->uuid_product_prestation,
+                            'produit_type' => $produit->pivot->produit_type,
+                            'partner_uuid' => $produit->pivot->partner_uuid,
+                            'display_label' => $produit->pivot->display_label,
+                            'status' => $produit->pivot->status,
+                        ],
+                    ])
+                    ->values()
+                    ->all();
+            }),
 
             'partner_uuid' => $association['partner_uuid'] ?? null,
 

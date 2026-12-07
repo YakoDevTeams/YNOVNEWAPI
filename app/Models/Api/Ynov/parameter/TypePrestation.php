@@ -92,7 +92,8 @@ class TypePrestation extends Model
             'status',
             'created_by',
             'updated_by',
-            'deleted_by'
+            'deleted_by',
+            'deleted_at'
         ])->withTimestamps();
     }
 
