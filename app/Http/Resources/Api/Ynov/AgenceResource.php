@@ -20,6 +20,15 @@ class AgenceResource extends JsonResource
                     'uuid_reseau' => $this->reseau->uuid_reseau,
                     'libelle' => $this->reseau->libelle,
                     'code' => $this->reseau->code,
+                    'branche' => $this->reseau->branche ? [
+                        'code' => $this->reseau->branche->CodeCanalDistribution,
+                        'libelle' => $this->reseau->branche->LibelleCanalDistribution,
+                    ] : null,
+                    'partner' => $this->reseau->partner ? [
+                        'uuid_partner' => $this->reseau->partner->uuid_partner,
+                        'code' => $this->reseau->partner->code,
+                        'designation' => $this->reseau->partner->designation,
+                    ] : null,
                 ];
             }),
             'email' => $this->email,

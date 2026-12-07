@@ -123,6 +123,7 @@ class PartnerService
     public function getPartners(array $filters = [], int $perPage = 20)
     {
         $query = Partner::query()->with([
+            'branche',
             'reseaux',
             'reseaux.agences',
             'reseaux.agences.horaires',

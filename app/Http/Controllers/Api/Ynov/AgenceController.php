@@ -26,7 +26,7 @@ class AgenceController extends Controller
     public function index(Request $request): JsonResponse
     {
         $filters = $request->only([
-            'status', 'reseau_uuid', 'ville', 'quartier', 'search', 'open_now',
+            'status', 'reseau_uuid', 'code_branche', 'ville', 'quartier', 'search', 'open_now',
             'latitude', 'longitude', 'radius', 'user'=> $request->user() ?? null,
         ]);
 
@@ -64,7 +64,8 @@ class AgenceController extends Controller
             'message' => 'Agence créée avec succès.',
             'code' => 'AGENCE_CREATED',
             'data' => new AgenceResource($agence->load([
-                'reseau',
+                'reseau.branche',
+                'reseau.partner',
                 'horaires',
                 'createdBy.details',
                 'updatedBy.details',
@@ -80,7 +81,8 @@ class AgenceController extends Controller
     {
         $agence = Agence::where('uuid_agence', $uuid_agence)
             ->with([
-                'reseau',
+                'reseau.branche',
+                'reseau.partner',
                 'horaires',
                 'users',
                 'createdBy.details',
@@ -115,7 +117,8 @@ class AgenceController extends Controller
             'message' => 'Agence mise à jour avec succès.',
             'code' => 'AGENCE_UPDATED',
             'data' => new AgenceResource($updated->load([
-                'reseau',
+                'reseau.branche',
+                'reseau.partner',
                 'horaires',
                 'createdBy.details',
                 'updatedBy.details',

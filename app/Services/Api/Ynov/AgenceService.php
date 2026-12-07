@@ -220,20 +220,23 @@ class AgenceService
     public function getAgences(array $filters = [], int $perPage = 20)
     {
         $query = Agence::query()->with([
-            'reseau',
+            'reseau.branche',
+            'reseau.partner',
             'horaires',
             'createdBy.details',
             'updatedBy.details',
             'deletedBy.details',
         ]);
 
-        // $user = $filters['user'] ?? null;
+        $user = $filters['user'] ?? null;
 
-        // if ($user && method_exists($user, 'hasRole') && $user->hasRole('client')) {
-        
-        //     $query->where('reseaux.code_branche', "COM");
+        if ($user && method_exists($user, 'hasRole') && $user->hasRole('client')) {
 
-        // }
+            $query->whereHas('reseau', function ($q) {
+                $q->whereIn('code_branche', ["INDIV", "AGTGLE", "SAAF"]);
+            });
+
+        }
         
         if (isset($filters['status'])) {
             $query->where('status', $filters['status']);
@@ -241,6 +244,12 @@ class AgenceService
         
         if (isset($filters['reseau_uuid'])) {
             $query->where('reseau_uuid', $filters['reseau_uuid']);
+        }
+
+        if (isset($filters['code_branche'])) {
+            $query->whereHas('reseau', function ($q) use ($filters) {
+                $q->where('code_branche', $filters['code_branche']);
+            });
         }
         
         if (isset($filters['ville'])) {

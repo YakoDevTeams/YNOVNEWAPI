@@ -119,6 +119,7 @@ class ReseauService
     {
         $query = Reseau::query()->with([
             'partner',
+            'branche',
             'agences',
             'users',
             'createdBy.details',

@@ -104,6 +104,7 @@ class PartnerController extends Controller
             'message' => 'Partenaire créé avec succès.',
             'code'    => 'PARTNER_CREATED',
             'data'    => new PartnerResource($partner->fresh()->load([
+                'branche',
                 'createdBy.details',
                 'updatedBy.details',
                 'deletedBy.details',
@@ -121,6 +122,7 @@ class PartnerController extends Controller
     {
         $partner = Partner::where('uuid_partner', $uuid_partner)
             ->with([
+                'branche',
                 'reseaux',
                 'reseaux.agences',
                 'reseaux.agences.horaires',
@@ -225,6 +227,7 @@ class PartnerController extends Controller
             'message' => 'Partenaire mis à jour avec succès.',
             'code' => 'PARTNER_UPDATED',
             'data' => new PartnerResource($updated->load([
+                'branche',
                 'createdBy.details',
                 'updatedBy.details',
                 'deletedBy.details',

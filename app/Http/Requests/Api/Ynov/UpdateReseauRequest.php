@@ -21,6 +21,7 @@ class UpdateReseauRequest extends FormRequest
             // 'code' => ['sometimes', 'string', 'max:55', Rule::unique('reseaux', 'code')->ignore($uuid, 'uuid_reseau')],
             'libelle' => ['sometimes', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'code_branche' => ['nullable', 'string', 'max:50'],
             'partner_uuid' => ['nullable', 'exists:partners,uuid_partner'],
             'email' => ['nullable', 'email', 'max:100'],
             'telephone' => ['nullable', 'string', 'max:25'],
@@ -32,6 +33,9 @@ class UpdateReseauRequest extends FormRequest
     {
         return [
             'libelle.required' => 'Le libellé du réseau est requis.',
+            'libelle.max' => 'Le libellé du réseau doit avoir au maximum 255 caractères.',
+            'description.max' => 'La description du réseau doit avoir au maximum 255 caractères.',
+            'code_branche.max' => 'Le code de la branche doit avoir au maximum 50 caractères.',
             'partner_uuid.exists' => 'Le partenaire spécifié n\'existe pas.',
             'email.email' => 'L\'adresse e-mail doit être valide.',
             'status.in' => 'Le statut doit être soit "actif" soit "inactif".',

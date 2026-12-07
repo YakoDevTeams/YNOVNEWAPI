@@ -10375,6 +10375,12 @@
                                     designation: "YAKO AFRICA Assurance",
                                     code_contractant: "CONTR001",
                                     code_branche: "BR001",
+                                    branche: {
+                                        uuid_branche: "uuid-branche...",
+                                        code: "BR001",
+                                        libelle: "Branche principale",
+                                        etat: "actif",
+                                    },
                                     description: "Assurance santé et vie",
                                     logo_document: [],
                                     is_active: true,
@@ -10496,6 +10502,12 @@
                                 designation: "YAKO AFRICA Assurance",
                                 code_contractant: "CONTR001",
                                 code_branche: "BR001",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR001",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 description: "Assurance santé et vie",
                                 logo_document: [
                                     {
@@ -10567,6 +10579,12 @@
                                 designation: "YAKO AFRICA Assurance",
                                 code_contractant: "CONTR001",
                                 code_branche: "BR001",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR001",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 description: "Assurance santé et vie",
                                 logo_document: [
                                     {
@@ -10680,6 +10698,12 @@
                                 designation: "YAKO AFRICA Assurance",
                                 code_contractant: "CONTR001",
                                 code_branche: "BR001",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR001",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 description: "Assurance santé et vie",
                                 logo_document: [],
                                 is_active: true,
@@ -10843,6 +10867,12 @@
                                     libelle: "Réseau Abidjan",
                                     description: "Réseau pour la zone Abidjan",
                                     code_branche: "BR001",
+                                    branche: {
+                                        uuid_branche: "uuid-branche...",
+                                        code: "BR001",
+                                        libelle: "Branche principale",
+                                        etat: "actif",
+                                    },
                                     partner: {
                                         uuid_partner: "partner-uuid",
                                         designation: "YAKO AFRICA",
@@ -10910,8 +10940,8 @@
                         code_branche: {
                             type: "string",
                             required: false,
-                            max: 35,
-                            description: "Code branche",
+                            max: 50,
+                            description: "Code de la branche (CodeCanalDistribution)",
                         },
                         partner_uuid: {
                             type: "uuid",
@@ -10962,6 +10992,12 @@
                                 libelle: "Réseau Abidjan",
                                 description: "Réseau pour la zone Abidjan",
                                 code_branche: "BR001",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR001",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 partner: {
                                     uuid_partner: "partner-uuid",
                                     designation: "YAKO AFRICA",
@@ -11029,6 +11065,12 @@
                                 libelle: "Réseau Abidjan",
                                 description: "Réseau pour la zone Abidjan",
                                 code_branche: "BR001",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR001",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 partner: {
                                     uuid_partner: "partner-uuid",
                                     designation: "YAKO AFRICA",
@@ -11097,8 +11139,8 @@
                         code_branche: {
                             type: "string",
                             required: false,
-                            max: 35,
-                            description: "Code branche",
+                            max: 50,
+                            description: "Code de la branche (CodeCanalDistribution)",
                         },
                         partner_uuid: {
                             type: "uuid",
@@ -11145,6 +11187,12 @@
                                 libelle: "Réseau Abidjan Nord",
                                 description: "Réseau pour la zone Abidjan Nord",
                                 code_branche: "BR002",
+                                branche: {
+                                    uuid_branche: "uuid-branche...",
+                                    code: "BR002",
+                                    libelle: "Branche principale",
+                                    etat: "actif",
+                                },
                                 partner: {
                                     uuid_partner: "partner-uuid",
                                     designation: "YAKO AFRICA",
@@ -11273,7 +11321,7 @@
                 module: "agences",
                 name: "Liste des agences",
                 description:
-                    "Récupère la liste des agences avec filtres (ville, quartier, statut, réseau, recherche textuelle, agences ouvertes, géolocalisation). Retourne également les horaires avec la configuration des rendez-vous par jour.",
+                    "Récupère la liste des agences avec filtres (ville, quartier, statut, réseau, code branche du réseau, recherche textuelle, agences ouvertes, géolocalisation). Retourne également les horaires avec la configuration des rendez-vous par jour. Les utilisateurs avec le rôle client ne voient que les agences des réseaux dont le code_branche est INDIV, AGTGLE ou SAAF.",
                 method: "GET",
                 path: "/agences",
                 isProtected: true,
@@ -11300,6 +11348,12 @@
                             type: "uuid",
                             required: false,
                             description: "Filtrer par réseau",
+                        },
+                        code_branche: {
+                            type: "string",
+                            required: false,
+                            description:
+                                "Filtrer par code branche du réseau (reseaux.code_branche)",
                         },
                         ville: {
                             type: "string",
@@ -11396,6 +11450,16 @@
                                     reseau: {
                                         uuid_reseau: "...",
                                         libelle: "Réseau Abidjan",
+                                        code: "RES001",
+                                        branche: {
+                                            code: "BR001",
+                                            libelle: "Agence",
+                                        },
+                                        partner: {
+                                            uuid_partner: "...",
+                                            code: "PART001",
+                                            designation: "YAKO AFRICA",
+                                        },
                                     },
                                     created_by: {
                                         uuid_user: "uuid-user...",
@@ -11876,6 +11940,16 @@
                                 reseau: {
                                     uuid_reseau: "...",
                                     libelle: "Réseau Abidjan",
+                                    code: "RES001",
+                                    branche: {
+                                        code: "BR001",
+                                        libelle: "Agence",
+                                    },
+                                    partner: {
+                                        uuid_partner: "...",
+                                        code: "PART001",
+                                        designation: "YAKO AFRICA",
+                                    },
                                 },
                                 users_count: 5,
                                 horaires_formatted: {},

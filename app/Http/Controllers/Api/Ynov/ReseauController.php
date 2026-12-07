@@ -84,6 +84,7 @@ class ReseauController extends Controller
             'code' => 'RESEAU_CREATED',
             'data' => new ReseauResource($reseau->load([
                 'partner',
+                'branche',
                 'createdBy.details',
                 'updatedBy.details',
                 'deletedBy.details',
@@ -99,6 +100,7 @@ class ReseauController extends Controller
         $reseau = Reseau::where('uuid_reseau', $uuid_reseau)
             ->with([
                 'partner',
+                'branche',
                 'agences',
                 'agences.horaires',
                 'users',
@@ -161,6 +163,7 @@ class ReseauController extends Controller
             'code' => 'RESEAU_UPDATED',
             'data' => new ReseauResource($updated->load([
                 'partner',
+                'branche',
                 'createdBy.details',
                 'updatedBy.details',
                 'deletedBy.details',

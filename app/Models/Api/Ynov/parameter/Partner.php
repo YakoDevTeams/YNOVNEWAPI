@@ -3,6 +3,7 @@
 namespace App\Models\Api\Ynov\parameter;
 
 use App\Models\Api\Ynov\Esouscription\Document;
+use App\Models\Api\Ynov\parameter\Branche;
 use App\Models\Api\Ynov\parameter\Reseau;
 use App\Models\Api\Ynov\parameter\User;
 use Illuminate\Database\Eloquent\Model;
@@ -54,6 +55,11 @@ class Partner extends Model
     public function reseaux(): HasMany
     {
         return $this->hasMany(Reseau::class, 'partner_uuid', 'uuid_partner');
+    }
+
+    public function branche(): BelongsTo
+    {
+        return $this->belongsTo(Branche::class, 'code_branche', 'CodeCanalDistribution');
     }
 
     /**

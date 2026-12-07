@@ -16,6 +16,17 @@ class ReseauResource extends JsonResource
             'code' => $this->code,
             'libelle' => $this->libelle,
             'description' => $this->description,
+            'code_branche' => $this->code_branche,
+            'branche' => $this->whenLoaded('branche', function () {
+                $branche = $this->branche;
+
+                return $branche ? [
+                    'uuid_branche' => $branche->uuid_branche,
+                    'code' => $branche->CodeCanalDistribution,
+                    'libelle' => $branche->MonLibelle,
+                    'etat' => $branche->etat,
+                ] : null;
+            }),
             'partner' => $this->whenLoaded('partner', function () {
                 return [
                     'uuid_partner' => $this->partner->uuid_partner,

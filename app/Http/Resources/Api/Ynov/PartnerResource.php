@@ -16,6 +16,16 @@ class PartnerResource extends JsonResource
             'designation' => $this->designation,
             'code_contractant' => $this->code_contractant,
             'code_branche' => $this->code_branche,
+            'branche' => $this->whenLoaded('branche', function () {
+                $branche = $this->branche;
+
+                return $branche ? [
+                    'uuid_branche' => $branche->uuid_branche,
+                    'code' => $branche->CodeCanalDistribution,
+                    'libelle' => $branche->MonLibelle,
+                    'etat' => $branche->etat,
+                ] : null;
+            }),
             'description' => $this->description,
             'logo_document' => $this->whenLoaded('logoDocuments', function () {
                 $logos = $this->logoDocuments;
