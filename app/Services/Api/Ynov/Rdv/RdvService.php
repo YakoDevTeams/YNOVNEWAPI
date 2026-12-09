@@ -148,7 +148,7 @@ class RdvService
     public function getAgencesDisponibles(array $filters = []): array
     {
         $query = Agence::where('status', 'actif')
-            ->with(['horaires' => function ($q) {
+            ->with(['ville', 'pays', 'horaires' => function ($q) {
                 $q->orderByRaw("FIELD(jour, 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche')");
             }])
             ->whereHas('horaires', function ($q) {
@@ -157,7 +157,7 @@ class RdvService
             });
 
         if (isset($filters['ville'])) {
-            $query->where('ville', 'LIKE', "%{$filters['ville']}%");
+            $query->where('code_ville', 'LIKE', "%{$filters['ville']}%");
         }
 
         if (isset($filters['search'])) {
@@ -165,7 +165,7 @@ class RdvService
                 $search = $filters['search'];
                 $q->where('libelle', 'LIKE', "%{$search}%")
                     ->orWhere('adresse', 'LIKE', "%{$search}%")
-                    ->orWhere('ville', 'LIKE', "%{$search}%")
+                    ->orWhere('code_ville', 'LIKE', "%{$search}%")
                     ->orWhere('quartier', 'LIKE', "%{$search}%");
             });
         }
@@ -182,7 +182,7 @@ class RdvService
                 'code' => $agence->code,
                 'libelle' => $agence->libelle,
                 'adresse' => $agence->adresse,
-                'ville' => $agence->ville,
+                'ville' => $agence->ville_libelle,
                 'quartier' => $agence->quartier,
                 'telephone' => $agence->telephone,
                 'email' => $agence->email,
@@ -968,10 +968,10 @@ class RdvService
                     $query->select('uuid_type_prestation', 'libelle', 'code', 'impact');
                 },
                 'agenceSouhaitee' => function ($query) {
-                    $query->select('uuid_agence', 'libelle', 'code', 'ville', 'adresse');
+                    $query->select('uuid_agence', 'libelle', 'code', 'code_ville', 'adresse');
                 },
                 'agenceEffective' => function ($query) {
-                    $query->select('uuid_agence', 'libelle', 'code', 'ville', 'adresse');
+                    $query->select('uuid_agence', 'libelle', 'code', 'code_ville', 'adresse');
                 },
                 'gestionnaire' => function ($query) {
                     $query->select('uuid_user', 'email')
@@ -1086,7 +1086,7 @@ class RdvService
                     'agence' => $rdv->agenceEffective ? [
                         'uuid_agence' => $rdv->agenceEffective->uuid_agence,
                         'libelle' => $rdv->agenceEffective->libelle,
-                        'ville' => $rdv->agenceEffective->ville,
+                        'ville' => $rdv->agenceEffective->ville_libelle,
                         'adresse' => $rdv->agenceEffective->adresse,
                     ] : null,
                     'gestionnaire' => $rdv->gestionnaire ? [
@@ -1259,7 +1259,7 @@ class RdvService
                     'agence' => $rdv->agenceEffective ? [
                         'uuid_agence' => $rdv->agenceEffective->uuid_agence,
                         'libelle' => $rdv->agenceEffective->libelle,
-                        'ville' => $rdv->agenceEffective->ville,
+                        'ville' => $rdv->agenceEffective->ville_libelle,
                         'adresse' => $rdv->agenceEffective->adresse,
                     ] : null,
                     'date_rdv_effective' => $rdv->date_rdv_effective?->format('d/m/Y'),
@@ -1337,13 +1337,13 @@ class RdvService
                         'uuid' => $rdv->agenceSouhaitee->uuid_agence,
                         'libelle' => $rdv->agenceSouhaitee->libelle,
                         'code' => $rdv->agenceSouhaitee->code,
-                        'ville' => $rdv->agenceSouhaitee->ville,
+                        'ville' => $rdv->agenceSouhaitee->ville_libelle,
                     ] : null,
                     'effective' => $rdv->agenceEffective ? [
                         'uuid' => $rdv->agenceEffective->uuid_agence,
                         'libelle' => $rdv->agenceEffective->libelle,
                         'code' => $rdv->agenceEffective->code,
-                        'ville' => $rdv->agenceEffective->ville,
+                        'ville' => $rdv->agenceEffective->ville_libelle,
                     ] : null,
                 ],
 

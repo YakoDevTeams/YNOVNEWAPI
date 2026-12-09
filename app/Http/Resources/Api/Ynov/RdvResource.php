@@ -143,7 +143,7 @@ class RdvResource extends JsonResource
                     'uuid_agence' => $this->agenceSouhaitee->uuid_agence,
                     'libelle' => $this->agenceSouhaitee->libelle,
                     'code' => $this->agenceSouhaitee->code,
-                    'ville' => $this->agenceSouhaitee->ville,
+                    'ville' => $this->agenceSouhaitee->ville_libelle,
                     'adresse' => $this->agenceSouhaitee->adresse,
                 ];
             }),
@@ -153,7 +153,7 @@ class RdvResource extends JsonResource
                     'uuid_agence' => $this->agenceEffective->uuid_agence,
                     'libelle' => $this->agenceEffective->libelle,
                     'code' => $this->agenceEffective->code,
-                    'ville' => $this->agenceEffective->ville,
+                    'ville' => $this->agenceEffective->ville_libelle,
                     'adresse' => $this->agenceEffective->adresse,
                 ];
             }),

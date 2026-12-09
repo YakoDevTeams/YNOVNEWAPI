@@ -953,7 +953,7 @@ class PrestationService
                         'uuid_agence' => $agence->uuid_agence,
                         'code' => $agence->code,
                         'libelle' => $agence->libelle,
-                        'ville' => $agence->ville,
+                        'ville' => $agence->ville_libelle,
                     ];
                 }),
             ];

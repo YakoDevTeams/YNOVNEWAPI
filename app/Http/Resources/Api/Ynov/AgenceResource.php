@@ -36,10 +36,32 @@ class AgenceResource extends JsonResource
             'telephone_2' => $this->telephone_2,
             'adresse' => $this->adresse,
             'adresse_complete' => $this->full_address,
-            'ville' => $this->ville,
+            'code_ville' => $this->code_ville,
+            'ville' => $this->ville_libelle,
+            'villeDetails' => $this->whenLoaded('ville', function () {
+                $ville = $this->getRelation('ville');
+
+                return $ville ? [
+                    'uuid_ville' => $ville->uuid_ville,
+                    'code' => $ville->codeVille,
+                    'libelle' => $ville->MonLibelle,
+                    'code_pays' => $ville->MonPays,
+                ] : null;
+            }),
             'quartier' => $this->quartier,
             'code_postal' => $this->code_postal,
-            'pays' => $this->pays,
+            'code_pays' => $this->code_pays,
+            'pays' => $this->pays_libelle,
+            'paysDetails' => $this->whenLoaded('pays', function () {
+                $pays = $this->getRelation('pays');
+
+                return $pays ? [
+                    'uuid_pays' => $pays->uuid_pays,
+                    'code' => $pays->codePays,
+                    'libelle' => $pays->MonLibelle,
+                    'indicatif' => $pays->Indicatif,
+                ] : null;
+            }),
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'photo' => $this->photo,

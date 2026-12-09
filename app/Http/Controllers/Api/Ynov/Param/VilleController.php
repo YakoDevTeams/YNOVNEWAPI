@@ -19,12 +19,12 @@ class VilleController extends Controller
 
         if ($search !== '') {
             $query->where(function ($query) use ($search) {
-                $query->where('codeVille', 'LIKE', "%{$search}%")
-                    ->orWhere('MonLibelle', 'LIKE', "%{$search}%")
-                    ->orWhere('MonPays', 'LIKE', "%{$search}%")
+                $query->where('codeVille', 'ILIKE', "{$search}%")
+                    ->orWhere('MonLibelle', 'ILIKE', "{$search}%")
+                    ->orWhere('MonPays', 'ILIKE', "{$search}%")
                     ->orWhereHas('pays', function ($q) use ($search) {
-                        $q->where('MonLibelle', 'LIKE', "%{$search}%")
-                            ->orWhere('codePays', 'LIKE', "%{$search}%");
+                        $q->where('MonLibelle', 'ILIKE', "{$search}%")
+                            ->orWhere('codePays', 'ILIKE', "{$search}%");
                     });
             });
         }

@@ -327,7 +327,7 @@ class DashboardService
                     'agence' => $rdv->agenceSouhaitee ? [
                         'uuid_agence' => $rdv->agenceSouhaitee->uuid_agence,
                         'libelle' => $rdv->agenceSouhaitee->libelle,
-                        'ville' => $rdv->agenceSouhaitee->ville,
+                        'ville' => $rdv->agenceSouhaitee->ville_libelle,
                     ] : null,
                     'date_rdv_effective' => $rdv->date_rdv_effective?->format('d/m/Y'),
                     'date_effective_original' => $rdv->date_rdv_effective?->format('Y-m-d'),
@@ -353,7 +353,7 @@ class DashboardService
                 'agences.uuid_agence',
                 'agences.libelle',
                 'agences.code',
-                'agences.ville',
+                'agences.code_ville as ville',
                 DB::raw('count(*) as total'),
                 DB::raw("SUM(CASE WHEN rdvs.status IN ('traite') THEN 1 ELSE 0 END) as traites"),
                 DB::raw("SUM(CASE WHEN rdvs.status = 'en_attente' THEN 1 ELSE 0 END) as en_attente"),
@@ -364,7 +364,7 @@ class DashboardService
                 DB::raw("SUM(CASE WHEN rdvs.status IN ('reporte') THEN 1 ELSE 0 END) as reporte"),
                 DB::raw("SUM(CASE WHEN rdvs.status IN ('expire') THEN 1 ELSE 0 END) as expire")
             )
-            ->groupBy('agences.uuid_agence', 'agences.libelle', 'agences.code', 'agences.ville');
+            ->groupBy('agences.uuid_agence', 'agences.libelle', 'agences.code', 'agences.code_ville');
 
         if (isset($filters['date'])) {
             $query->whereDate('rdvs.created_at', $filters['date']);

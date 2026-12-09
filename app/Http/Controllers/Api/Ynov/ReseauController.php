@@ -101,7 +101,8 @@ class ReseauController extends Controller
             ->with([
                 'partner',
                 'branche',
-                'agences',
+                'agences.ville',
+                'agences.pays',
                 'agences.horaires',
                 'users',
                 'createdBy.details',

@@ -29,10 +29,10 @@ class AgenceService
                 'telephone' => $data['telephone'] ?? null,
                 'telephone_2' => $data['telephone_2'] ?? null,
                 'adresse' => $data['adresse'] ?? null,
-                'ville' => $data['ville'] ?? null,
+                'code_ville' => $data['code_ville'] ?? null,
                 'quartier' => $data['quartier'] ?? null,
                 'code_postal' => $data['code_postal'] ?? null,
-                'pays' => $data['pays'] ?? null,
+                'code_pays' => $data['code_pays'] ?? null,
                 'latitude' => $data['latitude'] ?? null,
                 'longitude' => $data['longitude'] ?? null,
                 'photo' => $data['photo'] ?? null,
@@ -86,10 +86,10 @@ class AgenceService
                 'telephone' => $data['telephone'] ?? $agence->telephone,
                 'telephone_2' => $data['telephone_2'] ?? $agence->telephone_2,
                 'adresse' => $data['adresse'] ?? $agence->adresse,
-                'ville' => $data['ville'] ?? $agence->ville,
+                'code_ville' => $data['code_ville'] ?? $agence->code_ville,
                 'quartier' => $data['quartier'] ?? $agence->quartier,
                 'code_postal' => $data['code_postal'] ?? $agence->code_postal,
-                'pays' => $data['pays'] ?? $agence->pays,
+                'code_pays' => $data['code_pays'] ?? $agence->code_pays,
                 'latitude' => $data['latitude'] ?? $agence->latitude,
                 'longitude' => $data['longitude'] ?? $agence->longitude,
                 'photo' => $data['photo'] ?? $agence->photo,
@@ -223,6 +223,8 @@ class AgenceService
             'reseau.branche',
             'reseau.partner',
             'horaires',
+            'ville',
+            'pays',
             'responsable.details',
             'createdBy.details',
             'updatedBy.details',
@@ -254,7 +256,7 @@ class AgenceService
         }
         
         if (isset($filters['ville'])) {
-            $query->where('ville', 'LIKE', "%{$filters['ville']}%");
+            $query->where('code_ville', 'LIKE', "%{$filters['ville']}%");
         }
         
         if (isset($filters['quartier'])) {
@@ -267,7 +269,7 @@ class AgenceService
                 $q->where('libelle', 'LIKE', "%{$search}%")
                   ->orWhere('description', 'LIKE', "%{$search}%")
                   ->orWhere('adresse', 'LIKE', "%{$search}%")
-                  ->orWhere('ville', 'LIKE', "%{$search}%")
+                  ->orWhere('code_ville', 'LIKE', "%{$search}%")
                   ->orWhere('quartier', 'LIKE', "%{$search}%");
             });
         }

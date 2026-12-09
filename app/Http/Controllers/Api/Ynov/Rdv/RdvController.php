@@ -304,7 +304,7 @@ class RdvController extends Controller
                     'uuid_agence' => $rdv->agenceSouhaitee->uuid_agence,
                     'libelle' => $rdv->agenceSouhaitee->libelle,
                     'code' => $rdv->agenceSouhaitee->code,
-                    'ville' => $rdv->agenceSouhaitee->ville,
+                    'ville' => $rdv->agenceSouhaitee->ville_libelle,
                     'adresse' => $rdv->agenceSouhaitee->adresse,
                 ];
             }
@@ -315,7 +315,7 @@ class RdvController extends Controller
                     'uuid_agence' => $rdv->agenceEffective->uuid_agence,
                     'libelle' => $rdv->agenceEffective->libelle,
                     'code' => $rdv->agenceEffective->code,
-                    'ville' => $rdv->agenceEffective->ville,
+                    'ville' => $rdv->agenceEffective->ville_libelle,
                     'adresse' => $rdv->agenceEffective->adresse,
                 ];
             }
@@ -459,7 +459,7 @@ class RdvController extends Controller
             'uuid_agence' => $rdv->agenceSouhaitee->uuid_agence,
             'libelle' => $rdv->agenceSouhaitee->libelle,
             'code' => $rdv->agenceSouhaitee->code,
-            'ville' => $rdv->agenceSouhaitee->ville,
+            'ville' => $rdv->agenceSouhaitee->ville_libelle,
             'adresse' => $rdv->agenceSouhaitee->adresse,
         ];
 
@@ -468,7 +468,7 @@ class RdvController extends Controller
             'uuid_agence' => $rdv->agenceEffective->uuid_agence,
             'libelle' => $rdv->agenceEffective->libelle,
             'code' => $rdv->agenceEffective->code,
-            'ville' => $rdv->agenceEffective->ville,
+            'ville' => $rdv->agenceEffective->ville_libelle,
             'adresse' => $rdv->agenceEffective->adresse,
         ];
 

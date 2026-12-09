@@ -232,7 +232,7 @@ class User extends Authenticatable
                     'uuid_agence' => $agence->uuid_agence,
                     'code' => $agence->code,
                     'libelle' => $agence->libelle,
-                    'ville' => $agence->ville,
+                    'ville' => $agence->ville_libelle,
                     'is_primary' => (bool) $agence->pivot->is_primary,
                     'role_uuid' => $agence->pivot->role_uuid,
                     'assigned_at' => $agence->pivot->assigned_at,

@@ -44,10 +44,10 @@ class Agence extends Model
         'telephone',
         'telephone_2',
         'adresse',
-        'ville',
+        'code_ville',
         'quartier',
         'code_postal',
-        'pays',
+        'code_pays',
         'latitude',
         'longitude',
         'photo',
@@ -112,7 +112,7 @@ class Agence extends Model
 
     public function ville(): BelongsTo
     {
-        return $this->belongsTo(Ville::class, 'ville', 'codeVille');
+        return $this->belongsTo(Ville::class, 'code_ville', 'codeVille');
     }
 
     /**
@@ -121,6 +121,14 @@ class Agence extends Model
     public function responsable(): BelongsTo
     {
         return $this->belongsTo(User::class, 'responsable_uuid', 'uuid_user');
+    }
+
+    /**
+     * Relation avec le pays de l'agence
+     */
+    public function pays(): BelongsTo
+    {
+        return $this->belongsTo(Pays::class, 'code_pays', 'codePays');
     }
 
     public function createdBy(): BelongsTo
@@ -136,6 +144,22 @@ class Agence extends Model
     public function deletedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'deleted_by', 'uuid_user');
+    }
+
+    /**
+     * Libellé de la ville résolu (MonLibelle), sinon le code brut.
+     */
+    public function getVilleLibelleAttribute(): ?string
+    {
+        return $this->ville?->MonLibelle ?? $this->code_ville;
+    }
+
+    /**
+     * Libellé du pays résolu (MonLibelle), sinon le code brut.
+     */
+    public function getPaysLibelleAttribute(): ?string
+    {
+        return $this->pays?->MonLibelle ?? $this->code_pays;
     }
 
     public function getAgenceStatusLabel(): ?string
@@ -275,9 +299,9 @@ class Agence extends Model
         $parts = array_filter([
             $this->adresse,
             $this->quartier,
-            $this->ville,
+            $this->ville_libelle,
             $this->code_postal,
-            $this->pays,
+            $this->pays_libelle,
         ]);
         
         return implode(', ', $parts);
@@ -304,7 +328,7 @@ class Agence extends Model
      */
     public function scopeInVille($query, string $ville)
     {
-        return $query->where('ville', 'LIKE', "%{$ville}%");
+        return $query->where('code_ville', 'LIKE', "%{$ville}%");
     }
     
     /**

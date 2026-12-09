@@ -166,12 +166,13 @@ class TypePrestationResource extends JsonResource
             DocumentRequis::query()
                 ->whereIn('uuid_document_requis', $missing)
                 ->actif()
-                ->get(['uuid_document_requis', 'code', 'libelle'])
+                ->get(['uuid_document_requis', 'code', 'libelle', 'description'])
                 ->each(function ($document) {
                     static::$lookupCache['documents'][$document->uuid_document_requis] = [
                         'uuid_document_requis' => $document->uuid_document_requis,
                         'code' => $document->code,
                         'libelle' => $document->libelle,
+                        'description' => $document->description,
                     ];
                 });
         }
