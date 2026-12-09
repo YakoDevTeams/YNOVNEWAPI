@@ -117,7 +117,7 @@ class BordereauRdvService
             $agences = $user->agences()->pluck('uuid_agence')->toArray();
             $filters['agence_uuid'] = $agences ?? null;
             $query->whereHas('details.rdv', function ($q) use ($filters) {
-                $q->whereIn('agence_effective_uuid', [$filters['agence_uuid'], null]);
+                $q->whereIn('agence_effective_uuid', array_merge($filters['agence_uuid'] ?? [], [null]));
             });
         }
 
