@@ -23,3 +23,5 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/scripts/deploy.sh
+/scripts/deploy.ps1
