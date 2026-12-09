@@ -19,9 +19,9 @@ class PaysController extends Controller
 
         if ($search !== '') {
             $query->where(function ($query) use ($search) {
-                $query->where('codePays', 'ILIKE', "{$search}%")
-                    ->orWhere('MonLibelle', 'ILIKE', "{$search}%")
-                    ->orWhere('Indicatif', 'ILIKE', "{$search}%");
+                $query->where('codePays', 'LIKE', "{$search}%")
+                    ->orWhere('MonLibelle', 'LIKE', "{$search}%")
+                    ->orWhere('Indicatif', 'LIKE', "{$search}%");
             });
         }
 
