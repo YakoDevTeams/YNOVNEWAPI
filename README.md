@@ -1,68 +1,243 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# YNOVNEWAPI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST du système **YNOV** — gestion des produits d'assurance, prestations,
+rendez-vous (RDV), agences, partenaires et paiements.
 
-## About Laravel
+Backend Laravel exposé sous `/api/v1`, avec une documentation interactive
+générée depuis `public/assets/js/documentation.js`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack technique
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Composant | Technologie | Rôle |
+|---|---|---|
+| Framework | Laravel 10 | Structure MVC, routage, ORM, files d'attente |
+| PHP | `^8.1` | Langage principal |
+| Base de données | MariaDB / MySQL | Persistance (colonnes `uuid_*`, soft deletes, audit) |
+| Auth | Laravel Sanctum | Authentification par token API |
+| Sécurité | Google2FA, OTP | Double authentification et mots de passe à usage unique |
+| Documentation API | `documentation.js` | Documentation API interactive custom |
+| PDF | `laravel-dompdf`, `fpdf`/`fpdi` | Génération de documents (bordereaux, contrats) |
+| Tableurs | `phpoffice/phpspreadsheet` | Import/export Excel |
+| Paiements | Jeko, Wave | Paiement de primes + webhooks de confirmation |
+| Signature | `signature-widget.js` | Signature électronique côté frontend |
+| QR codes | `bacon/bacon-qr-code` | Génération de QR (paiements, documents) |
+| Tests | PHPUnit 10, Laravel Pint | Tests unitaires/feature + formatage du code |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Architecture
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Le code est organisé par **contexte métier** sous le namespace `Api\Ynov` :
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```
+app/
+├── Http/
+│   ├── Controllers/Api/Ynov/     # Contrôleurs HTTP, un dossier par module
+│   │   ├── Param/                #   Paramètres (villes, pays, branches, motifs...)
+│   │   ├── Prestation/           #   Prestations (types, catégories, traitement)
+│   │   ├── Rdv/                  #   Rendez-vous (RDV, bordereaux, calendriers, routing)
+│   │   ├── EspaceClient/         #   Espace client
+│   │   └── Esouscription/        #   E-souscription
+│   ├── Requests/Api/Ynov/        # FormRequests : validation des entrées
+│   └── Resources/Api/Ynov/       # API Resources : formatage des réponses JSON
+├── Models/Api/Ynov/parameter/    # Modèles Eloquent (tables paramétrables + métier)
+├── Services/Api/Ynov/            # Logique métier — les controllers restent minces
+│   ├── Prestation/               #   Services prestations
+│   ├── Rdv/                      #   Services RDV
+│   ├── Auth/                     #   Services authentification
+│   ├── Documents/                #   Génération de documents
+│   └── Simulateur/               #   Simulation de contrats
+├── helpers.php                   # Helpers globaux (chargés via composer "files")
 
-## Laravel Sponsors
+routes/api.php                    # ~475 routes, toutes sous le préfixe /api/v1
+public/assets/js/documentation.js # Documentation API interactive (source de vérité des exemples)
+docs/                             # Documents de conception et specs métier
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### Modules fonctionnels
 
-### Premium Partners
+- **Authentification & sécurité** — login, register, OTP (envoi/vérification),
+  2FA, vérification email, questions de sécurité, freeze-check, restrictions IP,
+  suivi des tentatives de connexion
+- **Paramètres** — villes, pays, branches (canaux de distribution),
+  motifs de traitement, jours fériés, types de produits
+- **Produits** — catalogue produits, formules, association produit ↔
+  type de prestation ↔ partenaire (avec documents requis et libellés
+  d'affichage par partenaire)
+- **Prestations** — catégories et types de prestation, impact portefeuille,
+  délais de traitement, file de traitement, dashboard
+- **Réseau** — partenaires, réseaux et agences. Les agences sont filtrables
+  par `code_branche` (branche du réseau), `code_ville`, `code_pays`,
+  `reseau_uuid` et recherche textuelle
+- **Rendez-vous** — prise de RDV, affectation d'agence, bordereaux,
+  calendriers, routing, dashboards temps réel, motifs de RDV
+- **Paiements** — Jeko et Wave : initiation, webhooks, vérification de contrat,
+  widget JS embarquable (`jeko-payment-widget.js`)
+- **Signature électronique** — widget de signature (`signature-widget.js`),
+  docs dans `docs/signature-widget.md`
+- **Divers** — FAQ, notifications et campagnes, groupes de notifications,
+  documents requis, audit logs, espace client, e-souscription
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Convention de réponse
 
-## Contributing
+Toutes les réponses JSON suivent un format uniforme :
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```json
+{
+  "success": true,
+  "message": "Liste des agences récupérée.",
+  "code": "AGENCES_LISTED",
+  "data": { ... }
+}
+```
 
-## Code of Conduct
+Les codes suivent la convention `RESSOURCE_ACTION` :
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Code | HTTP | Usage |
+|---|---|---|
+| `*_LISTED` | 200 | Liste paginée |
+| `*_FOUND` | 200 | Détail d'une ressource |
+| `*_CREATED` | 201 | Création |
+| `*_UPDATED` | 200 | Mise à jour |
+| `*_DELETED` | 200 | Suppression |
+| `*_TOGGLED` | 200 | Activation/désactivation |
+| `VALIDATION_ERROR` | 422 | Erreur de validation |
+| `*_NOT_FOUND` | 404 | Ressource introuvable |
 
-## Security Vulnerabilities
+### Conventions de code
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Clés primaires exposées** : UUID (`uuid_produit`, `uuid_agence`, ...)
+- **Soft deletes** : `deleted_at` / `deleted_by` sur la plupart des tables
+- **Audit** : `created_by`, `updated_by`, `deleted_by` + table `activity_logs`
+- **Relations** : exposées dans les resources via `whenLoaded` (évite le
+  N+1 et permet des réponses partielles)
+- **Validation** : toujours via FormRequest (`app/Http/Requests/Api/Ynov/`),
+  jamais de validation inline dans les controllers
+- **Logique métier** : dans les services (`app/Services/Api/Ynov/`),
+  les controllers ne font que valider → appeler le service → retourner la resource
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Prérequis
 
-kodo no kotowar
+- PHP `^8.1` avec les extensions : `mbstring`, `openssl`, `pdo_mysql`,
+  `gd`, `zip`, `bcmath`, `fileinfo`
+- Composer
+- MariaDB ou MySQL
+- Node.js (optionnel — assets frontend/Vite)
+
+---
+
+## Installation
+
+```bash
+# 1. Dépendances PHP
+composer install
+
+# 2. Configuration
+cp .env.example .env
+php artisan key:generate
+
+# 3. Base de données — renseigner dans .env :
+#    DB_CONNECTION=mysql
+#    DB_HOST=127.0.0.1
+#    DB_DATABASE=ynov
+#    DB_USERNAME=root
+#    DB_PASSWORD=
+
+# 4. Migrations & seeders
+php artisan migrate --seed
+
+# 5. Lancer le serveur de dev
+php artisan serve
+```
+
+L'API est alors disponible sur `http://localhost:8000/api/v1`.
+
+Pour la documentation interactive : ouvrir la page de documentation
+l'application (voir routes `/api/documentation` ou le fichier
+`public/assets/js/documentation.js`).
+
+---
+
+## Tests & qualité du code
+
+```bash
+php artisan test              # PHPUnit (tests/Unit + tests/Feature)
+./vendor/bin/pint             # Laravel Pint — formate le code
+./vendor/bin/pint --test      # Vérifie sans corriger
+```
+
+---
+
+## Documentation API
+
+La documentation de l'API est définie dans
+**`public/assets/js/documentation.js`** — c'est le fichier à mettre à jour
+à **chaque** modification d'endpoint (nouveau endpoint, paramètre ajouté,
+format de réponse changé).
+
+Structure d'une entrée :
+
+```js
+{
+    method: 'get',                    // get | post | put | patch | delete
+    path: '/agences',                 // chemin relatif à /api/v1
+    summary: 'Liste des agences',
+    description: '...',
+    queryParams: [...],               // paramètres d'URL
+    bodyParams: [...],                // corps de requête (POST/PUT/PATCH)
+    responses: { 200: {...}, 422: {...} }
+}
+```
+
+---
+
+## Branches & déploiement
+
+Le projet utilise une chaîne de branches :
+
+```
+devdeploy  →  testdeploy  →  main
+ (dev)         (préprod)      (prod)
+```
+
+- **`devdeploy`** — branche de travail, les commits et les merges partent d'ici
+- **`testdeploy`** — pré-production, reçoit les merges depuis `devdeploy`
+- **`main`** — production, reçoit les merges depuis `testdeploy`
+
+### Bonnes pratiques
+
+- Toujours travailler sur `devdeploy` ; ne jamais committer directement
+  sur `testdeploy` ou `main`
+- Avant de merger : `git pull --rebase origin devdeploy` pour récupérer
+  le travail des autres devs
+- Les merges vers `testdeploy`/`main` doivent être des fast-forward ou
+  des merges propres — pas de `-X ours`/`-X theirs` (écraserait le travail
+  des collègues silencieusement)
+- En cas de conflit : résolution manuelle, fichier par fichier
+
+---
+
+## Structure des dossiers
+
+| Dossier | Rôle |
+|---|---|
+| `app/Http/Controllers/Api/Ynov/` | Contrôleurs par module métier |
+| `app/Http/Requests/Api/Ynov/` | Validation des entrées (FormRequests) |
+| `app/Http/Resources/Api/Ynov/` | Formatage des réponses (API Resources) |
+| `app/Models/Api/Ynov/parameter/` | Modèles Eloquent |
+| `app/Services/Api/Ynov/` | Logique métier par module |
+| `routes/api.php` | Définition de toutes les routes `/api/v1` |
+| `public/assets/js/documentation.js` | Documentation API interactive |
+| `docs/` | Documents de conception et specs métier |
+| `database/` | Migrations, seeders, factories |
+| `tests/` | Tests PHPUnit (Unit + Feature) |
+
+---
+
+## Licence
+
+Projet propriétaire — usage interne YNOV.
