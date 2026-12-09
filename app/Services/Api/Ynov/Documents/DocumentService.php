@@ -446,27 +446,6 @@ class DocumentService
         int $largeur,
         int $hauteur
     ): array {
-        $realPath = $file->getRealPath();
-
-        Log::info('[DocumentService] copieDirecte', [
-            'nom_unique' => $nomUnique,
-            'dossier_relatif' => $dossierRelatif,
-            'disque' => $this->disk,
-            'taille_fichier' => $file->getSize(),
-            'path_reel' => $realPath,
-            'mime_type' => $file->getMimeType(),
-            'is_file' => $realPath ? is_file($realPath) : null,
-            'is_dir' => $realPath ? is_dir($realPath) : null,
-            'exists' => $realPath ? file_exists($realPath) : null,
-        ]);
-
-        // Vérifier que le fichier temporaire existe et est bien un fichier
-        if ($realPath && !is_file($realPath)) {
-            throw new \RuntimeException(
-                "Le fichier temporaire n'est pas valide: {$realPath} (is_file=" . (is_file($realPath) ? 'true' : 'false') . ", is_dir=" . (is_dir($realPath) ? 'true' : 'false') . ")"
-            );
-        }
-
         $cheminRelatif = $file->storeAs($dossierRelatif, $nomUnique, $this->disk);
 
         if (!$cheminRelatif) {

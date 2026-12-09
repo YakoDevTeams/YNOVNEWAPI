@@ -36,25 +36,6 @@ class BufferedWebDavAdapter extends WebDAVAdapter
 
     public function writeStream(string $path, $contents, Config $config): void
     {
-        // Vérifier que le stream est valide
-        if (!is_resource($contents)) {
-            throw new \RuntimeException('Invalid stream: not a resource');
-        }
-
-        $meta = stream_get_meta_data($contents);
-        Log::info('[WebDAV] writeStream metadata', [
-            'path' => $path,
-            'stream_type' => $meta['wrapper_type'] ?? 'unknown',
-            'stream_mode' => $meta['mode'] ?? 'unknown',
-            'is_seekable' => $meta['seekable'] ?? false,
-            'uri' => $meta['uri'] ?? 'unknown',
-        ]);
-
-        // Vérifier que le stream pointe vers un fichier, pas un répertoire
-        if (isset($meta['uri']) && is_dir($meta['uri'])) {
-            throw new \RuntimeException("Stream points to a directory: {$meta['uri']}");
-        }
-
         $data = stream_get_contents($contents);
 
         if ($data === false) {
