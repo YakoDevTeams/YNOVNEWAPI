@@ -20,8 +20,8 @@ class ProfessionController extends Controller
 
         if ($search !== '') {
             $query->where(function ($query) use ($search) {
-                $query->where('code_profession', 'LIKE', "%{$search}%")
-                    ->orWhere('MonLibelle', 'LIKE', "%{$search}%");
+                $query->where('code_profession', 'LIKE', "{$search}%")
+                    ->orWhere('MonLibelle', 'LIKE', "{$search}%");
             });
         }
 

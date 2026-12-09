@@ -1,0 +1,1740 @@
+code_profession,MonLibelle
+"PLA T","Planificateur travaux"
+104,"Administrateur Civil"
+101,Aide-Soignant(e)
+111,Jardinier(ère)
+114,Mécanicien
+119,Assistant(e)
+007,Maire
+121,"Agent CODITRANS"
+123,"Agent de sureté"
+124,Administrateur
+1250,"Chef de service"
+126,Menagère
+127,Directeur
+128,Moniteur
+131,Hotelier(e)
+133,Statisticien
+134,"Chargé de Clientèle"
+135,"Opérateur Shelling"
+136,Conseiller
+138,Commissaire
+139,Technico-Commercial
+140,Maintenancier
+142,Chargeur
+143,Ouvrier(e)
+144,Magasinier
+145,"Agent de maitrise"
+146,Ebeniste
+147,Entrepreneur
+151,"Operateur économique"
+155,Electro-mecanicien
+170,"Attaché des Finances"
+183,"Agent d'affaires"
+184,"Sécrétaire Général"
+187,"Responsable Personnel"
+188,"Agent Phytosanitaire"
+189,"Agent d'exploitation"
+190,"Opérateur Machine"
+193,"Conseiller Adjoint d'Action Culturelle"
+201,"Coordonateur Logistique"
+195,"Surveillant Général"
+200,"Agent Controleur"
+202,"Agent Logistique"
+209,"operatrice de saisie"
+210,"Agent de Mairie"
+0210,"Garde Préfectoral"
+233,Couturier(ère)
+237,Receptionniste
+235,Cheminot
+242,Docker
+03,Enseignant(e)
+04,Retraité
+05,Ingénieur
+06,Instituteur
+07,Fonctionnaire
+08,"Agent de Police"
+09,"Agent de Banque"
+228,Pretre
+12,Professeur
+13,"Agent CIE"
+14,"Agent SODECI"
+15,"Sapeur Pompier"
+16,"Infirmier d'Etat"
+17,"Fonctionnaire de Police"
+18,Comptable
+19,"Assistante de Direction"
+20,"Agent Commercial"
+21,"Conseiller Clientèle"
+22,Technicien(ne)
+23,"Sage Femme"
+24,Pâtissier(e)
+25,Pharmacien(ne)
+26,"Agent d'Assurance"
+27,Actuaire
+28,Chirurgien
+29,"Agent Immobilier"
+30,Juge
+31,Gréffier
+32,Trésorier
+33,Standardiste
+34,"Agent de Mairie"
+35,Dentiste
+36,Gynécologue
+37,Economiste
+38,Sous-Préfet
+39,Préfet
+40,Planteur
+41,Electricien
+42,Coursier
+43,Archiviste
+44,Inspecteur
+45,Commerçant(e)
+46,Chauffeur
+47,Pompiste
+48,"Opérateur Economique"
+49,Cadre
+50,"Chargé de Communication"
+51,Institutrice
+52,Militaire
+53,"Conseiller extra-scolaire"
+54,"Assistante Conservateur"
+72,Caissier(ère)
+74,"Attaché Administratif"
+75,"Conseiller Pédagogique"
+76,Vernisseur
+79,Juriste
+80,Imprimeur
+81,Député
+82,Educateur
+86,"Agent de santé"
+89,Pasteur
+92,"Conseiller Agricole"
+93,"Garde de Sous Prefecture"
+94,"Agent de Bureau"
+95,Commis
+102,"Adjoint Administratif"
+106,"Garde de Sous préfecture"
+107,"Agent de police maritime"
+108,"Attaché des finances"
+109,"Garde Pénitentiaire"
+112,"Maître d'Education Physique"
+115,"Secrétaire de Direction"
+116,Vendeur
+130,Magistrat
+137,"Agent de Sécurité"
+148,Electronicien
+150,"Agent du tresor"
+159,"Agent Administratif(ve)"
+165,"Ingenieur Qualité"
+166,"Secrétaire général"
+167,"Fille de salle"
+173,"Assistant Vétérinaire"
+177,Analyseur
+191,"Contrôleur AffaireS Maritimes"
+199,"Exploitant Forestier"
+206,"Agent du District"
+55,Informaticien(ne)
+61,"Secrétaire Administratif"
+62,"Adjoint Administratif"
+65,"Conseiller en Assurance"
+69,"Educateur Prescolaire"
+83,Machiniste
+96,"Assistant des PVA"
+97,Gestionnaire
+149,"Agent du District"
+162,Censeur
+163,Electro-technicien
+223,Ménusier
+164,Decorateur
+152,Bibliothecaire
+175,"Cadre de banque"
+174,"Gestionnaire RH"
+178,Serveur
+179,"Agent SIPEFCI"
+182,"Agent de paie"
+185,"Policier Marin"
+186,"Agent Peseur"
+192,"Chef de cabinet de Préfet"
+196,"Agent de CIE"
+214,Transitaire
+02,"Ingénieur TP"
+231,"Courtier en assurance"
+56,"Maitresse d'education"
+57,"Inspecteur d'orientation"
+58,"Inspecteur d'Education Spécialisée"
+60,Douanier
+66,Inconnu
+73,Contrôleur
+90,Marin
+91,Soudeur
+117,Géomètre
+118,"Conservateur Documentaliste"
+122,Administratif
+129,Pilote
+132,"Assistant Comptable"
+153,"Agent de production"
+156,Consultant
+160,"Gestionnaire de Stock"
+161,"Chef de Division"
+171,"Correcteur de presse"
+230,Prêtre
+59,"Agent eaux et forêts"
+70,"Conseiller d'Orientation"
+71,"Chef d'Entreprise"
+85,Econome
+87,Militaire
+88,"Ingenieur Génie Civil"
+98,"Agent d'encadrement pénitentiaire"
+100,"Assistant Documentaliste"
+110,"Contrôleur affaire maritime"
+113,PESEUR
+158,Assureur
+168,Secrétaire
+172,Producteur
+176,"Agent du Port Autonome"
+180,Cuisinier(ière)
+181,Infirmier-Chef
+194,"Gérent de PME"
+197,"Agent des Eaux et Forets"
+205,"Directeur Commercial"
+207,Greffier
+203,"Délégué Médical"
+204,Vétérinaire
+220,Pescripteur
+221,"Maitre d'education"
+222,Médecin
+261,"Chef des Services Administratifs"
+262,Journaliste
+274,"Officier des Affaires Maritimes et Portuaires"
+275,"Ingenieur Telecom"
+277,"Agent de sécurité"
+278,Superviseur
+279,Chercheur
+280,"Agent de Santé"
+281,"Sécretaire général adjoint"
+000,Agent
+005,"Expert Comptable"
+11110,Menuisier
+103,"Responsable Commercial"
+238,"Auxilliaire en pharmacie"
+004,Psychiatre
+006,Laboratin
+2823,Anesthésiste
+2930,Géologue
+2931,Manoeuvre
+003,Compacteur
+263,Etudiant(e)
+68,Photographe
+008,Animateur
+0001,Reporteur
+0011,"Agent de Voyage"
+00104,Auditeur
+2932,Façonnier
+00004,Religieuse
+239,Biotechnologiste
+2933,Ferronnier
+2934,"Chef du Personnel"
+2935,"Officier des eaux et forets"
+2936,Capitaine
+2937,"Educateur Spécialisé"
+2938,"Gerant de Société"
+2839,Electrotechnicien
+0000002,Rédacteur
+000023,"Educatrice Prescolaire"
+0007,"Ingénieur Statisticien"
+2940,"Chef d'équipe"
+229,Esthéticienne
+300486,"Chef Divisionnaire"
+300485,Biologiste
+00022,Commercial
+300489,"Police forestière"
+0005,"Assistant(e) Technique"
+300491,"Analyste Commercial"
+300492,Laboratin
+1114,"Agent de Police"
+1115,Intendant
+111044,"Opérateur de Saisie"
+11116,"Commissaire de Police"
+111001,"Assistant des Greffes Parquets"
+00111113,CONSIGNATAIRE
+1231110,CHIRURGIEN-DENTISTE
+22110,"Chef de Centre"
+110011,"Surveillant Pénitentiaire"
+022003,Plasticien
+000333,Biomedical
+2220011,Dactylographe
+003311,"Technicien Imagérie Médicale"
+001114,Maçon
+000134,Chimiste
+0011444,"Communicateur (trice)"
+224477,Elève
+0111,"Officier de Police"
+0140,"Assistante Logistique"
+0067,"Assistant Budget"
+000135,Vitrier
+03232,Manutentionnaire
+5555,"Infirmier (ère)"
+99454,"Auxiliaire Piériculture"
+220001,Sous-Directeur
+774455,"Chef de Service"
+744711,"Administrateur des Services Financiers"
+744712,"Asssistant(e) Documentaliste"
+00525,"Sécretaire Comptable"
+66558,"Attaché d'Etudes"
+00526,"Cadre Commercial"
+00529,"Sécretaire de Direction"
+0011222,Proviseur
+00530,"Contrôleur de Gestion"
+000530,Logisticien(ne)
+00531,"Cadre du Tourisme"
+000532,"Technicien Des Mines"
+000533,FINANCIER
+000334,"Agent de poste"
+000535,"Opérateur Portique"
+000536,"Agent de Prêt"
+5554,"Gestionnaire en Pharmacie"
+33339999,"Adjoint Chef d'Etablissement"
+339987,"Officier des Affaires Maritimes"
+999899,Conditionneur
+000360,Infographe
+000361,"Déclarant en douane"
+02120,"Administrateur des Affaire Maritines"
+000171,"Conseiller d'éducation"
+000172,"Directeur des Etudes"
+02689,Inspectrice
+000373,"Homme d'Affaire"
+301,Medecin
+290,Documentaliste
+309,"Fonder de Pouvoir"
+306,Educatrice
+1010,"Charger client"
+308,Diplomate
+3714,Policier
+313,Patissier(ère)
+314,"Conservateur de musée"
+315,"Chef d'entenne"
+671,"Cadre financier"
+401,"Agent de transit"
+78,"Inspecteur du tresor Public"
+316,"Chef de station"
+317,"Inspecteur(trice) des impôts"
+000175,Analiste
+9998910,MENAGERE
+318,"Assistant conservateur"
+510,"controleur d 'impot"
+271,"ingenieur des techniques"
+1008,"Inspecteur du Trésor"
+321,"gerant d'hotel"
+0006,"Controleur Qualité"
+V2,Gérant
+99990,Opérateur
+105,"Assistant(e) Commercial(e)"
+1009,"Technicien Telecom"
+001010,"Directeur Administratif et Financier"
+208,"Assistant Plantation"
+99991,"Responsable qualité"
+4564,Mecanicien(e)
+0100,"Employé de commerce"
+99992,"AGENT DE PROJET"
+02011,"Eleve Fonctionnaire"
+99993,RETRAITE
+99994,Transporteur
+000176,"Chef de bloc"
+99455,"Expert en sureté"
+122345,"Responsable technique"
+V0800,"Chef des Utilites"
+V0801,"Agent encadrement de douane"
+V0802,"Agent Anader"
+19942,"Assistant(e) de Direction"
+1251,"Attache Administratif"
+120,"Attache des Finances"
+19943,Chaudronnier
+V0803,Delegue-medical
+V0804,"Adjudant de Police"
+V0805,"Agent SODEFOR"
+V807,"Administrateur des Ventes"
+V808,Rayonniste
+V811,Météologiste
+V812,Eleveur
+215,"Chef Secteur Habitat"
+310,IDE
+H00004,"Officier de Douane"
+V814,"Agent d'impôt"
+19950,"Assistance de communication"
+243,"Domestique de Maison"
+V815,"Assistante Sociale"
+V816,BLANCHISSSEUR
+H00001,Laborantine
+01,"Expert Maritime"
+V817,"Attaché de Presse"
+P01,Muséologue
+V000087,"A P V A"
+V1,"Inspecteur des Mines"
+V000089,Acconier
+213,MPVA
+V818,"Auxiliaire en Pharmacie"
+V819,"Agent Penitentiaire"
+s1,"Conseiller d'inspection"
+0221,Archeologue
+s4,"Agent des Douanes"
+V820,"Agent Informatique"
+V821,"Assistante Maternelle"
+s5,"Controlleur d'Impot"
+s6,"Inspecteur des Impots"
+322,"Attaché du travail"
+H00002,"Dessinateur Industriel"
+s7,"Professeur d'education"
+V822,"Police Municipale"
+V823,"CHARGER DU PERSONNEL"
+P02,"Assistant(e) de Gestion"
+V824,"Clerc de Notaire"
+V825,"Responsable Administratif(ve)"
+V826,"Agent de Manutenion"
+V827,"Assistant de projet"
+254,housekeeping
+V828,"Commis du Trésor"
+V4,"Responsable Aérodrome"
+216,"Charge d'etude"
+V829,"Sécrétaire Dactylo"
+V830,Commandant
+P05,Encadreur
+V831,"Agent de surveillance"
+V832,"Responsable Medicale"
+V833,"Chef d'Agence"
+V834,"Technicien Superieur des TP"
+V884,"Hussier de Justice"
+V5,Monitrice
+V6,Sous-Officier
+V7,"Sergent de Police"
+s21,"Assistant Documentaliste"
+V0000110,Administratif
+V000011,"Agent Maritime"
+V836,"controleur expoitation"
+410,"maitre de port"
+s22,"Chef d'Equipe"
+2840,"Responsable de Production"
+V838,Soigneur
+V839,"Agent de Saisie"
+V840,Redacteur
+s25,"Secretaire Comptable"
+V841,Opticienne
+V842,Cultivateur
+V8,"Employé de Banque"
+V843,Sociologue
+s27,"Conseiller Psychosocial"
+V844,Hotelière
+V845,Boulanger
+P3,"Assistant Comptable"
+V846,"Chef de Section"
+s28,"Chef du Service Budget"
+288,Employé
+V847,"Agent de l'état"
+V878,Concepteur
+P2,"Agent Sanitaire et Social"
+V848,"Directeur Financier"
+s29,"Inspecteur Petrolier"
+s30,"Agent Technique"
+V849,Regisseur
+V879,"Chargé d'Accueil"
+S31,ETCHO-SOCIOLOGUE
+V880,Journalier
+V881,Receveur
+V882,Avocat
+V883,Animatrice
+P06,PUBLICITAIRE
+091,"adjoint technique"
+V851,"Agent Des Services Financiers"
+s32,"Agent de Gestion"
+00,Protesist
+s33,"Prospecteur Botaniste"
+V0000116,contremaitre
+V853,"Controleur (se)"
+V852,"Agent de la CGRAE"
+V885,Coiffeur
+V886,Coiffeuse
+V887,Urbaniste
+s34,"Directeur des Operations"
+V889,"Clerc d'Hussier"
+s35,"Responsable Télécom"
+V854,"Agent des postes"
+465,"Femme d'Affaire"
+V890,Stagiaire
+V891,"Expert Automobile"
+V10,"Assistant de Production"
+V856,Fondateur
+V0000118,Vendeuse
+s36,"Travaux Maritime"
+s37,"Controlleur de Gestion"
+V892,Redactrice
+s38,"Clerg d'Hussier"
+0214,"Interne des hopitaux"
+V11,Pêcheur
+V893,"Maitre Assistant"
+S8,"Agent de Communication"
+s40,"Ingenieur Agronome"
+S9,"Reprographe - Coursier"
+s41,"Agent de la SICTA"
+s42,Banquier
+s43,"Responsable d'exploitation"
+S10,Agriculteur
+V857,"Attache Commercial"
+V858,"Coordinateur a CI-telecom"
+V725,"Technicien superieur"
+P1,"Aide Assistante Sociale"
+V859,collecteur
+s44,Fiscaliste
+P4,"Coordonateur de Projets"
+V894,Réalisateur(rice)
+V860,Trieuse
+P5,"Directeur de Bureau de Liaison"
+V861,"Directeur d'Agence de voyage"
+P6,"Community Mobilier"
+s46,Peintre
+v410,"Agent de maintenace"
+s47,"Agent Police Maritime"
+P7,"Assistant Meteo"
+P896,Missionnaire
+V862,"Formateur football"
+P897,Metéorologue
+V863,"Assistant(e) Commercial(e)"
+P8,"Chef Centre d'Achat"
+V864,Paysan
+P9,"Assistant Qualité"
+V901,Proccureur
+081,"Promoteur de Vente"
+V865,"Aide Soignante"
+V9,"Responsable d'agence"
+V902,"Sécrétaire Médicale"
+V866,Restauratrice
+V867,Comis
+V903,Facturiere
+V904,Boussolier
+V12,"Militaire Marin"
+V905,"Inspecteur des postes"
+V868,Eleve
+V906,"Spécialiste santé publique"
+H3,Concierge
+V907,"Gestionnaire de banque"
+H5,Percepteur
+H6,"Chef section Technique"
+H1,"Sans Emploi"
+H10,"Docteur en Pharmacie"
+P97,Editeur
+V908,"Aide technicien d'étude"
+V909,"Maitre d'hotel"
+V899,Agronome
+H11,Styliste
+V910,Musicien
+V98,Boucher
+V99,CARRELEUR
+V105,"Educateur Spécialisé"
+V869,"employé de Pharmacie"
+v1110,"Technicien Superieur de Santé"
+V911,Artiste
+V912,Affitage
+V100,Opticien
+V101,"Chargé d'évaluation"
+V913,"Assistant Aux Opérations"
+H8,"Sous-Officier de Police"
+V914,Colisseur
+V915,"Adjudant de Gendarmerie"
+V916,"Coordonnateur AIBEF"
+000190,"Responsable Ressources Humaines"
+V917,"Expert financier"
+V918,Gardien
+V870,"Agent de reseau"
+V871,"Agent Communal"
+V930,"Ingénieur Industriel"
+l1,"Employé d'hotel"
+l3,"Exploitant Agricole"
+P100,Frigoriste
+V872,"Directeur Regional au CNRA"
+V873,"Responsable des ventes"
+V919,"Travailleur Social"
+P101,Cartographe
+V874,"Agent de Sotra"
+H13,"Chef de Gare"
+l4,"Attache d'Etude"
+l5,CCP
+l6,"Police Maritime"
+l7,"Responsable du courier"
+Vp100,Pointeur
+l8,"Ingenieur Commercial"
+V875,"Directeur de Societe"
+Vp101,"Technicien Supérieur des mines et géologies"
+V920,"Administrateur financier"
+V921,Pecheur
+ASS220,"Assistance d'Etude"
+l9,Tractoriste
+l10,"Agent d'Etat Civil"
+l11,"Analyste Programmeur"
+V922,"Contre-Maitre de Fabrication"
+V923,Fleuriste
+V924,"Agent de Département"
+V925,APPARITEUR
+V876,"Personnel Administratif"
+l15,"Auxiliaire Technique"
+l16,"Controleur des Medias"
+l17,"Agent Regulateur"
+V877,"Chef de la logistique"
+V926,"Cadre d'Assurance"
+V927,"Conservateur Documentation"
+V928,"Enseignant Chercheur"
+l18,"A P V A"
+H14,"Enseignant d'Education Permanent"
+l19,"Clerc d'Hussier Assermente"
+V929,"Chef de Bureau Social"
+l20,"Agent Assureur"
+l21,"Chef de Poste"
+l22,Secouriste
+V931,"Directeur des Ressources Humaines"
+V932,"Agent de Guichet"
+V933,"Agent de maison"
+l24,Analyste
+V934,"Assistance de Direction"
+V935,Gabier
+H16,"Educatrice Prescolaire Adjointe"
+V936,"Agent Social"
+V937,"Agent de liaison"
+V938,"Chef d'usine"
+V939,"Constructeur Métallique"
+V940,"Conseiller Technique"
+l23,"Agent Verificateur"
+H19,"Tiers Detenteur"
+V941,Grutier
+l25,"Ingenieur Communication"
+V942,"Technicien Véterinaire"
+l26,"Operateur Saisie"
+Vp102,"Assistant(e) Financier(e)"
+V943,Rologiste
+H22,"Agent Shipping"
+l27,"Responsable Tracabilite"
+Vp103,"Opérateur de production"
+V944,Coloriste
+V945,"Agent de Caisse d'epargne"
+V946,"Assistant Marketing"
+V948,"Conseiller(ère) Assurance"
+V947,Serrurier
+V949,"Garde de Corps"
+L29,M.S.P
+V950,"Assistant Contrôle Gestion"
+l30,"Chef d'établissement"
+V951,"Responsable Programme"
+V952,"Fondatrice d'Ecole"
+V953,Enquêteur
+l32,"Ingenieur Informaticien"
+L33,THONATO
+V954,"Puericulteur (rice)"
+l34,"Manipulatrice Radio"
+l35,"Ingenieur des TP"
+H25,Commis-Transit
+Vp104,"Agent de recouvrement"
+V955,"Contrôleur du Trésor"
+l36,"Technicien Serrurier"
+l31,"Secrétaire Assistant Direction"
+l37,"Technicien Electronique"
+V956,"Coordonnateur regional"
+V57,"Responsable d'opération"
+V957,"Gerante Bureautique"
+V958,Guichetier
+V959,"Agent D'enregistrement"
+V960,"Chef de chantier"
+V961,"Directeur d'exploitation"
+V962,"Technicien de laboratoire"
+V963,"Directeur des programmes"
+VP001,"Directeur d'école"
+VP1235,Aide-Imprimeur
+l38,Cariste
+l39,"Inspecteur Commercial"
+l40,"Controlleur des Impots"
+l42,"Agent Municipal"
+H44,Croupier(e)
+V964,Surveillant
+l43,"Docteur ING-Hydrologie"
+V965,"Agent de Programmation"
+l44,"Attache d'Etude en Batiment"
+l45,"Assistante Comptable"
+VP1236,Enseignant(e)
+V966,"Assistante PVA"
+V967,Bracandier
+MASSICOT,MASSICOTIER
+Vp1,Brinks
+V968,"agent de Protocole"
+V969,"Opérateur Radio"
+H52,Garagiste
+V970,"Chef de cabinet"
+V971,"Technicien en Batiment"
+V972,"Chef de Sécurité"
+V973,"Ingénieur des mines"
+V974,"Chargée de recouvrement"
+AZ0,"Biologiste Medical"
+V975,GRH
+V976,ASTP
+AZ2,"Econome Adjoint"
+V977,"RESPONSABLE IVOSEP ALEPE"
+aZ6,"Pompier à la SIR"
+l46,"Operatrice de Saisie"
+AZ5,"Agent Affaires Maritimes"
+V978,Planton
+V979,Publiciste
+V980,Topographe
+V981,ASSISTANTE
+V982,"Assistant Contrôle Qualité"
+AZ7,"Assistante chargée Personnel"
+V983,"Inspecteur des Douanes"
+AZ9,"Chef de Service Mobile"
+V984,"Agent de Transmission"
+V985,"Agent de District"
+VP1237,"Assistant du Personnel"
+VP1238,"Assistant Superviseur"
+l49,Navigateur
+T879,"Inspecteur du Travail"
+T880,"Assistante Sociale Adjointe"
+l47,"Responsable Reception"
+V986,"Agent Pcs"
+l48,"Ingenieur Statisticien"
+T882,"Gestionnaire Carte Bancaire"
+T883,"Secrétaire Comptable"
+l50,"Chargé de Mission"
+V987,Conducteur
+T887,"Commandant de Douanes"
+l51,"Conducteur de Travaux"
+T888,"Chef service communication"
+V988,"Technicien Agricole"
+T889,"President du Conseil General"
+V989,Marchiniste
+V991,"Chef de Garage"
+l52,Pneumatique
+l53,"Declarant en Douane"
+V990,"Techinicien Géomètre"
+l54,Melangeur
+PCA,"President du Conseil d'Admistration"
+l56,"Chef de Section"
+l57,"Expert Controlleur"
+V992,"Chef de conditionnement"
+V993,"Marin Marchande"
+V994,"Assistant Auditeur"
+l58,"Garde Municipale"
+V995,Tuyauteur
+l60,"Ingenieur Environnement"
+AZ1,"Consultant Marketing"
+V996,Bijoutier
+VP1239,"Assistante de direction"
+AZ10,GRH
+l62,"Ingenieur Agro Alimentaire"
+V997,"Directeur de Cooperative"
+V998,Mouleur
+VP1240,Virgile
+I01,"Animatrice de Santé"
+V999,"Chef de site"
+I06,"Secrétaire des Finances"
+I04,"Chirurgien Dentiste"
+V1000,"Conseiller Juridique"
+VP1241,"Technicien Batiment"
+VP1242,"Responsable Gestion Energétique"
+l61,"Educatrice Spécialisee"
+VP11,"Distributeur de Gaz"
+VP111,"Chef des ressources humaines"
+I011,"Controleur d'Impôt"
+VP112,"Agent de Collectivité Territorial"
+I013,"Preparateur et Gestionnaire en PH"
+I014,"APVA Halieute"
+I015,Pompier
+VP113,"Ingenieur Electronique"
+VP1243,"Chef de Cadastre"
+I026,"Assistant du CP"
+I027,"Responsable de Formation"
+I034,"Agent d'Opération"
+VP1244,"Agent Aéroportuaire"
+VP12,"Responsable Station"
+I035,Sertisseuse
+VP114,"Responsable Phyto"
+l65,Humanitaire
+I036,"Ingenieur Financier"
+I039,"Delegue Paramedical"
+l66,"Technicien Frigoriste"
+I040,"Chargé d'Etude"
+I042,"Responsable d'Entreprise"
+VP1245,"Technicien de Surface"
+I045,"Conseiller Assurance"
+I044,"Garçon de Salle"
+I0446,Précollecteur
+l67,Convoyeur
+l68,"Technicienne de Presse"
+l69,"Agent de Livraison"
+I053,"Delegue OISSU"
+L70,"CAISSE D'EPARGNE"
+00005,"Adjoint Maintenance"
+I055,Monteur
+"VP 1247","Technicien de Presse"
+l72,"Responsable Service Transit"
+VP115,Notaire
+VP116,"CHEF de magasin"
+I061,"Agent Constatateur"
+T741,"Agent de Tresor"
+E201,OBSERVATEUR
+E202,"Agent des Constatations"
+l71,"Agent des Operations"
+VP1247,"Assistant PVA"
+I067,"Agent de Pension"
+VP1248,"Responsable Marketing"
+l73,Caris
+l74,"Agent de Comptoir"
+I070,"Responsable Plantation"
+V117,Basculier
+l76,"Inspecteur de Securite"
+l75,"Secrétaire Finance"
+l77,"Assistant en Pharmacie"
+l78,Laborantin
+I069,"Assistant Passage"
+l79,"Technicien Parfumerie"
+"VP 1249","Technicien Pneumatique"
+VP1249,"Technicien Industriel"
+"VP 1250","Agent SIGFIP"
+l80,"Marin Lamaneur"
+t451,Formateur
+AB02,"Medecin Enseignant"
+V121,"ingenieur technicien Agricole"
+AB05,"Infirmier Enseignant"
+0008,Expert
+l81,"A S F"
+VP1250,"Agent d'Encadrement"
+T400,Liftier
+T401,Architecte
+T402,"Technicien d'exploitation"
+T403,Footballeur
+T404,Traducteur
+"T 405","Expert en assurance"
+AB06,"Secrétaire Adjoint"
+T406,"Technicien Labo"
+AB07,"Agent des Affaires Maritimes"
+T407,Cariste
+T408,Emballeur
+L90,"Professeur de CAFOP"
+L91,COC
+l82,"Assistante Documentaliste"
+VP1251,"ingenieur des mines"
+AB10,"Chef Service Energetique"
+T900,Vidangeur
+T901,"Agent Peseur"
+B000200,"Ingenieur Sanitaire"
+VP1252,"Equipier de Planification Locale"
+"VP 1253","Inspecteur des Finances"
+VP1253,"Contre Maîter"
+AB09,Géographe
+AB010,"Chef des Travaux"
+VP1254,"Agent d'Hygène"
+SM,"Sécretaire Medical"
+VP1255,"Agent de l'Agriculture"
+L92,"Chef ETS PENT"
+0009,Démographe
+VP1256,"RESPONSABLE CHANTIER"
+VP1257,TOURNEUR
+VP1258,"ingenieur technicien"
+VP1260,"Opérateur de Production"
+l93,"Hotesse d'acceuil"
+l94,"Agent d'Archives"
+l95,Phytosanitaire
+AB015,"Professionnel de Securité"
+l96,"Cadre Informaticien"
+l97,"Directeur de STE"
+l98,"Controleur de Produits"
+AZ023,"Contrôleur Agronome"
+0101,Sérigraphe
+l99,Operateur
+AZ026,"Coordinateur Logistique"
+"VP 1261",Epidemiologiste
+T1000,"Coodinateur Trade"
+R01,"Coordinateur Trade"
+R02,"Chef d'entreprise"
+"VP 1268",Artisan
+R03,"Product Manager"
+VP1261,"Exploitant transite"
+VP1262,"Agent de préfecture"
+VP1263,"Assistant Juridique"
+AZ028,Orthopediste
+VP1264,"ingenieur des travaux pratiques"
+AZ029,Courtier
+l100,"Marin Mecanicien"
+l101,"Vendeuse en Pharmacie"
+VP1265,Vulganisateur
+l102,"Juriste Entreprise"
+l103,"Medecin Specialiste"
+VP1266,Kinésithérapeute
+VP1267,"Agent de Salubrité"
+AZ030,"Agent de Contrôle"
+l104,"Charge de la Clientele"
+VP1268,Graisseur
+AZ031,"Agent Transit"
+l105,Barman
+0002,"Prothesiste Dentaire"
+L106,AFFUTEUR
+AZ032,"Gestionnaire Comm"
+0012,Aide-Vérificateur
+00006,"Acheteur de Produits"
+l107,"Administrateur de Vente"
+0013,Linguste
+00007,"Responsable Assurance Qualité"
+V401,"Spécialiste Marketing"
+VP1269,instrumentiste
+AB035,"Maître Tailleur"
+l108,Tolier-Soudeur
+AB039,Libérale
+AB036,"Responsable Financier"
+00897,"Officier de la marine"
+l109,"Moniteur PVA"
+AC01,"Consultant Financier"
+000024,"Sous-chef De Bureau"
+s01,"Technicien de Santé"
+AB04,"Operateur de Saisie"
+AB08,"Animateur de Radio"
+AB011,"Agent de TP"
+V000695,Garde
+VP1271,"Chef de laboratoire"
+s02,"Assistante clientele"
+AB012,"Opérateur Machine"
+AB013,Recolteur
+AB017,ADR
+s03,"Technicien Autographe"
+s05,"Conseillère CDV"
+VP1270,"Chef de Bureau"
+s06,"Coordinateur Travaux"
+AB029,"Agent de Menage"
+CC,"Chargé Clientèle"
+s07,"Agent de la Sotra"
+s08,"Engrilleur (PFCI)"
+s09,Bobineur
+ATP,"Agent Spécialisé des TP"
+S11,"Agent Reporting"
+S12,"Promoteur Logistique"
+S13,"Agent du CNRA"
+AW11,"Agent de Statistique"
+0003,"Attaché de Cabinet"
+V00089,"Assistant Chargé formation"
+AB037,"Femme de Chambre"
+AB038,"Assistante Gestionnaire"
+AB040,Equipier
+VP1272,Plombier
+AB041,"Delegue Medical"
+VP00089,"Chef Edition"
+Cam,Cameraman
+"Ingenieur Bio","Ingenieur Biomédical"
+"VP 2899","Assistant Administratif"
+VP1589,Physicien
+S14,"Assistant Chef"
+VP1590,Estampeur
+VP1591,Huissier
+AB046,Expediteur
+AB047,"Pêche et Froid"
+AB048,"Chef de Quart"
+AB049,Empileur
+001,Regleur
+002,Environnementaliste
+0021,"Agent de Mines"
+VP0896,"Grade mine engineer"
+VP056,Buanderie
+t21,"Ressources Humaines"
+AB050,"Chef Chantier"
+0000,Classeur
+STWD,STEWARD
+vp258,Qualiticienne
+s15,Ingenieur
+s16,Pareuse
+AB052,Stérilisateur
+AB056,"Suivi condi"
+s17,"Conseiller Culturel"
+"VP 1592",Eclairagiste
+AB058,"Agent d'entretien"
+0,"Contrôleur Financier"
+VP1592,Tapissier
+T55,Commerciale
+s18,"Agent de CNPS"
+"VP 0028",Musicienne
+VP027,Buandier
+VP029,"Moniteur Agricole"
+s19,"Auxiliaire technicien"
+NP028,Sondeur
+s20,Psychologue
+AC05,Fraiseur
+NP125,Ficeleur
+NP123,"Conseillère en Communication"
+VP236,"Assistant conseiller"
+"VP 259","Coordinateur Medical"
+VP412,Coordinateur
+s23,"Responsable Equipe Production"
+s26,"Directeur Technique"
+s45,"Instructeur IATA"
+NP0025,"Agent du Protocole"
+NP256,Instructrice
+f1,"Chef Atelier"
+f2,"Genie Civil"
+f3,Electro-Frigoriste
+f4,"Agent STB"
+f5,"Sécretaire Administratif"
+f6,"Assistant Juriste"
+f7,G.4.S
+VP257,Brocheur
+f8,Brigadier
+f9,"Chargé d'Affaires"
+VP414,Dessinateur
+NP036,"Marechal Des Logis"
+AC013,Pateuse
+NP041,"Night Audir"
+f10,"Inspecteur de Poids"
+AC019,"Agent des TP"
+f11,"Agent Transport"
+N025,Patrouilleur
+f12,"Technicien Aviation civile"
+f13,"Chef d'Activite Entretien"
+f14,Electro-mécanique
+f15,Restaurateur
+N0036,Portier
+AC021,"Responsable empotage"
+NP01,"Valet de Chambre"
+NP039,"Responsable Buanderie"
+f16,Collectrice
+f17,Driver
+f18,"Observateur Méteo"
+f19,Ambulancier
+AC025,Constructeur
+AC026,"Golf Hotel"
+f20,"Agent OCPV"
+f21,"Agent ONG"
+f22,"Agent SAPA"
+f23,"Agent PALMCI"
+f24,Coordonnateur
+f25,"Agent de Protection Civile"
+0022,Fécondateur
+f26,"Clerc d'Avocat"
+000177,"Encartonneur (se)"
+AD,"T.S Meteo"
+f27,Aide-Gerant
+AD9,Rabattage
+NP147,"Prefable Assambler"
+NP014,Interprete
+AD02,Assistant
+f28,Saigneur
+f29,"Observateur Phyto"
+NP00025,"Attaché aux Finances"
+NP0089,"Directieur des Affaires administratives et financiers"
+AD010,Reprographe
+AD014,Opératrice
+VP0123,"Agent d'Acceuil"
+AD019,Guichetière
+AD020,Fabricant
+AD025,Façonnier
+AD021,"Contre maitre"
+NP4788,"Assistante D'Achat"
+2587,"Assistante Controleur(e)"
+"VP 01477","Sypply Chain"
+NP0258,"Assistant Administrative"
+VP1593,Tisserand
+AD022,TSOPA
+AD023,"Agent Passage"
+AD024,"Directeur Adjoint"
+AE,Extrudeur
+AE0,Bouvier
+AE1,"Explorateur Fonctionnelle"
+AE2,"Agent SEK"
+AQ11,"Aide Foreur"
+AQ12,APM
+1594,"Assistant RH"
+NB45,"Assistant Ressources Humaines"
+NP023,"Passeur en Douane"
+AQ14,"Secretaire Medical"
+AQ15,"Chef cellule process"
+AQ16,Revendeur
+AQ17,MPUA
+AQ18,"Ingenieur des Techniques Agronomes"
+NP012,"Chef d'Exploitation"
+NP0129,"Responsable Livraison"
+"VP 1594",Terrasier
+00524,Dragueur
+AQ19,Théologien
+AE3,Halieute
+"VP 1595","Chargé de Communication"
+AQ20,Geomaticien
+NP0111,"Responsable Communication"
+000133,Forestier
+CA02,Caligraphe
+AW1,Accueil
+AW2,"Technicien Reseau"
+AW3,"Personnel de Maison"
+AW0,"Chef de Vente"
+AW4,"Assistant securite au travail"
+aW5,"Assistant Controleur Budget"
+AW6,Graphiste
+VP415,Pensionnaire
+f30,"Traiteur Herbicide"
+f31,Gerant(e)
+F32,Directrice
+F33,Botaniste
+VP416,Tâcheron
+tHH,Tacheron
+AW8,Bagagiste
+VP417,"Assistant bâtiment"
+VP418,"Chef de zone"
+VP419,"Chef de production"
+F34,"Agent SONATT"
+f35,"Comis des Finances"
+f36,Manager
+VP420,Historien
+HA00002,"Vidéo Surveillant"
+HA00003,"Chargé de Projet"
+HA00004,"Agent Teleprompter"
+AW9,"Stagiaire Comptable"
+VP421,Prédicateur
+VP422,"Technicien de froid"
+VP423,Centraliste
+AW10,"Technicien Biomedical"
+CinéAK,Cinéaste
+f37,Gerant(e)
+NP102,Protocole
+COMM,"Commis de Gestion"
+TRA,Tradi-Praticien
+ctr,"Contre Maitre"
+NPA287,Aide-Tanatho
+NP0198,"Training  Reseach"
+NP0179,Communicatrice
+NP01479,"Assistante Bilingue"
+AUDIA,"Auditeur Comptable"
+NP03298,"Agro Mecanicien"
+NP789,Manutentier
+VP424,"RESPONSABLE LOGISTIQUE"
+f38,"Gens de Maison"
+VP425,"RESPONSABLE SERVICE ACHAT"
+f39,"Operator shelling"
+f40,Decoratrice
+f41,Operatrice
+NPT285,Aviation
+f42,"Agent PVA"
+f43,Ferrailleur
+f44,"Responsable Approvisionnement"
+mojby,"Technicien de Maintenance"
+f45,Gerante
+TSIM,TSIM
+NPT0258,"Mobilisateur Commercial"
+NP0145,"Peche et Froid"
+NP01235,Encentenneuse
+NP01258,Mantentionnaire
+Marketibng,Marketing
+f46,"Chef d'Activité"
+NT125,Derouleur
+00008,Marabout
+H00010,"Preneur de Son"
+NP0369,"Garçon de Chambre"
+Prom,Promotrice
+NT0369,Plongeur
+fUEL,"Fuel Attendant"
+NT02587,"Agent de station"
+XCAE,Fecondateur
+Explioi,"Exploitant Technique"
+VP426,"Agent Communautaire"
+Sipef,"Assistant PV"
+f48,Serveuse
+RES,"Responsable Scolarite"
+H00011,Matelot
+AGVA,"Agent Humanitaire"
+PGP,PGP
+NT012369,DAF
+0014,"Taxateur Principal"
+f49,"Recouvreur (euse)"
+NT01475,Preventionniste
+000025,Forgeron
+f50,"Chef Recruteur"
+Kyné,Kynesitherapeutre
+Apjjhbb,"Apprenti de transport"
+000026,Horloger
+NTR023,"Chef de Ligne"
+TECHNH,"Technicien de Musée"
+H00012,"Prestataire de service"
+f51,"Operatrice Economique"
+AGENVV,"Agent de Maintenance Froid"
+SAB,Sableur
+EPA,EPA
+NTY025,"Trade Marketing"
+f52,"Operateur de Fabrication"
+000027,"Chef Cellule Patrimoine"
+H00013,Négociateur
+NTR78,"Président ONG"
+H000014,"Mining Engineer"
+f53,"Controleur Technique"
+f54,Guichetiere
+NTR69,"Aide Phyto"
+000028,Diéteticien(ne)
+f55,"Agent RTI"
+f56,"Conseiller Financier"
+f57,"Custome Service"
+f58,"Controleur Marin"
+MESP,MESP
+assiat,"Assistante Juridique"
+tecfb,"Technicien d'Imagerie"
+Execut,"Executive Assistant"
+RAD,Radiologue
+NTR89,Matrone
+f59,"Technicien Géometre"
+f60,"Membre CDVR"
+f61,Imam
+Agent,"Agent GSS"
+T1260,Sécretaire
+GB,"Généraliste Batiment"
+cOOED,Coordonateur
+ASSIATT,"Assistante à la cour"
+NTR028,Libraire
+f62,"Gerant de Societe"
+CHE,"Chef Maintenance"
+FER,Fermier
+NTR006,"Responsable Magasin"
+NTR008,"Responsable Topaz"
+f63,Planiste
+GR,Greffeur
+NTR001,"Analyste Paiements"
+NTR002,"Maitre Science de la Nature"
+f64,"Assistante de Gestion"
+f65,Tolier
+f66,Riziculteur
+f67,"Chef d'Antene"
+f68,Guide
+f69,"Field Sales Specialist"
+rM1,"Ressource Mineral"
+eCH,Echantillonneur
+f70,"Operateur Telephonique"
+EV,Evangeliste
+RESP,"Responsable Huilerie"
+NTR0122,"Chef de parcelle"
+NTYR01,"Gérante de Coopérative"
+NT015,Technicien
+000029,Plastiqueur
+NTR0003,Aide-Protheiste
+f71,"Auxiliaire de Vie S"
+NTR789,"Collaborateur exterieur"
+RS,Manequin
+Masse,Masseuse
+NTY028,"Controleur de Gestion"
+NTRY05,Cadreur
+NTRB01,"Aide Infirmière"
+f72,"Agent Ivoire Coton"
+NTR005,"Avoiteurs des Finances"
+NTR09,Bogier
+NTR90,Nounou
+NTRUY03,Dirigeant
+NTYU02,"Agent Polyvalent"
+f73,Regarnisseur
+NTU01,"Agent Onuci"
+NTR014,Aviculteur
+NTU02,"Chargé de vérification"
+NTU05,"Agentb de Poursuite"
+Live,Livreur
+NTU09,"Agent de Poursuite"
+NTP01,"Agent de Service Pacq"
+DEMO,Demographe
+NTRY0036,"Agent d'Agriculture"
+NTR0369,"Opérateur RTG"
+NTRP01,"Valet Buanderie"
+f74,Psychiste
+f75,"Agent de Terrain"
+sta,"Sous traitant"
+Natu,"Naturo Therapeute"
+NTRUI05,Surveyor
+NTYR09,Auxiliaire
+SMD,"Styliste Modeliste"
+Bout,Boutiquier
+NTYU09,"Chargé Du Patrimoine"
+NTRU03,Représentant
+NTY089,Portière
+f76,"Chef de Village"
+DRG,"Délégué Régional"
+f77,"Chef de Cabinet"
+f78,Pepinieriste
+00011,"Vérificateur (trice)"
+Agan,"Agent de Crédit"
+CDC,"Chargé du stock"
+NTU009,"Chef d'Unité"
+NTY007,"Support Technique"
+NTRU02,"Responsable Logistique"
+f79,Collecteur
+NTU12,"Chef de Secteur"
+NTU14,Sterilisateur
+ntu008,MBV
+000537,Métrologue
+NGU025,Projeteur
+NTR029,"Fille de Labo"
+NTUY01,"Agent de Service"
+NTUY009,"Agent STP"
+NTY004,"REGIE D'ASSURANCE"
+NTBG01,"Responsable Fin"
+NTRP08,"Chef Acconier"
+Gour,Gouvernante
+DJA,"Directeur de Projet"
+ntr017,"Responsable Adjointe Esthétique"
+ACOMP,"Assistant Comptable"
+mau,Maitre
+NTY05,Kinesitherapeutre
+NTR018,Offsetiste
+NTG05,Serigraphe
+NTU04,"Educatrice Préscolaire"
+H000015,"Maître d'Education Spécialisé"
+H000016,"Conseiller d'Education"
+H000017,"Assistant Greffier Parquet"
+f80,Prophete
+f81,Bagger
+NHT,"Ingénieur Agronome"
+Husi,"Huissier de Justice"
+RRH,RRH
+AII,"Assistant Ingenieur"
+masded,"Maitre d'Education Spécialisé"
+NT0388,"Technicien Agronomie"
+aih,"Agent d'intervention"
+000362,"Hôtesse de l'Air"
+H000018,"Agent de Publication"
+f82,"Chef de Quai"
+f83,"Chef Produits"
+H000019,"Officier De Port"
+ADS,"Administrateur des Services"
+NHT01,Correcteur
+VP427,Halieutique
+NHT08,"Technicien Supénieur"
+AGP,"Attaché des Greffes & Parquets"
+"ST 01","Opérateur Economique"
+"ST 02","Chef de Piste"
+ST03,Officier
+ST04,"Technicien(ne) en Tourisme"
+"ST 05","Assistant Technique"
+t0121,magasinier
+respsite,"RESPONSABLE DE SITE"
+t101,CHAUFEUR
+dg,"Directeur Général"
+t210,entrepreuneur
+"ST 06",Backoffice-Orange-CI
+"ST 07","Technicien Réseaux"
+"ST 09","Agent Service"
+VP428,"Gerant de Boulangerie"
+000040,"Responsable Distribution"
+f84,"Comis Peseur"
+NG05,Cenvreur
+debrb,Debroussailleur
+NGT05,"Technicien Froid"
+rd,"Rédacteur Sinistre"
+ac012,"Assistance Sociale"
+Dir,"Directeur Centre Social"
+Foua,Fournisseur
+nGT001,"Agent de Zone"
+NGT06,"Agent de Liaison"
+NHP01,"Agent de Réseau"
+Aut,Automaticien
+RPP,"Responsable du Personnel"
+f85,Cantinière
+NP024,Cordonnier
+TRAN01,TRANSITAIRE
+f86,"Chef Ressources Humaines"
+f87,"Gerante d'Entreprise"
+f88,Peager
+GTN01,Carroleur
+TN02,Répetiteur
+NJ01,Energeticien
+NTY18,Nettoyeur
+NHT01,"Assistant Sécurité"
+SD,"Secretaire Dactylo"
+000178,"Chargé des Réssources Humaines"
+Staff,Staffeur
+SERCA,Servante
+NGT09,"Gestionnaire de Projet"
+Cooo,Coordonnier
+NHT10,Postier
+NP003,"Assitant Gestion"
+NTH04,"Opérateur Bureau"
+PO01,"Controleur Phyto"
+PO06,"Observateur Vitre"
+NJ96,Aide-Magasinier
+NGT19,"Aide Sociale"
+Chh,Charcutier
+NT789,Foreur
+NJ693,"Agent d'Orientation"
+NHT96,"Agent de Recouvrement"
+NJT156,Méteorologue
+ACC,"Assistant Communication"
+RHA,RHA
+Cheff,"Chef de Produit"
+APP,"Assistant Parlement"
+f89,"Commis Peseur"
+000538,"Administrateur Réseau"
+NT786,"Agent de Maison"
+f90,Observateur
+000539,Géotechnicien(ne)
+f91,Toneur
+f92,"Chef de Mission"
+f93,"Charge de Mission"
+f94,"Responsable Pedagogique"
+T77,"Moniteur Eaux et Forêts"
+CoordP,"Coordinateur de Projet"
+f95,Sportif
+f96,"Agent Mandataire"
+f97,"Agent de developpement"
+PO98,Embassadeur
+NT783,"Ramasseur de Balle"
+NHT78,"Visiteur Medical"
+NHT79,"Responsable Production"
+f98,Catechiste
+f99,Macheron
+NTR902,Blanchisseur
+f100,"Agent de Suivie"
+APP1,"Assistant Personnel"
+m.ze,"Assistante Médicale"
+VP429,"Directeur Régional"
+NTR780,Pupitreur
+NR72,Egreneur
+NHY05,Aspirateur
+C.A,"Chef Administratif"
+f101,"Operateur de Presse"
+ajust,Ajusteur
+NHY96,Torrefacteur
+"VP 430",Biogéographe
+NKP,"Technicien Supérieur de la Santé"
+NKP01,Quicailler
+nj968,"Responsable Achat"
+NHT960,"Directeur Artistique"
+NKY05,"Agent de Paie"
+ntp125,"Chef de Parcelle"
+f102,Carriste
+000374,Distributeur
+NJP05,"Agent Consulaire"
+f103,"Controleur des Impots"
+NPO,Caporal
+NHT02,Galériste
+cvv,"Conseillère Vente"
+Call,Calibreur
+000540,Nutritionniste
+NHT080,TSP
+VP430,Webmaster
+NHT05,"Assistante Documentaliste"
+NP736,Charpentier
+NHY69,RAF
+NPM69,Responsable
+con,Contractuelle
+000375,Métallurgiste
+NP58,"Spécialiste Radiobalise"
+f104,Productrice
+f105,"Aide Mineur"
+f106,"Assistante de Production"
+f107,"Assistante de Réalisation"
+f108,Assistante
+f109,"Technicien Superieur Mineralurgiste"
+f110,"Operateur Radio"
+GTP05,"Sécrétaire Général de Sous Préfecture"
+NHP069,"Lieutenant de Police"
+f111,"Chargé d'Operation"
+NYP01,"Agent de Sodeci"
+f112,"Chef d'Atelier"
+f113,"Agent CNCE"
+NJPMO01,"Chargé Des Moyens Généraux"
+IE1,"Inspecteur d'Education"
+TSBB,"Technicien Superieur en Batiment"
+SOP1,"Surveillant Pénitentiaire"
+SOP2,"Surveillante Pénitentiaire"
+TTS,"Technicien des TP"
+agagb,"Assistante Agricole"
+CCC,"Chargé de Commande"
+CONA,"Assistant Conservateur"
+000376,Financier
+NTJP01,"Spécialiste en Ophtamologie"
+T1001,"Hotesse de l'air"
+B12,"Secrétaire Exécutif"
+NHY098,Maroquinier
+NHY050,"Gérante de Station"
+T253,Brancardier
+000377,"Prodistributeur (trice)"
+000378,Designer
+Affa,"Analyste Financier"
+nk06,"Garde Rapproché"
+T232,"Assistant(e) Social(e)"
+T38,Commerciale
+T702,Piscinier
+T252,"Preparateur CDCI"
+T18,"Responsable d'équipement"
+T19,"Collaborateur Architecte"
+b13,"Assistant Ressources Humaines"
+7302,"Controleur Etablissement Penitentaire"
+KB004,"Chef de Publicité"
+T43,Electromecanicien
+T7005,"Agent Marketing"
+T329,"Key Account"
+T410,"Key Account"
+T102,"Ingenieur des Techniques Agricoles"
+T631,"Conseiller d'Education Surveillée"
+T452,Enseignante
+T623,Enseignate
+7206,"Chef de departement Technique"
+T502,"Chef de Departement Technique"
+T301,"Hotesse de Caisse"
+T603,KINESITHERAPEUTE
+T506,"Agent de Production Animale"
+,"Assistant Commercial"
+T65,Enseignant
+T206,"Employé libre"
+T856,"Assistante Administrative"
+T1502,"Agent des Impôts"
+1044,Vaccinateur
+00K,"Agent d'archives"
+001D,"Agent percepteur"
+011M,"Chef de faction"
+T1005,"Assistant Social"
+T209,"Conseiller d'action culturelle"
+V09,Gendarme
+T89,Gendarme
+T564,"Inspectrice d'education"
+T455,"Operateur Petrolier"
+10,"non fourni"
+T5698,"Bio- Technologiste"
+Stic,Stick
+250,Morguier
+112256,Networkeuse
+1564,Paysagiste
+125A,Manupulateur
+XW145,"Directeur Des Ressources Humaines"
+869,"Directeur RH"
+Y01,"Assistante Commerciale"
+TY01,"Controleur Commercial"
+000223,Cardiologue
+SEC,Secrétaire
+ingén16,"Ingénieur Des TP"
+AP,Applicateur
+"chef des civ15","Chef des CIVILITES"
+c.8,"Acheteur Pièces"
+KO,"Technicienne Urbain"
+VL12,Cariste
+VB8,"Technicien Mecanique"
+VH,"Sécretaire Général"
+HB01,"Electricien Auto"
+HT,"Technicien Operateur Tourisme"
+"ht 03","Agent conseil Cafe Cacao"
+8987,"Agent SODECI"
+HT21,"Agent de peser"
+"HT 21","Agent de Sureté"
+033,"Maître Assistant(e)"
+JK,"Directrice Générale"
+nb01,"Technicien(ine) Vétérinaire"
+uy,"Specialiste en Ophtalmologie"
+chauf15,Chauffeur-Coursier
+hydrog15,HYDROGRAPHE
+wx,"VISITEUR EN GARE"
+YU,"Agent SITARAIL"
+556a,PENITENCIERE
+col16,"Collaborateur d'avocat"
+Imag15,Imageriste
+HSE15,"HSE SECURITY"
+Scap15,SCAPHANDRIER
+"charge 15","Chargé de Communication"
+"AIDE 15","Aide TANATO"
+H20,"Ouvrier Agricole"
+WZA,Régisseur
+000050,"Assistant Logistique"
+Cons15,"Conseillère Financier"
+Conserv15,"Conservateur Patrimoine"
+"cadre 15","Cadre Environnementaliste"
+Ag15,"Agent de Pêche"
+agts15,"Agent du Budget"
+123B,"Chargée de logistique"
+PDG,"Président Directeur Général"
+ouv15,Ouvrier
+114B,Lamaneur
+Attach15,"Attaché Commercial"
+aide16,"Aide Accupuncteur"
+800,"Agent Opérationnel"
+tECHNI16,Technicien-Exploitation
+"chef de pro15","Chef de Production"
+Patron16,"Patron de Pilotine"
+respo16,"Responsable Relation Presse"
+Eb15,Eboueur
+Part16,Particulier
+Princip15,"Principal de lycée"
+NF,"NON FOURNI"
+TECHNIK16,"Technicien en Batiment"
+ATTAch16,"Attaché Social"
+Maray16,MARAYERES
+"Chef plateau16","Chef Plateau"
+SP165,"Superviseur Chantier"
+Rec16,Reconditionnement
+LLVIE003,Senateur
+LLVIE004,"Policier Municipal"
+LLVIE005,Coordonateur
+LLVIE001,"Assistant(e) Commercil(e)"
+Attach17,"Attachée De Direction"
+LLVIE002,Mineur
+Agent15,"Agent de coopération"
+"Charge 16","Chargé (e) d'Accueil"
+arc001,Archiviste
+Poisson16,Poissonnier
+LLVIE006,"Chargé de Programme"
+ECOLO16,Ecologiste
+CONTROL16,"Contrôleur Des Etablissements Pénitentiaires"
+ENSEI15,Enseignant-Chercheur
+Coac16,Coach
+LLVIE023,Facturier(e)
+Micro16,Microbiologiste
+SECR15,"Sécrétaire Comptable"
+Assis15,"Assistant Admùinistratif& Comptable"
+"CHEF 16","Chef Rayon"
+"Aide 16",Aide-Infirmier
+CONSE15,"Conseillère de voyages"
+RC16,"Responsable client"
+ser15,Serf
+CHARG17,"Chargée de Programme"
+"PCA 15",PCA
+CALL16,CALL-CENTER
+DFS,DFS
+charg18,"Chargé de Commissions"
+CHARGE17,"Chargé d' Etude"
+BUR15,Burida
+AIDE15,"Aide Conducteur"
+THERM15,Thermicien
+Aigui15,Aiguilleur
+llVIE025,"Maître d'Education Surveillée"
+TECHNI17,"Technicien Biologiste"
+LLVIE037,Planificateur(trice)
+ENTRE15,Entretien
+promo15,"Promoteur Culturel"
+SPec15,"Spécialiste En Passation de Marché"
+offic15,"Officier Des Droits de l'Homme"
+drcias15,"Directeur de la Culture Industrie des Arts et du Spectacle"
+maitr15,Maitre-Chien
+pot15,Poteur
+technh15,"Technicien Biologiste"
+"Chef 17","Chef de Département"
+ADJOI15,"Adjoint de Production"
+FEMMEMEN15,"Femme de ménage"
+ASSIST16,"Assidtant Logistique"
+PORT15,Porteur
+conserv16,"Conservatrice d'Archives"
+CHarg19,"Chargé(e) Credit Management"
+"MECANO 16",Mecano-Soudeur
+agent19,"Agent de Conditionnement"
+police15,"Police Pêche"
+"OFFICE 18","Office Manager"
+elèv16,Elève-Maître
+consultan15,"Consultant Agronome"
+Géomèt15,"Géomètre Topographe"
+MARKET15,"Marketeur Digital"
+INSPECT15,"Inspecteur Sanitaire"
+pol16,"Police Sotra"
+TECHNH5,"Technicien Topographe"
+RESP15,"Responsable Usine"
+coffr15,Coffreur
+CHEF17,"Chef de Sécurité"
+"Chargé 18","Chargé Du Personnel"
+Crimino15,Criminologue
+RELA15,"Relais HSE"
+Maitress16,"Maitresse Privée"
+"CHEF DE 15","Chef de Projet"
+Pétris15,Pétrisseur
+secre15,"Sécrétaire Administratif"
+CHARGE16,"Chargée d'assurance"
+TECHNI20,"Technicien Génie Civil"
+dOC16,"Docteur En Economie"
+Propr15,"Propre Compte"
+assis20,"Assistante DRH"
+Anim15,"Animateur Culturel"
+DERM16,Dermatologue
+Analy16,"Analyste crédit"
+Lav15,Laveur
+assist21,"Assistante Des Productions"
+charg21,"Chargé Du Recouvrement"
+assist22,Assistant-Manager
+GEOMET16,Géomètre-Topographe
+ASSISTAN22,"Assistante Agronome"
+TECHNI21,"Technicien(ne) Bureautique"
+IMPORT21,Importateur
+Allieut16,ALLIEUTE
+eLECTR21,"Electricien Batiment"
+Attach21,"Attachée de Communication"
+DETECT21,"Détective privé"
+PLAN25,Planificateur
+2500,"Assistant(e) Marketing"
+ASSIST25,"Assistante de laboratoire"
+"cHEF 18","Chef Centre CMU"
+conseil15,"Conseillère Vie Scolaire"
+attach18,"Attaché(e) du Travail"
+DIRECT21,"Directeur d'Etude"
+REFER18,"Référent Chargement"
+Attach22,"Attachée Des Finances"
+peési15,"Président de Fédération"
+PROJ15,"Project Manager"
+REPARA15,"Réparateur Commande"
+PERSONN25,"Personnel Médical"
+COMMI22,"Commis Forestier"
+agro15,Agro-Alimentaire
+agent25,"Agent de l'Etat"
+QUALI22,Qualiticien
+"CONTROL 225","Contrôleur Des Douanes"
+chef25,"Chef Secteur"
+"AGENT 30","Agent d'Appui"
+CHARG27,"Chargée de Production"
+chef26,"Chef de Rayon"
+respon22,"Responsable Juridique"
+POMP,"Pompier Civil"
+Assista26,"Assistant Labo"
+cuis26,"Cuisinier Militaire"
+TECHN26,"Technicien Qualité Hygiène Sécutité"
+"cadre 26","Cadre Administratif"
+MIN15,Minier
+INGTECHN25,"Ingénieur Des Techniques Agricoles"
+adjoin26,"Adjoint Contrôleur"
+CADRE30,"Cadre Administratif et Financier"
+LLVIE100,"Attaché(e) de Communication"
+Anthrop15,Anthropologue
+Marine26,"Marine Marchande"
+Achet36,"Acheteur Collecteur"
+Attach25,"Attaché de Direction"
+META26,Metallurgiste
+InspECT26,"Inspecteur Pédagogique"
+INSPECT65,"Inspecteur Du Commerce"
+LASE25,Laser-Man
+"Agent L26","Agent Litige"
+bOSC,Bosco
+CHARG25,"Chargé de Production"
+Opérat26,"Opérateur de Production"
+Techno,Techno-Pedagogue
+Cons26,"Conseiller Cantine"
+Tanat25,Tanato
+CHARG26,"Chargé des Marchés Publics"
+"Cadre Compt25","Cadre Comptable"
+Secret26,"Sécr&taire Assistant"
+"YAA VIE","Ingenieur Electro-Technicien"
+"YAA VIE 021","Ingenieur Electronicien"
+eXPL26,"Exploitant Pétrolier"
+"Maitre na25","Maître Nageur"
+str,"Assistant(e)  Strategie"
+"Chef de dep","Chef de Département"
+Cosme25,Cosmetologue
+"Chef s25","Chef Station Adjoint"
+Coup26,Coupeur
+"Chef 26","Chef du Protocole"
+Agent56,"Agent Général"
+SPECIAL26,"Spécialiste en ORL"
+Agréu26,Agréeur
+Achet25,Acheteur
+Auxil26,"Auxilliaire Social"
+COL26,Collaborateur
+DGA,"CADRE DIRIGEANT(E)"
+CUI29,"Cuisinier(e) Professionnelle"
+CHEF30,Chef-Cuisinier
+CUIS27,Cuisinier
+Auxi29,"Auxilliaire Technique"
+Lanie26,Lanière
+PROF26,"Professeur d'EPS"
+MAITR29,Maître-Assistant
+MAITR26,"Maitre d'EPS"
+DIES26,Dieseliste
+MED25,Mediateur(trice)
+thana26,Thanatopracteur
+Affair36,"Affaires Maritimes"
+Rebobineur,
+"Assistant(e) Sanitaire",
+"Maitresse Adjointe",
+Technicien(ne),
+Assistant(e),
+Simulateur,
+Simulatrice,
+"Agent de Santé",
+Réparateur,
+"Génie Mécanicien(ne)",
