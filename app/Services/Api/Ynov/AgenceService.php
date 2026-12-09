@@ -37,7 +37,7 @@ class AgenceService
                 'longitude' => $data['longitude'] ?? null,
                 'photo' => $data['photo'] ?? null,
                 'photos' => $data['photos'] ?? null,
-                'responsable' => $data['responsable'] ?? null,
+                'responsable_uuid' => $data['responsable_uuid'] ?? null,
                 'status' => $data['status'] ?? 'actif',
                 'created_by' => $creatorUuid,
             ]);
@@ -94,7 +94,7 @@ class AgenceService
                 'longitude' => $data['longitude'] ?? $agence->longitude,
                 'photo' => $data['photo'] ?? $agence->photo,
                 'photos' => $data['photos'] ?? $agence->photos,
-                'responsable' => $data['responsable'] ?? $agence->responsable,
+                'responsable_uuid' => $data['responsable_uuid'] ?? $agence->responsable_uuid,
                 'status' => $data['status'] ?? $agence->status,
                 'updated_by' => $updaterUuid,
             ]);
@@ -223,6 +223,7 @@ class AgenceService
             'reseau.branche',
             'reseau.partner',
             'horaires',
+            'responsable.details',
             'createdBy.details',
             'updatedBy.details',
             'deletedBy.details',

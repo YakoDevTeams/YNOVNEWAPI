@@ -28,7 +28,7 @@ class YakoAgenceSeeder extends Seeder
                 'pays' => 'Côte d’Ivoire',
                 'latitude' => 5.3177759,
                 'longitude' => -4.0161944,
-                'responsable' => 'Direction YAKO AFRICA',
+                'responsable_uuid' => null,
                 'status' => 'actif',
                 'horaires' => [
                     'lundi' => ['heure_ouverture' => '08:00', 'heure_fermeture' => '14:00', 'ferme' => false, 'rendez_vous_actif' => true, 'capacite_rendez_vous' => 30, 'commentaire' => 'Accueil standard'],
@@ -54,7 +54,7 @@ class YakoAgenceSeeder extends Seeder
                 'pays' => 'Côte d’Ivoire',
                 'latitude' => 6.8080148,
                 'longitude' => -5.2591258,
-                'responsable' => 'Direction YAKO AFRICA',
+                'responsable_uuid' => null,
                 'status' => 'actif',
                 'horaires' => [
                     'lundi' => ['heure_ouverture' => null, 'heure_fermeture' => null, 'ferme' => true, 'rendez_vous_actif' => false, 'capacite_rendez_vous' => 0, 'commentaire' => 'Fermé'],
@@ -84,7 +84,7 @@ class YakoAgenceSeeder extends Seeder
                     'pays' => $agenceData['pays'],
                     'latitude' => $agenceData['latitude'],
                     'longitude' => $agenceData['longitude'],
-                    'responsable' => $agenceData['responsable'],
+                    'responsable_uuid' => $agenceData['responsable_uuid'],
                     'status' => $agenceData['status'],
                 ]
             );

@@ -52,7 +52,7 @@ class Agence extends Model
         'longitude',
         'photo',
         'photos',
-        'responsable',
+        'responsable_uuid',
         'site_web',
         'status',
         'created_by',
@@ -113,6 +113,14 @@ class Agence extends Model
     public function ville(): BelongsTo
     {
         return $this->belongsTo(Ville::class, 'ville', 'codeVille');
+    }
+
+    /**
+     * Relation avec l'utilisateur responsable de l'agence
+     */
+    public function responsable(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'responsable_uuid', 'uuid_user');
     }
 
     public function createdBy(): BelongsTo

@@ -44,7 +44,10 @@ class AgenceResource extends JsonResource
             'longitude' => $this->longitude,
             'photo' => $this->photo,
             'photos' => $this->photos,
-            'responsable' => $this->responsable,
+            'responsable' => ($this->responsable?->details) ? trim(($this->responsable->details->nom ?? '') . ' ' . ($this->responsable->details->prenoms ?? '')) : null,
+            'responsableDetails' => $this->whenLoaded('responsable', function () {
+                return $this->formatUser($this->responsable);
+            }),
             'site_web' => $this->site_web,
             'status' => $this->status,
             'status_label' => $this->getAgenceStatusLabel(),
@@ -88,6 +91,7 @@ class AgenceResource extends JsonResource
 
         return [
             'uuid_user' => $user->uuid_user,
+            'code_agent' => $user->details?->code_agent,
             'login' => $user->login,
             'email' => $user->email,
             'nom' => $nom,

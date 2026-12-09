@@ -32,7 +32,7 @@ class StoreAgenceRequest extends FormRequest
             'photo' => ['nullable', 'string', 'max:255'],
             'photos' => ['nullable', 'array'],
             'photos.*' => ['nullable', 'string', 'max:255'],
-            'responsable' => ['nullable', 'string', 'max:255'],
+            'responsable_uuid' => ['nullable', 'uuid', 'exists:users,uuid_user'],
             'status' => ['nullable', 'string', Rule::in(['actif', 'inactif'])],
             'horaires' => ['nullable', 'array'],
             'horaires.*.jour' => ['required_with:horaires', 'string', Rule::in(['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'])],

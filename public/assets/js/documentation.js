@@ -11463,6 +11463,7 @@
                                     },
                                     created_by: {
                                         uuid_user: "uuid-user...",
+                                        code_agent: "AGT001",
                                         login: "admin",
                                         email: "admin@example.com",
                                         nom: "DUPONT",
@@ -11597,11 +11598,11 @@
                             required: false,
                             description: "Galerie photos",
                         },
-                        responsable: {
-                            type: "string",
+                        responsable_uuid: {
+                            type: "uuid",
                             required: false,
-                            max: 255,
-                            description: "Nom du responsable",
+                            description:
+                                "UUID de l'utilisateur responsable (users.uuid_user)",
                         },
                         site_web: {
                             type: "url",
@@ -11751,6 +11752,7 @@
                                 recoit_sur_rdv: true,
                                 created_by: {
                                     uuid_user: "uuid-user...",
+                                    code_agent: "AGT001",
                                     login: "admin",
                                     email: "admin@example.com",
                                     nom: "DUPONT",
@@ -11843,7 +11845,16 @@
                                 longitude: -4.0271,
                                 photo: null,
                                 photos: [],
-                                responsable: "M. Koffi Serge",
+                                responsable: "KOFFI Serge",
+                                responsableDetails: {
+                                    uuid_user: "uuid-user-responsable...",
+                                    code_agent: "AGT001",
+                                    login: "koffi.s",
+                                    email: "koffi.s@example.com",
+                                    nom: "KOFFI",
+                                    prenoms: "Serge",
+                                    full_name: "KOFFI Serge",
+                                },
                                 site_web: "https://www.yako.ci",
                                 status: "actif",
                                 status_label: "Actif",
@@ -11851,6 +11862,7 @@
                                 recoit_sur_rdv: true,
                                 created_by: {
                                     uuid_user: "uuid-user...",
+                                    code_agent: "AGT001",
                                     login: "admin",
                                     email: "admin@example.com",
                                     nom: "DUPONT",
@@ -12080,11 +12092,11 @@
                             required: false,
                             description: "Galerie photos",
                         },
-                        responsable: {
-                            type: "string",
+                        responsable_uuid: {
+                            type: "uuid",
                             required: false,
-                            max: 255,
-                            description: "Nom du responsable",
+                            description:
+                                "UUID de l'utilisateur responsable (users.uuid_user)",
                         },
                         site_web: {
                             type: "url",
@@ -12217,6 +12229,7 @@
                                 recoit_sur_rdv: true,
                                 created_by: {
                                     uuid_user: "uuid-user...",
+                                    code_agent: "AGT001",
                                     login: "admin",
                                     email: "admin@example.com",
                                     nom: "DUPONT",
@@ -12225,6 +12238,7 @@
                                 },
                                 updated_by: {
                                     uuid_user: "uuid-user...",
+                                    code_agent: "AGT001",
                                     login: "admin",
                                     email: "admin@example.com",
                                     nom: "DUPONT",
@@ -12400,6 +12414,7 @@
                                     horaires_formatted: {},
                                     created_by: {
                                         uuid_user: "uuid-user...",
+                                        code_agent: "AGT001",
                                         login: "admin",
                                         email: "admin@example.com",
                                         nom: "DUPONT",
