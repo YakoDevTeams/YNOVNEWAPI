@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\CustomerMail;
 use App\Models\Api\Ynov\Esouscription\Document;
 use App\Models\Api\Ynov\parameter\ActivityLog;
+use App\Services\Api\Ynov\Documents\DocumentService;
 use App\Services\DocumentUploadService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,11 +21,12 @@ class DocumentController extends Controller
 {
 
     protected DocumentUploadService $uploadService;
+    protected DocumentService $documentService;
 
-    public function __construct(DocumentUploadService $uploadService)
+    public function __construct(DocumentUploadService $uploadService, DocumentService $documentService)
     {
         $this->uploadService = $uploadService;
-
+        $this->documentService = $documentService;
     }
     /**
      * Liste tous les documents (avec pagination et filtres).
