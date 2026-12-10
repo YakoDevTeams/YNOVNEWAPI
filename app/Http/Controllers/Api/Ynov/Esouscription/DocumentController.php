@@ -112,20 +112,59 @@ class DocumentController extends Controller
         try {
             $data = $validator->validated();
 
+            // Nettoyer le chemin : convertir l'URL complète en chemin relatif
+            $cheminComplet = $data['chemin'];
+            $urlBase = config('documents.url_prefix');
+
+            // Si le chemin est une URL complète, extraire le chemin relatif
+            if (str_starts_with($cheminComplet, 'http')) {
+                $cheminRelatif = str_replace($urlBase, '', $cheminComplet);
+                $cheminRelatif = ltrim($cheminRelatif, '/');
+            } else {
+                // Sinon, supprimer le préfixe DOC_PATH s'il est présent
+                $docPath = env('DOC_PATH', '');
+                if ($docPath && str_starts_with($cheminComplet, $docPath)) {
+                    $cheminRelatif = substr($cheminComplet, strlen($docPath));
+                    $cheminRelatif = ltrim($cheminRelatif, '/');
+                } else {
+                    $cheminRelatif = ltrim($cheminComplet, '/');
+                }
+            }
+
+            // Vérifier que le fichier existe sur le disque
+            $disk = Storage::disk(config('documents.disk'));
+            if (!$disk->exists($cheminRelatif)) {
+                Log::warning('storeDoc: fichier introuvable sur le disque', [
+                    'chemin_relatif' => $cheminRelatif,
+                    'chemin_complet' => $cheminComplet,
+                    'nom_fichier' => $data['nom_fichier'],
+                ]);
+                DB::rollBack();
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Le fichier n\'existe pas sur le disque de stockage.',
+                    'chemin' => $cheminRelatif,
+                ], 404);
+            }
+
+            // Utiliser DocumentService pour la logique de type document
+            $typeDocument = $this->documentService->devinerTypeDocument(
+                pathinfo($data['nom_fichier'], PATHINFO_EXTENSION),
+                $data['mime_type'] ?? 'application/octet-stream'
+            );
+
             $document = Document::create([
                 'uuid_document' => Str::uuid(),
                 'reference_uuid' => $data['reference_uuid'],
                 'nom_fichier' => $data['nom_fichier'],
                 'libelle' => $data['libelle'],
                 'source' => $data['source'],
-                'chemin' => env('DOC_PATH') . $data['chemin'],
-                'type_document' => $data['type_document'],
-                'taille_fichier' => $data['taille_fichier'],
-                'mime_type' => $data['mime_type'],
+                'chemin' => $cheminRelatif, // Stocker le chemin relatif, pas l'URL complète
+                'type_document' => $typeDocument,
+                'taille_fichier' => $data['taille_fichier'] ?? $disk->size($cheminRelatif),
+                'mime_type' => $data['mime_type'] ?? $disk->mimeType($cheminRelatif),
                 'statut' => 'actif',
             ]);
-
-
 
             DB::commit();
 
@@ -136,6 +175,11 @@ class DocumentController extends Controller
             ], 201);
         } catch (\Throwable $e) {
             DB::rollBack();
+
+            Log::error('storeDoc: erreur création document', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
 
             return response()->json([
                 'success' => false,
@@ -166,65 +210,38 @@ class DocumentController extends Controller
             ], 422);
         }
 
-        /** @var \Illuminate\Http\UploadedFile $file */
-        $file      = $validator->validated()['fichier'];
-        $extension = strtolower($file->getClientOriginalExtension());
-
-        // --- 2. Vérification de l'extension (whitelist) ---
-        $extensionsAutorisees = config('documents.allowed_extensions', []);
-        if (!in_array($extension, $extensionsAutorisees, true)) {
-            return response()->json([
-                'success' => false,
-                'message' => "Extension non autorisée : .{$extension}",
-                'allowed' => $extensionsAutorisees,
-            ], 422);
-        }
-
-        DB::beginTransaction();
-
-        $cheminRelatif = null;
-
         try {
-            // --- 3. Traitement via le service (compression + stockage) ---
-            $resultat = $this->uploadService->traiter($file, $request->input('source'));
-
-            $cheminRelatif = $resultat['chemin_relatif'];
-
-            // --- 4. Type de document (fourni ou deviné) ---
-            $typeDocument = $request->input('type_document')
-                ?? $this->devinerTypeDocument($resultat['extension'], $resultat['mime_type']);
-
-            // --- 5. Enregistrement en BDD ---
-            $document = Document::create([
-                'uuid_document'  => (string) Str::uuid(),
+            // --- 2. Utiliser DocumentService pour le stockage complet ---
+            $payload = [
                 'reference_uuid' => $request->input('reference_uuid'),
-                // 'nom_fichier'    => $file->getClientOriginalName(),
-                'nom_fichier'    => $resultat['nom_stocke'] ?? $file->getClientOriginalName(),
-                'libelle'        => $request->input('libelle')
-                    ?? pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME),
                 'source'         => $request->input('source'),
-                'chemin'         => $resultat['url_publique'],
-                'type_document'  => $typeDocument,
-                'taille_fichier' => $resultat['taille'],
-                'mime_type'      => $resultat['mime_type'],
-                'statut'         => 'actif',
                 'created_by'     => $request->input('created_by'),
-            ]);
+                'documents'      => [[
+                    'file'    => $validator->validated()['fichier'],
+                    'libelle' => $request->input('libelle'),
+                ]],
+            ];
 
-            ActivityLog::log([
-                'user_uuid' => $request->user()?->uuid_user,
-                'action' => 'create',
-                'action_type' => 'crud',
-                'module' => 'documents',
-                'description' => "Upload du document : {$document->libelle}",
-                'resource_type' => 'document',
-                'resource_id' => $document->uuid_document,
-                'new_values' => $document->toArray(),
-                'level' => 'info',
-            ]);
+            $documentStore = $this->documentService->createDocument($payload);
 
-            DB::commit();
+            if (!$documentStore || (is_array($documentStore) && isset($documentStore['success']) && !$documentStore['success'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Échec de l\'enregistrement du document.',
+                    'errors'  => is_array($documentStore) ? ($documentStore['errors'] ?? null) : null,
+                ], 500);
+            }
 
+            // DocumentService retourne soit un document seul, soit un tableau
+            $document = is_array($documentStore) && isset($documentStore['document'])
+                ? $documentStore['document']
+                : $documentStore;
+
+            $resultat = is_array($documentStore) && isset($documentStore['document'])
+                ? $documentStore
+                : ['document' => $documentStore];
+
+            // --- 3. Envoi mail du bulletin si demandé ---
             $adherentEmail = $validator->validated()['recipeMail'] ?? null;
 
             if ($adherentEmail !== null && $adherentEmail !== '') {
@@ -236,18 +253,8 @@ class DocumentController extends Controller
                     Log::warning("Aucun bulletin trouvé pour le contrat : {$request->input('reference_uuid')}");
                 } else {
                     try {
-                        // Vérifier que le fichier existe sur le disque avant d'envoyer
-                        $disk = Storage::disk(config('documents.disk'));
-                        if (!$bulletinDoc->chemin || !$disk->exists($bulletinDoc->chemin)) {
-                            Log::warning("Bulletin trouvé mais fichier absent du disque", [
-                                'contrat_uuid' => $request->input('reference_uuid'),
-                                'chemin' => $bulletinDoc->chemin,
-                                'nom_fichier' => $bulletinDoc->nom_fichier,
-                            ]);
-                        } else {
-                            $this->sendMail($adherentEmail, $bulletinDoc);
-                            Log::info("Bulletin envoyé au souscripteur pour le contrat : {$request->input('reference_uuid')}");
-                        }
+                        $this->sendMail($adherentEmail, $bulletinDoc);
+                        Log::info("Bulletin envoyé au souscripteur pour le contrat : {$request->input('reference_uuid')}");
                     } catch (\Throwable $e) {
                         Log::error('Erreur lors de l\'envoi du bulletin par mail : ' . $e->getMessage(), [
                             'contrat_uuid' => $request->input('reference_uuid'),
@@ -262,24 +269,22 @@ class DocumentController extends Controller
                 'message' => 'Fichier uploadé et document créé avec succès.',
                 'data'    => [
                     'document'       => $document,
-                    'nom_original'   => $file->getClientOriginalName(),
-                    'nom_stocke'     => $resultat['nom_stocke'],
-                    'extension'      => $resultat['extension'],
-                    'mime_type'      => $resultat['mime_type'],
-                    'taille'         => $resultat['taille'],
-                    'compresse'      => $resultat['compresse'],
-                    'dimensions'     => $resultat['dimensions'],
-                    'chemin_relatif' => $cheminRelatif,
-                    'url_publique'   => $resultat['url_publique'],
+                    'nom_original'   => $validator->validated()['fichier']->getClientOriginalName(),
+                    'nom_stocke'     => $resultat['nom_stocke'] ?? null,
+                    'extension'      => $resultat['extension'] ?? null,
+                    'mime_type'      => $resultat['mime_type'] ?? null,
+                    'taille'         => $resultat['taille'] ?? null,
+                    'compresse'      => $resultat['compresse'] ?? false,
+                    'dimensions'     => $resultat['dimensions'] ?? null,
+                    'chemin_relatif' => $resultat['chemin_relatif'] ?? $document->chemin,
+                    'url_publique'   => $resultat['url_publique'] ?? $document->url,
                 ],
             ], 201);
         } catch (\Throwable $e) {
-            DB::rollBack();
-
-            // Nettoyage du fichier orphelin si la BDD a échoué
-            if ($cheminRelatif) {
-                $this->uploadService->supprimer($cheminRelatif);
-            }
+            Log::error('Erreur lors de l\'upload du document', [
+                'message' => $e->getMessage(),
+                'trace'   => $e->getTraceAsString(),
+            ]);
 
             return response()->json([
                 'success' => false,
@@ -340,18 +345,15 @@ class DocumentController extends Controller
         $referenceUuid = $request->input('reference_uuid');
         $source        = $request->input('source');
         $createdBy     = $request->input('created_by');
-        $extensionsAutorisees = config('documents.allowed_extensions', []);
 
         // ✅ IMPORTANT : utiliser all() pour récupérer les UploadedFile
         $documents = $request->all()['documents'] ?? [];
 
-        DB::beginTransaction();
-
-        // Suivi des fichiers physiques créés (pour rollback)
-        $cheminsCrees = [];
-        $documentsCrees = [];
-
         try {
+            // Convertir la structure groupée en structure plate pour DocumentService
+            $documentsData = [];
+            $typeMapping = []; // Pour garder la trace du type_document par fichier
+
             foreach ($documents as $groupe) {
                 $typeDocumentGroupe = $groupe['groupe'] ?? null;
                 $fichiers           = $groupe['fichiers'] ?? [];
@@ -364,84 +366,72 @@ class DocumentController extends Controller
                         continue;
                     }
 
-                    // --- Vérification extension (comme uploadDoc) ---
-                    $extension = strtolower($file->getClientOriginalExtension());
-                    if (!in_array($extension, $extensionsAutorisees, true)) {
-                        throw new \RuntimeException(
-                            "Extension non autorisée : .{$extension} (fichier {$file->getClientOriginalName()})"
-                        );
-                    }
-
-                    // --- Traitement via le MÊME service que uploadDoc ---
-                    // Compression images + stockage sur le disque 'docnumerises' + nom unique
-                    $resultat = $this->uploadService->traiter($file, $source);
-                    $cheminsCrees[] = $resultat['chemin_relatif'];
-
-                    // --- Type de document ---
-                    // Priorité : le groupe (ex: 'bulletin_souscription') s'il est fourni,
-                    // sinon on devine à partir de l'extension/mime (comme uploadDoc)
-                    $typeDocument = $typeDocumentGroupe
-                        ?: $this->devinerTypeDocument($resultat['extension'], $resultat['mime_type']);
-
-                    // --- Enregistrement en BDD ---
-                    $document = Document::create([
-                        'uuid_document'  => (string) Str::uuid(),
-                        'reference_uuid' => $referenceUuid,
-                        'nom_fichier'    => $resultat['nom_stocke'] ?? $file->getClientOriginalName(),
-                        'libelle'        => $fichierData['libelle']
-                            ?? pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME),
-                        'source'         => $source,
-                        'chemin'         => $resultat['url_publique'],
-                        'type_document'  => $typeDocument,
-                        'taille_fichier' => $resultat['taille'],
-                        'mime_type'      => $resultat['mime_type'],
-                        'statut'         => 'actif',
-                        'created_by'     => $createdBy,
-                    ]);
-
-                    ActivityLog::log([
-                        'user_uuid' => $request->user()?->uuid_user,
-                        'action' => 'create',
-                        'action_type' => 'crud',
-                        'module' => 'documents',
-                        'description' => "Upload du document : {$document->libelle}",
-                        'resource_type' => 'document',
-                        'resource_id' => $document->uuid_document,
-                        'new_values' => $document->toArray(),
-                        'level' => 'info',
-                    ]);
-
-                    $documentsCrees[] = [
-                        'document'       => $document,
-                        'nom_original'   => $file->getClientOriginalName(),
-                        'nom_stocke'     => $resultat['nom_stocke'],
-                        'extension'      => $resultat['extension'],
-                        'mime_type'      => $resultat['mime_type'],
-                        'taille'         => $resultat['taille'],
-                        'compresse'      => $resultat['compresse'],
-                        'dimensions'     => $resultat['dimensions'],
-                        'chemin_relatif' => $resultat['chemin_relatif'],
-                        'url_publique'   => $resultat['url_publique'],
+                    $documentsData[] = [
+                        'file'    => $file,
+                        'libelle' => $fichierData['libelle'] ?? null,
+                        'type_document' => $typeDocumentGroupe,
                     ];
                 }
             }
 
-            DB::commit();
+            if (empty($documentsData)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Aucun fichier valide fourni.',
+                ], 422);
+            }
+
+            // --- 2. Utiliser DocumentService pour le stockage complet ---
+            $payload = [
+                'reference_uuid' => $referenceUuid,
+                'source'         => $source,
+                'created_by'     => $createdBy,
+                'documents'      => $documentsData,
+            ];
+
+            $documentStore = $this->documentService->createDocument($payload);
+
+            if (!$documentStore || (is_array($documentStore) && isset($documentStore['success']) && !$documentStore['success'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Échec de l\'enregistrement des documents.',
+                    'errors'  => is_array($documentStore) ? ($documentStore['errors'] ?? null) : null,
+                ], 500);
+            }
+
+            // Normaliser la réponse (DocumentService retourne soit un tableau de documents, soit un seul)
+            $documentsCrees = is_array($documentStore) ? $documentStore : [$documentStore];
+
+            // Mapper les résultats avec les informations du groupe
+            $results = [];
+            foreach ($documentsCrees as $docData) {
+                if (!is_array($docData) || !isset($docData['document'])) {
+                    continue;
+                }
+
+                $document = $docData['document'];
+                $results[] = [
+                    'document'       => $document,
+                    'nom_original'   => $docData['nom_original'] ?? null,
+                    'nom_stocke'     => $docData['nom_stocke'] ?? null,
+                    'extension'      => $docData['extension'] ?? null,
+                    'mime_type'      => $docData['mime_type'] ?? null,
+                    'taille'         => $docData['taille'] ?? null,
+                    'compresse'      => $docData['compresse'] ?? false,
+                    'dimensions'     => $docData['dimensions'] ?? null,
+                    'chemin_relatif' => $docData['chemin_relatif'] ?? null,
+                    'url_publique'   => $docData['url_publique'] ?? null,
+                    'type_document'  => $document->type_document ?? null,
+                ];
+            }
 
             return response()->json([
                 'success' => true,
-                'message' => count($documentsCrees) . ' document(s) enregistré(s) avec succès.',
-                'total'   => count($documentsCrees),
-                'data'    => $documentsCrees,
+                'message' => count($results) . ' document(s) enregistré(s) avec succès.',
+                'total'   => count($results),
+                'data'    => $results,
             ], 201);
         } catch (\Throwable $e) {
-            DB::rollBack();
-
-            // Nettoyage : on supprime tous les fichiers déjà stockés
-            foreach ($cheminsCrees as $chemin) {
-                $this->uploadService->supprimer($chemin);
-            }
-
             Log::error('[uploadMultidoc] Erreur', [
                 'message' => $e->getMessage(),
                 'trace'   => $e->getTraceAsString(),
@@ -816,29 +806,4 @@ class DocumentController extends Controller
         ], 200);
     }
 
-
-
-
-    
-    /** * Lire un fichier depuis WebDAV */ 
-    public function read()
-    {
-        try {
-            $content = $this->webDav->get('docnumerises/test.txt');
-            return response($content, 200)->header('Content-Type', 'text/plain');
-        } catch (\Throwable $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage(),], 500);
-        }
-    }
-    /** * Envoyer un fichier sur WebDAV */ 
-    public function upload()
-    {
-        try {
-            $content = "Voici le contenu à envoyer sur le serveur WebDAV.";
-            $this->webDav->put('docnumerises/test.txt', $content);
-            return response()->json(['success' => true, 'message' => 'Fichier téléversé avec succès.',]);
-        } catch (\Throwable $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage(),], 500);
-        }
-    }
 }

@@ -100,6 +100,7 @@ class DocumentService
         }
 
         // Cas 2 : tableau de documents
+        $typesByFile = [];
         foreach ($data['documents'] ?? [] as $entry) {
             if (!is_array($entry)) {
                 continue;
@@ -140,6 +141,7 @@ class DocumentService
 
             $files[]        = $uploadedFile;
             $labelsByFile[] = $entry['libelle'] ?? null;
+            $typesByFile[]  = $entry['type_document'] ?? null; // Support type_document par document
         }
 
         if (empty($files)) {
@@ -153,7 +155,7 @@ class DocumentService
         }
 
         try {
-            return DB::transaction(function () use ($data, $files, $labelsByFile, &$documentsCrees, &$createdPaths) {
+            return DB::transaction(function () use ($data, $files, $labelsByFile, $typesByFile, &$documentsCrees, &$createdPaths) {
                 foreach ($files as $index => $uploadedFile) {
                     $extension = strtolower($uploadedFile->getClientOriginalExtension());
                     $allowed   = config('documents.allowed_extensions', []);
@@ -169,7 +171,8 @@ class DocumentService
                         $createdPaths[] = $cheminRelatif;
                     }
 
-                    $typeDocument = $this->devinerTypeDocument($resultat['extension'], $resultat['mime_type']);
+                    // Utiliser le type_document fourni ou deviner
+                    $typeDocument = $typesByFile[$index] ?? $this->devinerTypeDocument($resultat['extension'], $resultat['mime_type']);
                     $libelle      = $labelsByFile[$index]
                         ?? $data['libelle']
                         ?? pathinfo($uploadedFile->getClientOriginalName(), PATHINFO_FILENAME);
