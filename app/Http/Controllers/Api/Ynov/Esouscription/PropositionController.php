@@ -958,8 +958,13 @@ class PropositionController extends Controller
 
                 $documentStore = $this->documentService->createDocument($payload);
 
+                // Si des documents étaient fournis mais aucun n'a été stocké, on avertit mais on continue
                 if ($DocumentDatas !== [] && !$documentStore) {
-                    throw new \Exception("Échec de l'enregistrement des documents.");
+                    Log::warning('Aucun document n\'a pu être stocké (souscription continuée)', [
+                        'contrat_uuid' => $contratUuid,
+                        'documents_count' => count($DocumentDatas),
+                    ]);
+                    $documentWarning = 'Les documents n\'ont pas pu être enregistrés (fichiers trop volumineux ou invalides). La souscription a été créée sans pièces jointes.';
                 }
 
                 // ==================== 5. Contrat ====================
