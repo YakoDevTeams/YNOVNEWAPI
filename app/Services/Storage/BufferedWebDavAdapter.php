@@ -36,10 +36,27 @@ class BufferedWebDavAdapter extends WebDAVAdapter
 
     public function writeStream(string $path, $contents, Config $config): void
     {
-        $data = stream_get_contents($contents);
+        // Vérifier que le stream est valide
+        if (!is_resource($contents)) {
+            throw new UnableToWriteFile('Invalid stream provided for writeStream');
+        }
+
+        // Vérifier les métadonnées du stream pour s'assurer que c'est un fichier
+        $meta = stream_get_meta_data($contents);
+        if (isset($meta['wrapper_type']) && $meta['wrapper_type'] === 'plainfile') {
+            $uri = $meta['uri'] ?? null;
+            if ($uri && is_dir($uri)) {
+                throw new UnableToWriteFile("Stream points to a directory instead of a file: {$uri}");
+            }
+        }
+
+        // Tenter de lire le contenu
+        $data = @stream_get_contents($contents);
 
         if ($data === false) {
-            $data = '';
+            $error = error_get_last();
+            $message = $error['message'] ?? 'Unknown error reading stream';
+            throw new UnableToWriteFile("Failed to read stream contents: {$message}");
         }
 
         $this->write($path, $data, $config);

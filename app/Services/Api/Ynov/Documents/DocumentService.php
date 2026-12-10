@@ -67,6 +67,23 @@ class DocumentService
 
         // Cas 1 : un seul fichier passé directement
         if ($file instanceof UploadedFile) {
+            // Vérifier que le fichier est valide
+            if (!$file->isValid()) {
+                Log::warning('DocumentService: fichier upload invalide ignoré (cas 1)', [
+                    'error' => $file->getErrorMessage(),
+                ]);
+                return [];
+            }
+
+            // Vérifier que le fichier existe et n'est pas un répertoire
+            $realPath = $file->getRealPath();
+            if (!$realPath || !is_file($realPath)) {
+                Log::warning('DocumentService: fichier inexistant ou répertoire ignoré (cas 1)', [
+                    'path' => $realPath,
+                ]);
+                return [];
+            }
+
             $files[]        = $file;
             $labelsByFile[] = $data['libelle'] ?? null;
         }
@@ -80,6 +97,25 @@ class DocumentService
             $uploadedFile = $entry['file'] ?? null;
 
             if (!$uploadedFile instanceof UploadedFile) {
+                continue;
+            }
+
+            // Vérifier que le fichier est valide (pas d'erreur d'upload)
+            if (!$uploadedFile->isValid()) {
+                Log::warning('DocumentService: fichier upload invalide ignoré', [
+                    'error' => $uploadedFile->getErrorMessage(),
+                    'libelle' => $entry['libelle'] ?? null,
+                ]);
+                continue;
+            }
+
+            // Vérifier que le fichier existe et n'est pas un répertoire
+            $realPath = $uploadedFile->getRealPath();
+            if (!$realPath || !is_file($realPath)) {
+                Log::warning('DocumentService: fichier inexistant ou répertoire ignoré', [
+                    'path' => $realPath,
+                    'libelle' => $entry['libelle'] ?? null,
+                ]);
                 continue;
             }
 
