@@ -47,8 +47,12 @@ return [
     |--------------------------------------------------------------------------
     | Taille maximale par fichier (en Ko)
     |--------------------------------------------------------------------------
+    | Note : Doit être inférieur ou égal à upload_max_filesize de PHP
+    | Sur le serveur de production, PHP est limité à 2048 Ko (2 Mo)
     */
-    'max_size' => 51200, // 50 Mo
+    // 'max_size' => 51200, // 50 Mo
+    'max_size' => env('DOC_MAX_SIZE', 51200), // 50 Mo par défaut (ajustable via .env)
+    // 'max_size' => env('DOC_MAX_SIZE', 2048), // 2 Mo par défaut (ajustable via .env)
 
     /*
     |--------------------------------------------------------------------------
@@ -78,6 +82,17 @@ return [
         'max_height'  => 1920,
         'quality'     => 85,
         'seuil_poids' => 500, // Ko
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Compression des PDF
+    |--------------------------------------------------------------------------
+    */
+    'pdf' => [
+        'enabled'     => true,
+        'seuil_poids' => 1024, // Ko (1 Mo) - seuil au-delà duquel on tente la compression
+        'compression' => true, // Activer la compression lors de la régénération
     ],
 
 ];

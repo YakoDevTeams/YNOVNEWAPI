@@ -333,12 +333,22 @@ class DocumentService
             $disque->makeDirectory($dossier, 0755, true, true);
         }
 
-        $compresser = config('documents.image.enabled')
+        // Compression des images
+        $compresserImage = config('documents.image.enabled')
             && $this->estImageCompressible($extension)
             && $this->doitEtreCompresse($largeur, $hauteur, $poidsKo);
 
-        if ($compresser) {
+        if ($compresserImage) {
             return $this->compresserImage($file, $nomUnique, $dossier, $largeur, $hauteur, $extension);
+        }
+
+        // Compression des PDF
+        $compresserPdf = config('documents.pdf.enabled')
+            && $extension === 'pdf'
+            && $poidsKo >= config('documents.pdf.seuil_poids', 1024);
+
+        if ($compresserPdf) {
+            return $this->compresserPdf($file, $nomUnique, $dossier, $extension);
         }
 
         return $this->copieDirecte($file, $nomUnique, $dossier, $extension, $largeur, $hauteur);
@@ -471,6 +481,72 @@ class DocumentService
 
             return $this->copieDirecte($file, $nomUnique, $dossierRelatif, $extension, $largeurOriginale, $hauteurOriginale);
         }
+    }
+
+    /**
+     * Compresse un fichier PDF
+     */
+    protected function compresserPdf(
+        UploadedFile $file,
+        string $nomUnique,
+        string $dossierRelatif,
+        string $extension
+    ): array {
+        $pdfCompressor = new \App\Services\PdfCompressor();
+        $inputPath = $file->getRealPath();
+        $outputPath = sys_get_temp_dir() . '/' . $nomUnique . '_compressed.pdf';
+        $seuilKo = config('documents.pdf.seuil_poids', 1024);
+
+        try {
+            $result = $pdfCompressor->compress($inputPath, $outputPath, $seuilKo);
+
+            if ($result['success'] && $result['compressed']) {
+                // Upload du PDF compressé
+                $cheminRelatif = $dossierRelatif . '/' . $nomUnique;
+                Storage::disk($this->disk)->put($cheminRelatif, file_get_contents($outputPath));
+                $tailleFinale = Storage::disk($this->disk)->size($cheminRelatif);
+
+                Log::info('[DocumentService] PDF compressé', [
+                    'nom_original'   => $file->getClientOriginalName(),
+                    'nom_stocke'     => $nomUnique,
+                    'poids_avant_ko' => (int) ceil($result['original_size'] / 1024),
+                    'poids_apres_ko' => (int) ceil($tailleFinale / 1024),
+                    'gain_percent'   => $result['gain_percent'] ?? 0,
+                ]);
+
+                // Nettoyer le fichier temporaire
+                @unlink($outputPath);
+
+                return [
+                    'chemin_relatif' => $cheminRelatif,
+                    'url_publique'   => $this->construireUrlPublique($cheminRelatif),
+                    'nom_stocke'     => $nomUnique,
+                    'taille'         => $tailleFinale,
+                    'mime_type'      => $this->mimeDepuisExtension($extension),
+                    'extension'      => $extension,
+                    'compresse'      => true,
+                    'dimensions'     => null,
+                ];
+            } else {
+                // Compression non effectuée (fichier sous le seuil ou compression inefficace)
+                Log::info('[DocumentService] PDF non compressé', [
+                    'nom_original' => $file->getClientOriginalName(),
+                    'raison'       => $result['reason'] ?? 'Compression non efficace',
+                ]);
+
+                @unlink($outputPath);
+            }
+        } catch (\Throwable $e) {
+            Log::error('[DocumentService] Échec compression PDF → fallback', [
+                'nom_original' => $file->getClientOriginalName(),
+                'erreur'       => $e->getMessage(),
+            ]);
+
+            @unlink($outputPath);
+        }
+
+        // Fallback : copie directe
+        return $this->copieDirecte($file, $nomUnique, $dossierRelatif, $extension, 0, 0);
     }
 
 

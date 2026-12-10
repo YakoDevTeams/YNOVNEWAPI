@@ -228,7 +228,7 @@ class DocumentController extends Controller
             $adherentEmail = $validator->validated()['recipeMail'] ?? null;
 
             if ($adherentEmail !== null && $adherentEmail !== '') {
-                $bulletinDoc = Document::where('reference_uuid', $request->input('reference_uuid'),)
+                $bulletinDoc = Document::where('reference_uuid', $request->input('reference_uuid'))
                     ->where('libelle', 'like', '%bullet%')
                     ->first();
 
@@ -236,8 +236,18 @@ class DocumentController extends Controller
                     Log::warning("Aucun bulletin trouvé pour le contrat : {$request->input('reference_uuid')}");
                 } else {
                     try {
-                        $this->sendMail($adherentEmail, $bulletinDoc);
-                        Log::info("Bulletin envoyé au souscripteur pour le contrat : {$request->input('reference_uuid')}");
+                        // Vérifier que le fichier existe sur le disque avant d'envoyer
+                        $disk = Storage::disk(config('documents.disk'));
+                        if (!$bulletinDoc->chemin || !$disk->exists($bulletinDoc->chemin)) {
+                            Log::warning("Bulletin trouvé mais fichier absent du disque", [
+                                'contrat_uuid' => $request->input('reference_uuid'),
+                                'chemin' => $bulletinDoc->chemin,
+                                'nom_fichier' => $bulletinDoc->nom_fichier,
+                            ]);
+                        } else {
+                            $this->sendMail($adherentEmail, $bulletinDoc);
+                            Log::info("Bulletin envoyé au souscripteur pour le contrat : {$request->input('reference_uuid')}");
+                        }
                     } catch (\Throwable $e) {
                         Log::error('Erreur lors de l\'envoi du bulletin par mail : ' . $e->getMessage(), [
                             'contrat_uuid' => $request->input('reference_uuid'),
