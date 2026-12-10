@@ -958,7 +958,20 @@ class PropositionController extends Controller
 
                 $documentStore = $this->documentService->createDocument($payload);
 
-                // Si des documents étaient fournis mais aucun n'a été stocké, on avertit mais on continue
+                // Détecter les échecs partiels (certains documents stockés, d'autres non)
+                if ($DocumentDatas !== [] && $documentStore) {
+                    $failedFiles = is_array($documentStore) ? ($documentStore['_failed_files'] ?? []) : [];
+                    if (!empty($failedFiles)) {
+                        $documentWarning = 'Certains documents n\'ont pas pu être enregistrés : ' . implode(', ', array_column($failedFiles, 'libelle')) . '. La souscription a été créée avec les documents valides.';
+                        Log::warning('Échec partiel des documents', [
+                            'contrat_uuid' => $contratUuid,
+                            'failed_count' => count($failedFiles),
+                            'failed_details' => $failedFiles,
+                        ]);
+                    }
+                }
+
+                // Si aucun document n'a été stocké mais des documents étaient fournis
                 if ($DocumentDatas !== [] && !$documentStore) {
                     Log::warning('Aucun document n\'a pu être stocké (souscription continuée)', [
                         'contrat_uuid' => $contratUuid,

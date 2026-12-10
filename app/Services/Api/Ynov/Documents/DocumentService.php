@@ -64,6 +64,7 @@ class DocumentService
         $documentsCrees = [];
         $files          = [];
         $labelsByFile   = [];
+        $failedFiles    = []; // Stocker les fichiers échoués avec raison
 
         // Cas 1 : un seul fichier passé directement
         if ($file instanceof UploadedFile) {
@@ -72,7 +73,12 @@ class DocumentService
                 Log::warning('DocumentService: fichier upload invalide ignoré (cas 1)', [
                     'error' => $file->getErrorMessage(),
                 ]);
-                return [];
+                return [
+                    'success' => false,
+                    'stored' => 0,
+                    'failed' => 1,
+                    'errors' => [$file->getErrorMessage()],
+                ];
             }
 
             // Vérifier que le fichier existe et n'est pas un répertoire
@@ -81,7 +87,12 @@ class DocumentService
                 Log::warning('DocumentService: fichier inexistant ou répertoire ignoré (cas 1)', [
                     'path' => $realPath,
                 ]);
-                return [];
+                return [
+                    'success' => false,
+                    'stored' => 0,
+                    'failed' => 1,
+                    'errors' => ['Fichier inexistant ou répertoire'],
+                ];
             }
 
             $files[]        = $file;
@@ -102,6 +113,10 @@ class DocumentService
 
             // Vérifier que le fichier est valide (pas d'erreur d'upload)
             if (!$uploadedFile->isValid()) {
+                $failedFiles[] = [
+                    'libelle' => $entry['libelle'] ?? 'Document sans nom',
+                    'error' => $uploadedFile->getErrorMessage(),
+                ];
                 Log::warning('DocumentService: fichier upload invalide ignoré', [
                     'error' => $uploadedFile->getErrorMessage(),
                     'libelle' => $entry['libelle'] ?? null,
@@ -112,6 +127,10 @@ class DocumentService
             // Vérifier que le fichier existe et n'est pas un répertoire
             $realPath = $uploadedFile->getRealPath();
             if (!$realPath || !is_file($realPath)) {
+                $failedFiles[] = [
+                    'libelle' => $entry['libelle'] ?? 'Document sans nom',
+                    'error' => 'Fichier inexistant ou répertoire',
+                ];
                 Log::warning('DocumentService: fichier inexistant ou répertoire ignoré', [
                     'path' => $realPath,
                     'libelle' => $entry['libelle'] ?? null,
@@ -124,7 +143,13 @@ class DocumentService
         }
 
         if (empty($files)) {
-            return [];
+            return [
+                'success' => false,
+                'stored' => 0,
+                'failed' => count($failedFiles),
+                'errors' => array_column($failedFiles, 'error'),
+                'failed_details' => $failedFiles,
+            ];
         }
 
         try {
@@ -189,7 +214,18 @@ class DocumentService
                     ];
                 }
 
-                return count($documentsCrees) === 1 ? $documentsCrees[0] : $documentsCrees;
+                $result = count($documentsCrees) === 1 ? $documentsCrees[0] : $documentsCrees;
+
+                // Si des fichiers ont échoué, ajouter l'info au résultat
+                if (!empty($failedFiles)) {
+                    if (is_array($result)) {
+                        $result['_failed_files'] = $failedFiles;
+                    } else {
+                        $result = ['document' => $result, '_failed_files' => $failedFiles];
+                    }
+                }
+
+                return $result;
             });
         } catch (\Throwable $e) {
             Log::error('Erreur transaction documents', [
