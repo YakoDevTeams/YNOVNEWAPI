@@ -11,6 +11,7 @@
 /ynovmigration
 .env
 .env.testing
+.env_ex2
 .htaccess
 .env.backup
 .env.production
