@@ -420,7 +420,32 @@ Route::get('preview/doc/{file}', function ($file) {
         ], 404);
     }
 
-    // return response()->streamDownload(function () use ($disk, $chemin, $doc)
+    // Déterminer le mime_type correct basé sur l'extension si le mime_type stocké est incorrect
+    $extension = strtolower(pathinfo($doc->nom_fichier, PATHINFO_EXTENSION));
+    $mimeType = $doc->mime_type;
+
+    // Si le mime_type est application/octet-stream, on le corrige selon l'extension
+    if ($mimeType === 'application/octet-stream') {
+        $mimeType = match ($extension) {
+            'pdf' => 'application/pdf',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'doc' => 'application/msword',
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls' => 'application/vnd.ms-excel',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'csv' => 'text/csv',
+            'ppt' => 'application/vnd.ms-powerpoint',
+            'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'txt' => 'text/plain',
+            'zip' => 'application/zip',
+            'rar' => 'application/vnd.rar',
+            default => 'application/octet-stream',
+        };
+    }
+
     return response()->stream(function () use ($disk, $chemin) {
         $stream = $disk->readStream($chemin);
 
@@ -429,7 +454,7 @@ Route::get('preview/doc/{file}', function ($file) {
             fclose($stream);
         }
     }, 200, [
-        'Content-Type'        => $doc->mime_type,
+        'Content-Type'        => $mimeType,
         'Content-Disposition' => 'inline; filename="' . $doc->nom_fichier . '"',
     ]);
 })->where('file', '.*');
