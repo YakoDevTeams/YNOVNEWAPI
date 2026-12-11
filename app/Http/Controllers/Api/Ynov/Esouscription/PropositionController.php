@@ -562,12 +562,12 @@ class PropositionController extends Controller
 
     public function storeSouscription(Request $request, ?string $draftUuid = null)
     {
-        Log::info('Début de la soumission de la souscription', [
-            'draftUuid' => $draftUuid,
-            'user_uuid' => $request->user()?->uuid_user,
-        ]);
+        // Log::info('Début de la soumission de la souscription', [
+        //     'draftUuid' => $draftUuid,
+        //     'user_uuid' => $request->user()?->uuid_user,
+        // ]);
 
-        Log::info('Données de la requête', $request->all());
+        // Log::info('Données de la requête', $request->all());
         $userUuid = $request->user()?->uuid_user;
         if ($draftUuid !== null && !$userUuid) {
             return response()->json([
